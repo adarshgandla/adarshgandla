@@ -179,7 +179,11 @@
     const panes = document.querySelectorAll('.persona-pane');
 
     function activate(tabName) {
-      tabs.forEach(t => t.classList.toggle('active', t.dataset.persona === tabName));
+      tabs.forEach(t => {
+        const isActive = t.dataset.persona === tabName;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
       panes.forEach(p => p.classList.toggle('active', p.id === `pane-${tabName}`));
       if (tabName === 'cli') {
         setTimeout(() => document.getElementById('cliInput')?.focus(), 40);
@@ -379,7 +383,11 @@ class AdarshGandla:
     if (!btns.length) return;
     btns.forEach(b => b.addEventListener('click', () => {
       const v = b.dataset.vrpView;
-      btns.forEach(x => x.classList.toggle('active', x === b));
+      btns.forEach(x => {
+        const isActive = x === b;
+        x.classList.toggle('active', isActive);
+        x.setAttribute('aria-selected', String(isActive));
+      });
       if (stage && code) {
         stage.style.display = v === 'canvas' ? 'block' : 'none';
         code.classList.toggle('active', v === 'code');
@@ -427,12 +435,14 @@ class AdarshGandla:
     function loadSingle(i, cb) {
       if (frames[i]) { if (cb) cb(); return; }
       const img = new Image();
+      img.decoding = 'async';
       img.onload = () => {
         loaded++;
         if (loadLabel) loadLabel.textContent = loaded >= TOTAL ? '83 / 83 buffered' : `${loaded} / 83 cached`;
         if (i === current || loaded === 1) drawFrame(i);
         if (cb) cb();
       };
+      img.onerror = () => { if (cb) cb(); };
       img.src = pathOf(i);
       frames[i] = img;
     }
@@ -440,9 +450,18 @@ class AdarshGandla:
     function bufferAll() {
       if (loadingStarted) return;
       loadingStarted = true;
+      const queue = [];
       for (let i = 0; i < TOTAL; i++) {
-        loadSingle(i);
+        if (!frames[i]) queue.push(i);
       }
+      const CONCURRENCY = 4;
+      let next = 0;
+      const worker = () => {
+        if (next >= queue.length) return;
+        const idx = queue[next++];
+        loadSingle(idx, worker);
+      };
+      for (let w = 0; w < CONCURRENCY; w++) worker();
     }
 
     function setIdx(i) {
@@ -465,11 +484,22 @@ class AdarshGandla:
       }
     }
 
-    // Load only hero poster frame initially for instant page speed
     canvas.width = 960;
     canvas.height = 540;
-    loadSingle(0);
-    loadSingle(TOTAL - 1);
+
+    // Lazy-load poster frame only when reel nears the viewport;
+    // remaining 82 frames buffer strictly on Play click or slider scrub.
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          loadSingle(0);
+          obs.disconnect();
+        }
+      }, { rootMargin: '250px' });
+      obs.observe(canvas);
+    } else {
+      loadSingle(0);
+    }
 
     slider?.addEventListener('input', () => {
       bufferAll();
@@ -477,7 +507,6 @@ class AdarshGandla:
       setIdx(parseInt(slider.value, 10));
     });
     playBtn?.addEventListener('click', togglePlay);
-    canvas.addEventListener('mouseenter', bufferAll, { once: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -561,6 +590,14 @@ class AdarshGandla:
   /* ------------------------------------------------------------------------
      VERIFIED GLOBAL ENDORSEMENTS (GitHub Issues + Reactions + Workflow Sync)
      ------------------------------------------------------------------------ */
+  const runWhenIdle = (fn) => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(fn, { timeout: 1800 });
+    } else {
+      setTimeout(fn, 600);
+    }
+  };
+
   function initEndorsements() {
     const btns = Array.from(document.querySelectorAll('.endorse-btn'));
     if (!btns.length) return;
@@ -594,35 +631,37 @@ class AdarshGandla:
       }
     };
 
-    // 1. Fast static snapshot synced by .github/workflows/sync-endorsements.yml
-    fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/endorsement-data/endorsements.json`, { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data || typeof data.counts !== 'object') return;
-        Object.entries(data.counts).forEach(([key, count]) => {
-          const url = data.issues && data.issues[key] ? data.issues[key].url : undefined;
-          applyCount(key, Number(count), url);
-        });
-      })
-      .catch(() => {});
+    runWhenIdle(() => {
+      // 1. Fast static snapshot synced by .github/workflows/sync-endorsements.yml
+      fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/endorsement-data/endorsements.json`, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || typeof data.counts !== 'object') return;
+          Object.entries(data.counts).forEach(([key, count]) => {
+            const url = data.issues && data.issues[key] ? data.issues[key].url : undefined;
+            applyCount(key, Number(count), url);
+          });
+        })
+        .catch(() => {});
 
-    // 2. Live refresh from GitHub Issues API so new reactions reflect immediately
-    fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_USER}/issues?labels=endorsement&state=open&per_page=50`)
-      .then(r => r.ok ? r.json() : null)
-      .then(issues => {
-        if (!Array.isArray(issues)) return;
-        issues.forEach(issue => {
-          if (issue.pull_request) return;
-          const m = (issue.body || '').match(/<!--\s*endorse-key:\s*([a-z0-9_]+)\s*-->/i);
-          if (!m) return;
-          const key = m[1].toLowerCase();
-          const total = issue.reactions && typeof issue.reactions.total_count === 'number'
-            ? issue.reactions.total_count
-            : 0;
-          applyCount(key, total, issue.html_url);
-        });
-      })
-      .catch(() => {});
+      // 2. Live refresh from GitHub Issues API so new reactions reflect immediately
+      fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_USER}/issues?labels=endorsement&state=open&per_page=50`)
+        .then(r => r.ok ? r.json() : null)
+        .then(issues => {
+          if (!Array.isArray(issues)) return;
+          issues.forEach(issue => {
+            if (issue.pull_request) return;
+            const m = (issue.body || '').match(/<!--\s*endorse-key:\s*([a-z0-9_]+)\s*-->/i);
+            if (!m) return;
+            const key = m[1].toLowerCase();
+            const total = issue.reactions && typeof issue.reactions.total_count === 'number'
+              ? issue.reactions.total_count
+              : 0;
+            applyCount(key, total, issue.html_url);
+          });
+        })
+        .catch(() => {});
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -731,8 +770,8 @@ class AdarshGandla:
 
     render();
 
-    // Live sync with GitHub API + 48h private pulse branch
-    (async () => {
+    // Live sync with GitHub API + 48h private pulse branch (deferred to idle)
+    runWhenIdle(async () => {
       try {
         let publicRepos = null;
         const cached = localStorage.getItem(CACHE_KEY);
@@ -800,7 +839,7 @@ class AdarshGandla:
           banner.textContent = 'Showing 4 featured original repos (live GitHub API offline in current network)';
         }
       }
-    })();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -881,8 +920,13 @@ class AdarshGandla:
     sections.forEach(s => spyObs.observe(s));
 
     const backTop = document.getElementById('backTopBtn');
+    let backTopShown = false;
     window.addEventListener('scroll', () => {
-      backTop?.classList.toggle('show', window.scrollY > 420);
+      const shouldShow = window.scrollY > 420;
+      if (shouldShow !== backTopShown) {
+        backTopShown = shouldShow;
+        backTop?.classList.toggle('show', shouldShow);
+      }
     }, { passive: true });
     backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
