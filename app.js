@@ -6,7 +6,7 @@
    - Sidebar Persona Switcher: Spec | <> Python | $_ Interactive CLI
    - Interactive Career Pipeline Track
    - Lazy-Loaded 83-Frame Kinetic Studio Reel Player
-   - Persistent Endorsement Counters (CounterAPI v2)
+   - Verified Global Endorsement Counters (GitHub Issues + Reactions)
    - Live GitHub Repo Explorer + 48h Private Pulse (XSS-safe)
    - Interactive Technical Stack Tabs
    - ⌘K Command Palette & Press `I` Code X-Ray Inspect Mode
@@ -16,7 +16,6 @@
   'use strict';
 
   const GITHUB_USER = 'adarshgandla';
-  const COUNTER_NS = 'adarshgandla_portfolio_2026';
   const EMAIL = 'adarshgandla.tab@gmail.com';
   const LINKEDIN_URL = 'https://linkedin.com/in/adarshgandla';
   const LINKEDIN_NOTE = 'Hi Adarsh, I came across your portfolio website and would love to connect regarding your work in Computational Intelligence, AI/ML, and Python architecture!';
@@ -560,59 +559,70 @@ class AdarshGandla:
   }
 
   /* ------------------------------------------------------------------------
-     PERSISTENT ENDORSEMENT COUNTERS (CounterAPI v2)
+     VERIFIED GLOBAL ENDORSEMENTS (GitHub Issues + Reactions + Workflow Sync)
      ------------------------------------------------------------------------ */
   function initEndorsements() {
-    document.querySelectorAll('.endorse-btn').forEach(btn => {
-      const key = btn.dataset.endorseKey;
-      const base = parseInt(btn.dataset.baseCount || '0', 10);
-      const countEl = btn.querySelector('.endorse-count');
-      const labelEl = btn.querySelector('.endorse-label');
-      const votedKey = `endorsed_${key}`;
-      const countKey = `count_${key}`;
+    const btns = Array.from(document.querySelectorAll('.endorse-btn'));
+    if (!btns.length) return;
 
-      if (countEl) countEl.textContent = localStorage.getItem(countKey) || String(base);
-      if (localStorage.getItem(votedKey) === 'true') {
-        btn.classList.add('endorsed');
-        if (labelEl) labelEl.textContent = '✓ Endorsed';
+    const btnByKey = new Map();
+    const issueMap = new Map();
+
+    btns.forEach(btn => {
+      const key = btn.dataset.endorseKey;
+      const issueNum = btn.dataset.issueNum;
+      if (key) btnByKey.set(key, btn);
+      if (key && issueNum) {
+        issueMap.set(key, `https://github.com/${GITHUB_USER}/${GITHUB_USER}/issues/${issueNum}`);
       }
 
-      fetch(`https://api.counterapi.dev/v2/${COUNTER_NS}/${key}`)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && typeof data.value === 'number' && countEl) {
-            const total = base + data.value;
-            countEl.textContent = String(total);
-            localStorage.setItem(countKey, String(total));
-          }
-        })
-        .catch(() => {});
-
       btn.addEventListener('click', () => {
-        if (localStorage.getItem(votedKey) === 'true') {
-          showToast('Already endorsed — thank you for the support!');
-          return;
-        }
-        const next = (parseInt(countEl?.textContent || '0', 10) || base) + 1;
-        if (countEl) countEl.textContent = String(next);
-        if (labelEl) labelEl.textContent = '✓ Endorsed';
-        btn.classList.add('endorsed');
-        localStorage.setItem(votedKey, 'true');
-        localStorage.setItem(countKey, String(next));
-        showToast('⚡ Endorsement saved!');
-
-        fetch(`https://api.counterapi.dev/v2/${COUNTER_NS}/${key}/up`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => {
-            if (data && typeof data.value === 'number' && countEl) {
-              const total = base + data.value;
-              countEl.textContent = String(total);
-              localStorage.setItem(countKey, String(total));
-            }
-          })
-          .catch(() => {});
+        const url = issueMap.get(key) || `https://github.com/${GITHUB_USER}/${GITHUB_USER}/issues`;
+        const numText = issueNum ? ` #${issueNum}` : '';
+        showToast(`Opening GitHub Issue${numText} — add a 👍 or ❤️ reaction to endorse!`);
+        window.open(url, '_blank', 'noopener,noreferrer');
       });
     });
+
+    const applyCount = (key, total, issueUrl) => {
+      const btn = btnByKey.get(key);
+      if (!btn) return;
+      if (issueUrl) issueMap.set(key, issueUrl);
+      const countEl = btn.querySelector('.endorse-count');
+      if (countEl && typeof total === 'number') {
+        countEl.textContent = String(total);
+      }
+    };
+
+    // 1. Fast static snapshot synced by .github/workflows/sync-endorsements.yml
+    fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/endorsement-data/endorsements.json`, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || typeof data.counts !== 'object') return;
+        Object.entries(data.counts).forEach(([key, count]) => {
+          const url = data.issues && data.issues[key] ? data.issues[key].url : undefined;
+          applyCount(key, Number(count), url);
+        });
+      })
+      .catch(() => {});
+
+    // 2. Live refresh from GitHub Issues API so new reactions reflect immediately
+    fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_USER}/issues?labels=endorsement&state=open&per_page=50`)
+      .then(r => r.ok ? r.json() : null)
+      .then(issues => {
+        if (!Array.isArray(issues)) return;
+        issues.forEach(issue => {
+          if (issue.pull_request) return;
+          const m = (issue.body || '').match(/<!--\s*endorse-key:\s*([a-z0-9_]+)\s*-->/i);
+          if (!m) return;
+          const key = m[1].toLowerCase();
+          const total = issue.reactions && typeof issue.reactions.total_count === 'number'
+            ? issue.reactions.total_count
+            : 0;
+          applyCount(key, total, issue.html_url);
+        });
+      })
+      .catch(() => {});
   }
 
   /* ------------------------------------------------------------------------

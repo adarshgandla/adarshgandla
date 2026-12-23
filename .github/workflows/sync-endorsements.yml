@@ -1,0 +1,101 @@
+name: Sync Verified Project Endorsements
+
+on:
+  schedule:
+    - cron: '30 */2 * * *'
+  issues:
+    types: [opened, edited, labeled, unlabeled, reopened]
+  issue_comment:
+    types: [created, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  sync-endorsements:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch endorsement issue reaction counts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          rm -rf /tmp/endorsement-out
+          mkdir -p /tmp/endorsement-out
+          node -e '
+            const https = require("https");
+            const fs = require("fs");
+
+            const repo = process.env.REPO;
+            const token = process.env.GH_TOKEN;
+
+            const options = {
+              hostname: "api.github.com",
+              path: `/repos/${repo}/issues?labels=endorsement&state=open&per_page=50`,
+              headers: {
+                "User-Agent": "adarshgandla-endorsement-sync",
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json"
+              }
+            };
+
+            https.get(options, (res) => {
+              let body = "";
+              res.on("data", chunk => body += chunk);
+              res.on("end", () => {
+                if (res.statusCode < 200 || res.statusCode >= 300) {
+                  console.error("GitHub API error:", res.statusCode, body);
+                  process.exit(1);
+                }
+                const list = JSON.parse(body);
+                const counts = {
+                  smart_logistics: 0,
+                  agri_ml: 0,
+                  skin_cancer_ai: 0
+                };
+                const issues = {};
+
+                for (const issue of list) {
+                  if (issue.pull_request) continue;
+                  const m = (issue.body || "").match(/<!--\s*endorse-key:\s*([a-z0-9_]+)\s*-->/i);
+                  if (!m) continue;
+                  const key = m[1].toLowerCase();
+                  const total = issue.reactions && typeof issue.reactions.total_count === "number"
+                    ? issue.reactions.total_count
+                    : 0;
+                  counts[key] = total;
+                  issues[key] = {
+                    number: issue.number,
+                    url: issue.html_url
+                  };
+                }
+
+                const payload = {
+                  updated_at: new Date().toISOString(),
+                  source: "github-issue-reactions",
+                  counts,
+                  issues
+                };
+                fs.writeFileSync("/tmp/endorsement-out/endorsements.json", JSON.stringify(payload, null, 2));
+                console.log("Wrote endorsements.json:", JSON.stringify(payload));
+              });
+            }).on("error", (err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
+
+      - name: Push single commit to orphan endorsement-data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd /tmp/endorsement-out
+          git init -b endorsement-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add endorsements.json
+          git commit -m "chore: sync verified endorsement reaction counts"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" endorsement-data:endorsement-data
