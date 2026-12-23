@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font="mixed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="profile.jpeg">
+  <title>Smart Logistics V4 — Case Study | Adarsh Gandla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <header class="cs-topbar">
+    <div class="cs-crumb">
+      <a href="index.html" class="dot-link">← All work</a>
+      <span style="color:var(--ink-4)">|</span>
+      <span class="ag-badge" style="width:22px;height:22px;font-size:9px;">AG</span>
+      <span>adarsh.dev / <span style="color:var(--accent)">smart-logistics</span></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="hero-kbd-hint" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)"><kbd>I</kbd><span>X-Ray</span></button>
+      <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="btn" style="padding:5px 12px;font-size:11px;">Live App ↗</a>
+      <button type="button" class="dock-icon-btn" id="themeToggleBtn" aria-label="Toggle theme">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="cs-wrap">
+    <section class="cs-hero-split">
+      <div>
+        <div class="sec-eyebrow">Computational Intelligence · Published Research</div>
+        <h1 class="cs-title">Cutting Miles Before the First Truck Leaves.</h1>
+        <p style="font-size:15.5px;color:var(--ink-2);line-height:1.65;">
+          A cloud-native, software-only AI platform pairing <strong>TensorFlow LSTM demand forecasting</strong> with <strong>Google OR-Tools TSP/VRP routing</strong> to reduce empty mileage, delivery latency, and carbon emissions.
+        </p>
+
+        <dl class="cs-meta-table">
+          <div class="cs-meta-row">
+            <dt>Publication</dt>
+            <dd><a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="dot-link">IJERSEM Journal — Read Paper ↗</a></dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Deployment</dt>
+            <dd><a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="dot-link">smart-logistics-v4.vercel.app ↗</a></dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Timeline</dt>
+            <dd>Nov 2025 – Apr 2026</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Core Stack</dt>
+            <dd style="font-family:var(--font-mono);font-size:12px;">Python · Google OR-Tools · TensorFlow · LSTM · Random Forest</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Role</dt>
+            <dd>Lead Architect &amp; Research Author</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-topbar">
+          <div class="lab-dots-title">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>interactive mini-vrp preview (2 vans)</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent-3);">click grid to mutate stops</span>
+        </div>
+        <canvas id="csVrpCanvas" style="width:100%;height:340px;display:block;background:var(--bg);cursor:crosshair;"></canvas>
+      </div>
+    </section>
+
+    <article class="cs-chapter" data-chap-title="The Bottleneck">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 01</div>
+        <h2>The Bottleneck</h2>
+      </div>
+      <div style="color:var(--ink-2);line-height:1.72;">
+        <p>Traditional last-mile logistics plans routes reactively using static spreadsheets and manual hub rules. When regional demand spikes unexpectedly, dispatchers suffer two compounding failures: misallocated fleet capacity and redundant back-tracking across overlapping zones.</p>
+        <p style="margin-top:12px;">Smart Logistics V4 was engineered as a <strong>zero-hardware, software-only intelligence layer</strong> — predicting demand surges first, then feeding spatial priorities straight into a combinatorial route solver.</p>
+      </div>
+    </article>
+
+    <article class="cs-chapter" data-chap-title="System Architecture">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 02</div>
+        <h2>System Architecture</h2>
+      </div>
+      <div>
+        <div class="panel-card" style="padding:22px;overflow-x:auto;">
+          <svg viewBox="0 0 760 150" style="width:100%;min-width:560px;height:auto;" aria-label="Smart Logistics Architecture Diagram">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <g font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor">
+              <rect x="10" y="34" width="150" height="76" rx="12" fill="rgba(56,189,248,0.08)" stroke="#38bdf8"/>
+              <text x="85" y="66" text-anchor="middle" font-weight="600">Order &amp; Geo Data</text>
+              <text x="85" y="86" text-anchor="middle" opacity="0.7" font-size="10">Pandas / Cleaning</text>
+
+              <line x1="162" y1="72" x2="202" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+              <rect x="206" y="34" width="160" height="76" rx="12" fill="rgba(129,140,248,0.1)" stroke="#818cf8"/>
+              <text x="286" y="66" text-anchor="middle" font-weight="600">LSTM Forecasting</text>
+              <text x="286" y="86" text-anchor="middle" opacity="0.7" font-size="10">TensorFlow Time-Series</text>
+
+              <line x1="368" y1="72" x2="408" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+              <rect x="412" y="34" width="160" height="76" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
+              <text x="492" y="66" text-anchor="middle" font-weight="600">OR-Tools Engine</text>
+              <text x="492" y="86" text-anchor="middle" opacity="0.7" font-size="10">TSP / Multi-VRP Solver</text>
+
+              <line x1="574" y1="72" x2="614" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+              <rect x="618" y="34" width="132" height="76" rx="12" fill="rgba(56,189,248,0.08)" stroke="#38bdf8"/>
+              <text x="684" y="66" text-anchor="middle" font-weight="600">Dispatch UI</text>
+              <text x="684" y="86" text-anchor="middle" opacity="0.7" font-size="10">Cloud Live App</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs-chapter" data-chap-title="Demand Forecasting">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 03</div>
+        <h2>LSTM Demand Forecasting</h2>
+      </div>
+      <div style="color:var(--ink-2);line-height:1.72;">
+        <p>Long Short-Term Memory (LSTM) recurrent networks capture weekly seasonality, spatial clustering, and lag effects across delivery hubs — producing forecasted order volumes ahead of route assignment.</p>
+        <div class="cs-code-card">
+          <div class="cs-code-head">
+            <span>forecast_lstm.py</span>
+            <button type="button" class="mini-copy-btn" data-copy-code>Copy</button>
+          </div>
+          <div class="cs-code-body">
+<pre>from tensorflow.keras import Sequential
+from tensorflow.keras.layers import LSTM, Dense, Dropout
+
+def build_demand_model(seq_len: int, features: int) -> Sequential:
+    model = Sequential([
+        LSTM(64, return_sequences=True, input_shape=(seq_len, features)),
+        Dropout(0.2),
+        LSTM(32),
+        Dense(16, activation="relu"),
+        Dense(1)
+    ])
+    model.compile(optimizer="adam", loss="huber", metrics=["mae"])
+    return model</pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs-chapter" data-chap-title="OR-Tools Routing">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 04</div>
+        <h2>Google OR-Tools Engine</h2>
+      </div>
+      <div style="color:var(--ink-2);line-height:1.72;">
+        <p>Forecasted demand feeds directly into a Python optimization service powered by Google OR-Tools, formulating Traveling Salesman (TSP) and Vehicle Routing (VRP) problems with distance callbacks and Guided Local Search metaheuristics.</p>
+        <div class="cs-code-card">
+          <div class="cs-code-head">
+            <span>routing_engine.py</span>
+            <button type="button" class="mini-copy-btn" data-copy-code>Copy</button>
+          </div>
+          <div class="cs-code-body">
+<pre>from ortools.constraint_solver import pywrapcp, routing_enums_pb2
+
+def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
+    mgr = pywrapcp.RoutingIndexManager(len(distance_matrix), vehicles, depot)
+    model = pywrapcp.RoutingModel(mgr)
+
+    cb = model.RegisterTransitCallback(
+        lambda i, j: int(distance_matrix[mgr.IndexToNode(i)][mgr.IndexToNode(j)] * 1000)
+    )
+    model.SetArcCostEvaluatorOfAllVehicles(cb)
+
+    params = pywrapcp.DefaultRoutingSearchParameters()
+    params.first_solution_strategy = (
+        routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+    )
+    params.local_search_metaheuristic = (
+        routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
+    )
+    return model.SolveWithParameters(params)</pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs-chapter" data-chap-title="Delay Mitigation">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 05</div>
+        <h2>Transit Delay Risk</h2>
+      </div>
+      <div style="color:var(--ink-2);line-height:1.72;">
+        <p>Beyond shortest distance, Random Forest classifiers evaluate transit-delay likelihood across route segments using historical time windows and congestion patterns — allowing dispatchers to trade brittle shortest paths for dependable, eco-efficient schedules.</p>
+      </div>
+    </article>
+
+    <article class="cs-chapter" data-chap-title="Publication &amp; Next">
+      <div class="cs-chap-side">
+        <div class="cs-chap-num">CHAPTER 06</div>
+        <h2>Publication &amp; Live App</h2>
+      </div>
+      <div style="color:var(--ink-2);line-height:1.72;">
+        <p>Published as <em>"Deep Learning-Based Route Optimization and Demand Forecasting for Smart Logistics"</em> in the International Journal of Emerging Research in Science, Engineering, and Management (IJERSEM).</p>
+        <div class="hero-cta-row">
+          <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live Platform ↗</a>
+          <a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Read IJERSEM Paper ↗</a>
+          <a href="index.html#solver" class="btn">Try Full VRP Lab →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="cs-stepper">
+    <div><span id="csStepCount" style="color:var(--accent);font-weight:600;">01 / 06</span> · <span id="csStepTitle">The Bottleneck</span></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span data-ist-clock style="color:var(--ink-3);">--:--:-- IST</span>
+      <div class="cs-step-btns">
+        <button type="button" class="cs-step-btn" id="csPrev" aria-label="Previous chapter">◀</button>
+        <button type="button" class="cs-step-btn" id="csNext" aria-label="Next chapter">▶</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="solvers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
