@@ -4,13 +4,14 @@
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-serif: 'Instrument Serif', 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Host Grotesk', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Typography — Computational Engineering & Scientific Systems Stack */
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --body-font: var(--font-sans);
-  --display-font: var(--font-serif);
+  --display-font: var(--font-display);
   --ui-font: var(--font-sans);
 
   /* Radii & Layout */
@@ -139,9 +140,19 @@
 }
 
 [data-font="serif"] {
-  --body-font: 'Source Serif 4', Georgia, serif;
-  --display-font: var(--font-serif);
-  --ui-font: 'Source Serif 4', Georgia, serif;
+  --body-font: 'Newsreader', Georgia, serif;
+  --display-font: 'Newsreader', Georgia, serif;
+  --ui-font: 'IBM Plex Sans', ui-sans-serif, sans-serif;
+}
+
+.live-clock,
+.metric-box .m-val,
+.prob-row,
+.endorse-count,
+.sgd-loss-val,
+.cs-chap-num,
+.exp-date {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Base Reset */
@@ -303,10 +314,10 @@ img {
 
 .boot-title {
   position: relative;
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
@@ -454,10 +465,10 @@ img {
 
 .side-name {
   font-family: var(--display-font);
-  font-size: 40px;
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   margin-bottom: 8px;
 }
 
@@ -927,10 +938,10 @@ img {
 
 .sec-head h2 {
   font-family: var(--display-font);
-  font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(25px, 2.8vw, 33px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 [data-font="mono"] .sec-head h2 {
@@ -961,6 +972,13 @@ img {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.hero-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
@@ -995,9 +1013,11 @@ img {
   transition: all var(--t-fast);
 }
 
-.hero-kbd-hint:hover {
+.hero-kbd-hint:hover,
+.hero-kbd-hint.active {
   border-color: var(--accent-ring);
   color: var(--accent);
+  background: var(--accent-soft);
 }
 
 kbd {
@@ -1021,11 +1041,17 @@ kbd {
 
 .hero-greeting {
   font-family: var(--display-font);
-  font-size: clamp(42px, 5.4vw, 68px);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  font-size: clamp(38px, 4.7vw, 58px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   margin-bottom: 16px;
+}
+
+.hero-greeting .em-italic {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-size: 1.04em;
 }
 
 [data-font="mono"] .hero-greeting {
@@ -1747,10 +1773,10 @@ kbd {
 
 .case-body h3 {
   font-family: var(--display-font);
-  font-size: clamp(24px, 2.7vw, 33px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 [data-font="mono"] .case-body h3 {
@@ -2548,10 +2574,10 @@ input[type="range"].clean-range::-webkit-slider-thumb {
 
 .connect-pitch h3 {
   font-family: var(--display-font);
-  font-size: clamp(36px, 4.4vw, 54px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   margin-bottom: 14px;
 }
 
@@ -3076,11 +3102,11 @@ body.inspect-on #inspect-grid {
 }
 
 .cs-title {
-  font-family: var(--font-serif);
-  font-size: clamp(38px, 4.8vw, 62px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.1vw, 52px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   margin: 12px 0 14px;
 }
 
@@ -3121,10 +3147,11 @@ body.inspect-on #inspect-grid {
 }
 
 .cs-chap-side h2 {
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .cs-code-card {

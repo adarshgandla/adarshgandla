@@ -511,7 +511,7 @@
         });
 
         // Draw stops
-        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
         stops.forEach((s, i) => {
           const sx = s.x * w;
           const sy = s.y * h;
@@ -685,7 +685,7 @@
         const barMaxW = Math.min(w * 0.58, 460);
         const startY = 66;
         const rowGap = 27;
-        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.font = '500 10.5px "IBM Plex Mono", monospace';
 
         const accent3 = cssVar('--accent-3', '#34d399');
         const accent = cssVar('--accent', '#38bdf8');
@@ -783,7 +783,7 @@
           }
           ctx.stroke();
 
-          ctx.font = '500 9.5px "JetBrains Mono", monospace';
+          ctx.font = '500 9.5px "IBM Plex Mono", monospace';
           ctx.fillStyle = ink3;
           ctx.fillText('TPR vs FPR · ROC', rx, ry + sz + 15);
         }

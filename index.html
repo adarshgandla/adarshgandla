@@ -9,7 +9,7 @@
   <title>Adarsh Gandla — AI-ML &amp; Computational Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -189,10 +189,16 @@
             <span class="pulse-dot"></span>
             <span>AI-ML Apprentice @ D Square · Published IJERSEM Author</span>
           </div>
-          <button type="button" class="hero-kbd-hint" data-open-cmdk>
-            <span>Command Palette</span>
-            <kbd>⌘K</kbd>
-          </button>
+          <div class="hero-top-actions">
+            <button type="button" class="hero-kbd-hint" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)">
+              <kbd>I</kbd>
+              <span>Inspect X-Ray</span>
+            </button>
+            <button type="button" class="hero-kbd-hint" data-open-cmdk title="Open Command Palette (⌘K)">
+              <span>Commands</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </div>
         </div>
 
         <div class="hero-grid">
@@ -872,11 +878,8 @@
       </section>
 
       <footer class="site-footer">
-        <span>© 2026 Adarsh Gandla · Crafted with code in Bengaluru</span>
-        <button type="button" class="inspect-trigger" id="inspectBtn">
-          <kbd>I</kbd>
-          <span>Inspect X-Ray</span>
-        </button>
+        <span>© 2026 Adarsh Gandla · All Rights Reserved</span>
+        <span>AI-ML · Optimization · Python</span>
         <span data-ist-clock>--:--:-- IST</span>
       </footer>
 
@@ -904,10 +907,10 @@
 
   <!-- LIVE TYPEFACE POPOVER -->
   <div class="font-menu" id="fontMenu" role="menu">
-    <button type="button" class="font-opt active" data-font-opt="mixed"><span>Editorial Mixed</span><span style="font-family:var(--font-serif);font-style:italic;">Ag</span></button>
+    <button type="button" class="font-opt active" data-font-opt="mixed"><span>Systems Mixed</span><span style="font-family:var(--font-display);font-weight:700;">Ag</span></button>
     <button type="button" class="font-opt" data-font-opt="mono"><span>Terminal Mono</span><span style="font-family:var(--font-mono);">{}</span></button>
-    <button type="button" class="font-opt" data-font-opt="sans"><span>Product Sans</span><span style="font-family:var(--font-sans);">Aa</span></button>
-    <button type="button" class="font-opt" data-font-opt="serif"><span>Paper Serif</span><span style="font-family:'Source Serif 4',serif;">¶</span></button>
+    <button type="button" class="font-opt" data-font-opt="sans"><span>Engineering Sans</span><span style="font-family:var(--font-sans);">Aa</span></button>
+    <button type="button" class="font-opt" data-font-opt="serif"><span>Research Serif</span><span style="font-family:var(--font-serif);font-style:italic;">¶</span></button>
   </div>
 
   <!-- BACK TO TOP -->

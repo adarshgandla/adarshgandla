@@ -884,7 +884,7 @@ class AdarshGandla:
   function toggleInspect() {
     inspectOn = !inspectOn;
     document.body.classList.toggle('inspect-on', inspectOn);
-    document.getElementById('inspectBtn')?.classList.toggle('active', inspectOn);
+    document.querySelectorAll('[data-toggle-inspect], #inspectBtn').forEach(btn => btn.classList.toggle('active', inspectOn));
     const box = document.getElementById('inspect-box');
     const hud = document.getElementById('inspect-hud');
     if (!inspectOn && box && hud) {
@@ -903,7 +903,7 @@ class AdarshGandla:
   function initInspectMode() {
     const box = document.getElementById('inspect-box');
     const hud = document.getElementById('inspect-hud');
-    document.getElementById('inspectBtn')?.addEventListener('click', toggleInspect);
+    document.querySelectorAll('[data-toggle-inspect], #inspectBtn').forEach(btn => btn.addEventListener('click', toggleInspect));
 
     document.addEventListener('mousemove', (e) => {
       if (!inspectOn || !box || !hud) return;
@@ -956,8 +956,8 @@ class AdarshGandla:
       { label: 'Switch Sidebar → <> Python Dataclass', group: 'Sidebar', run: () => window.agSetPersona?.('code') },
       { label: 'Switch Sidebar → $_ Interactive CLI', group: 'Sidebar', run: () => window.agSetPersona?.('cli') },
       { label: 'Toggle Theme (Obsidian Dark ↔ Archival Paper)', group: 'Appearance', run: () => document.getElementById('themeToggleBtn')?.click() },
-      { label: 'Typography → Pure Code (JetBrains Mono)', group: 'Appearance', run: () => setFontMode('mono') },
-      { label: 'Typography → Editorial Mixed (Instrument Serif)', group: 'Appearance', run: () => setFontMode('mixed') },
+      { label: 'Typography → Terminal Mono (IBM Plex Mono)', group: 'Appearance', run: () => setFontMode('mono') },
+      { label: 'Typography → Systems Mixed (Bricolage + IBM Plex)', group: 'Appearance', run: () => setFontMode('mixed') },
       { label: 'Toggle Code X-Ray Inspect Mode (I)', group: 'DevTools', run: toggleInspect },
       { label: 'Re-run TSP / VRP Route Solver', group: 'Algorithm', run: () => { document.getElementById('solver')?.scrollIntoView({ behavior: 'smooth' }); window.agVrp?.rerun(); } },
       { label: 'Copy Email Address', group: 'Contact', run: () => copyText(EMAIL, `Copied: ${EMAIL}`) },
