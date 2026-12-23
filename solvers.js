@@ -5,15 +5,167 @@
    3. Case Study Animated Canvas Stages (Routes+LSTM, Agri RF, Lesion ROC)
    4. 16×16 Neural Sketchpad, 8×8 Tensor Downsampler & Cosine Classifier
    5. Generative Footer Topology Canvas (TSP, Neural Net, Attractor, Kolam)
+
+   Performance architecture:
+   - Cached theme palette refreshed only on data-theme MutationObserver
+   - ResizeObserver-cached dimensions (zero per-frame getBoundingClientRect)
+   - IntersectionObserver + visibilitychange pause all offscreen rAF loops
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const cssVar = (name, fallback) => {
-    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return val || fallback;
+  const palette = {
+    bg: '#08090c',
+    ink: '#f3f2ed',
+    ink3: '#83889a',
+    line: 'rgba(255,255,255,0.085)',
+    line2: 'rgba(255,255,255,0.16)',
+    grid: 'rgba(148,163,184,0.09)',
+    gridAccent: 'rgba(56,189,248,0.16)',
+    accent: '#38bdf8',
+    accent2: '#818cf8',
+    accent3: '#34d399',
+    surface2: '#151924'
   };
+
+  const themeListeners = new Set();
+  const visibilityKickers = new Set();
+
+  function refreshPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const read = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+    palette.bg = read('--bg', palette.bg);
+    palette.ink = read('--ink', palette.ink);
+    palette.ink3 = read('--ink-3', palette.ink3);
+    palette.line = read('--line', palette.line);
+    palette.line2 = read('--line-2', palette.line2);
+    palette.grid = read('--grid', palette.grid);
+    palette.gridAccent = read('--grid-accent', palette.gridAccent);
+    palette.accent = read('--accent', palette.accent);
+    palette.accent2 = read('--accent-2', palette.accent2);
+    palette.accent3 = read('--accent-3', palette.accent3);
+    palette.surface2 = read('--surface-2', palette.surface2);
+  }
+
+  function onThemeChange(cb) {
+    themeListeners.add(cb);
+  }
+
+  function initThemeObserver() {
+    refreshPalette();
+    if ('MutationObserver' in window) {
+      const mo = new MutationObserver(() => {
+        refreshPalette();
+        themeListeners.forEach(cb => cb());
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        visibilityKickers.forEach(fn => fn());
+      }
+    });
+  }
+
+  /**
+   * Drives a canvas via ResizeObserver + IntersectionObserver without calling
+   * getBoundingClientRect() or getComputedStyle() inside requestAnimationFrame.
+   * Return false from drawFrame(w, h) to stop scheduling frames until kicked.
+   */
+  function createCanvasLoop(canvas, ctx, drawFrame) {
+    let w = 0;
+    let h = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let visible = !('IntersectionObserver' in window);
+    let rafId = null;
+
+    function applySize(nw, nh) {
+      const nextW = Math.max(0, nw);
+      const nextH = Math.max(0, nh);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextW === w && nextH === h && nextDpr === dpr) return;
+      w = nextW;
+      h = nextH;
+      dpr = nextDpr;
+      const pw = Math.max(1, Math.floor(w * dpr));
+      const ph = Math.max(1, Math.floor(h * dpr));
+      if (canvas.width !== pw) canvas.width = pw;
+      if (canvas.height !== ph) canvas.height = ph;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function frame() {
+      rafId = null;
+      if (!visible || document.hidden || w <= 0 || h <= 0) return;
+      const keepGoing = drawFrame(w, h);
+      if (keepGoing !== false && visible && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function kick() {
+      if (rafId !== null || !visible || document.hidden || w <= 0 || h <= 0) return;
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function renderNow() {
+      if (w > 0 && h > 0) drawFrame(w, h);
+    }
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        applySize(entry.contentRect.width, entry.contentRect.height);
+        if (w > 0 && h > 0) {
+          if (visible && !document.hidden) kick();
+          else renderNow();
+        } else {
+          stop();
+        }
+      });
+      ro.observe(canvas);
+    } else {
+      const syncFallback = () => {
+        const r = canvas.getBoundingClientRect();
+        applySize(r.width, r.height);
+        kick();
+      };
+      syncFallback();
+      window.addEventListener('resize', syncFallback);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        const isVis = entries.some(e => e.isIntersecting);
+        visible = isVis;
+        if (visible) kick();
+        else stop();
+      }, { rootMargin: '120px' });
+      io.observe(canvas);
+    }
+
+    visibilityKickers.add(kick);
+    onThemeChange(() => {
+      if (visible) kick();
+      else renderNow();
+    });
+
+    return {
+      kick,
+      renderNow,
+      getWidth: () => w,
+      getHeight: () => h
+    };
+  }
 
   /* ------------------------------------------------------------------------
      1. SIDEBAR SGD LOSS CONVERGENCE LAB
@@ -32,33 +184,10 @@
 
     let points = [];
     let particles = [];
-    let targetLen = 58;
+    const targetLen = 58;
     let cursor = 0;
     let seed = Math.random() * 100;
-    let rafId = null;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function generateCurve() {
-      points = [];
-      let base = 0.88 + Math.random() * 0.1;
-      for (let i = 0; i < targetLen; i++) {
-        const t = i / (targetLen - 1);
-        const decay = Math.exp(-3.4 * t);
-        const ripple = Math.sin(i * 0.65 + seed) * 0.05 * (1 - t * 0.82);
-        const noise = (Math.random() - 0.5) * 0.045 * (1 - t * 0.78);
-        const val = Math.max(0.012, base * decay + ripple + noise + 0.012);
-        points.push(Math.min(0.98, val));
-      }
-      cursor = 2;
-      spawnBurst(canvas.getBoundingClientRect().width * 0.25, 34);
-    }
+    let loop = null;
 
     function spawnBurst(x, y) {
       for (let i = 0; i < 16; i++) {
@@ -70,33 +199,38 @@
           vy: Math.sin(ang) * spd - 0.4,
           life: 1,
           size: 1.5 + Math.random() * 2.2,
-          color: i % 3 === 0 ? cssVar('--accent-3', '#34d399') : cssVar('--accent', '#38bdf8')
+          color: i % 3 === 0 ? palette.accent3 : palette.accent
         });
       }
     }
 
-    function draw() {
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-      if (w === 0 || h === 0) {
-        rafId = requestAnimationFrame(draw);
-        return;
+    function generateCurve() {
+      points = [];
+      const base = 0.88 + Math.random() * 0.1;
+      for (let i = 0; i < targetLen; i++) {
+        const t = i / (targetLen - 1);
+        const decay = Math.exp(-3.4 * t);
+        const ripple = Math.sin(i * 0.65 + seed) * 0.05 * (1 - t * 0.82);
+        const noise = (Math.random() - 0.5) * 0.045 * (1 - t * 0.78);
+        const val = Math.max(0.012, base * decay + ripple + noise + 0.012);
+        points.push(Math.min(0.98, val));
       }
+      cursor = 2;
+      const cw = loop ? loop.getWidth() : 260;
+      spawnBurst((cw || 260) * 0.25, 34);
+    }
 
+    function draw(w, h) {
       ctx.clearRect(0, 0, w, h);
 
       const padX = 14, padY = 14;
       const plotW = w - padX * 2;
       const plotH = h - padY * 2;
 
-      const accent = cssVar('--accent', '#38bdf8');
-      const accent2 = cssVar('--accent-2', '#818cf8');
-      const accent3 = cssVar('--accent-3', '#34d399');
-      const lineCol = cssVar('--line-2', 'rgba(255,255,255,0.16)');
+      const { accent, accent2, accent3, line2 } = palette;
 
       // Baseline axis
-      ctx.strokeStyle = lineCol;
+      ctx.strokeStyle = line2;
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       ctx.beginPath();
@@ -180,13 +314,12 @@
         cursor += 0.55;
       }
 
-      rafId = requestAnimationFrame(draw);
+      // Pause rAF once convergence curve & burst particles settle
+      return cursor < points.length || particles.length > 0;
     }
 
-    resize();
     generateCurve();
-    draw();
-    window.addEventListener('resize', resize);
+    loop = createCanvasLoop(canvas, ctx, draw);
 
     widget.addEventListener('click', () => {
       runs++;
@@ -194,6 +327,7 @@
       if (runsEl) runsEl.textContent = `⚡ ${runs} runs`;
       seed = Math.random() * 100;
       generateCurve();
+      loop.kick();
     });
   }
 
@@ -206,11 +340,7 @@
     const ctx = canvas.getContext('2d');
 
     const isMini = canvasId === 'csVrpCanvas';
-    const fleetColors = () => [
-      cssVar('--accent', '#38bdf8'),
-      cssVar('--accent-2', '#818cf8'),
-      cssVar('--accent-3', '#34d399')
-    ];
+    const fleetColors = () => [palette.accent, palette.accent2, palette.accent3];
 
     let stops = [];
     let routes = [];
@@ -221,6 +351,7 @@
     let solveMs = 0;
     let pulseT = 0;
     let animTimer = null;
+    let loop = null;
 
     const presets = {
       bengaluru: [
@@ -388,18 +519,19 @@
           return nearestNeighbor(b);
         });
       } else if (algo === '2opt') {
-        // Show quick intermediate NN -> 2-Opt polish
         routes = buckets.map(b => nearestNeighbor(b));
         animTimer = setTimeout(() => {
           routes = buckets.map(b => twoOpt(nearestNeighbor(b)));
           solveMs = Math.max(0.4, performance.now() - t0);
           updateTelemetry();
+          loop?.kick();
         }, 160);
       } else {
         routes = buckets.map(b => simulatedAnnealing(b));
       }
       solveMs = Math.max(0.3, performance.now() - t0);
       updateTelemetry();
+      loop?.kick();
     }
 
     function loadPreset(name) {
@@ -417,139 +549,124 @@
       solve();
     }
 
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    function render(w, h) {
+      ctx.clearRect(0, 0, w, h);
 
-    function render() {
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-      if (w > 0 && h > 0) {
-        ctx.clearRect(0, 0, w, h);
-
-        // Background dot grid
-        const gridCol = cssVar('--grid', 'rgba(148,163,184,0.12)');
-        ctx.fillStyle = gridCol;
-        for (let gx = 16; gx < w; gx += 22) {
-          for (let gy = 16; gy < h; gy += 22) {
-            ctx.fillRect(gx, gy, 1.4, 1.4);
-          }
+      // Background dot grid
+      ctx.fillStyle = palette.grid;
+      for (let gx = 16; gx < w; gx += 22) {
+        for (let gy = 16; gy < h; gy += 22) {
+          ctx.fillRect(gx, gy, 1.4, 1.4);
         }
+      }
 
-        // Faint naive order underlay
-        ctx.strokeStyle = cssVar('--line', 'rgba(255,255,255,0.08)');
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 5]);
+      // Faint naive order underlay
+      ctx.strokeStyle = palette.line;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      stops.forEach((s, i) => {
+        const sx = s.x * w, sy = s.y * h;
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const cols = fleetColors();
+      const { ink, ink3, bg, accent3 } = palette;
+
+      // Draw routes
+      routes.forEach((route, rIdx) => {
+        if (route.length < 2) return;
+        const color = cols[rIdx % cols.length];
+
+        // Glow pass
+        ctx.strokeStyle = color + '2e';
+        ctx.lineWidth = 6;
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        stops.forEach((s, i) => {
-          const sx = s.x * w, sy = s.y * h;
-          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        route.forEach((idx, i) => {
+          const p = stops[idx];
+          if (!p) return;
+          if (i === 0) ctx.moveTo(p.x * w, p.y * h);
+          else ctx.lineTo(p.x * w, p.y * h);
         });
+        ctx.closePath();
         ctx.stroke();
-        ctx.setLineDash([]);
 
-        const cols = fleetColors();
-        const ink = cssVar('--ink', '#f3f2ed');
-        const bg = cssVar('--bg', '#08090c');
+        // Crisp edge pass
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        route.forEach((idx, i) => {
+          const p = stops[idx];
+          if (!p) return;
+          if (i === 0) ctx.moveTo(p.x * w, p.y * h);
+          else ctx.lineTo(p.x * w, p.y * h);
+        });
+        ctx.closePath();
+        ctx.stroke();
 
-        // Draw routes
-        routes.forEach((route, rIdx) => {
-          if (route.length < 2) return;
-          const color = cols[rIdx % cols.length];
-
-          // Glow pass
-          ctx.strokeStyle = color + '2e';
-          ctx.lineWidth = 6;
-          ctx.lineJoin = 'round';
+        // Moving courier telemetry packet
+        const segCount = route.length;
+        const progress = (pulseT * (0.14 + rIdx * 0.02)) % 1;
+        const segFloat = progress * segCount;
+        const segIdx = Math.floor(segFloat);
+        const localT = segFloat - segIdx;
+        const pA = stops[route[segIdx]];
+        const pB = stops[route[(segIdx + 1) % segCount]];
+        if (pA && pB) {
+          const px = (pA.x + (pB.x - pA.x) * localT) * w;
+          const py = (pA.y + (pB.y - pA.y) * localT) * h;
+          ctx.fillStyle = ink;
           ctx.beginPath();
-          route.forEach((idx, i) => {
-            const p = stops[idx];
-            if (!p) return;
-            if (i === 0) ctx.moveTo(p.x * w, p.y * h);
-            else ctx.lineTo(p.x * w, p.y * h);
-          });
-          ctx.closePath();
-          ctx.stroke();
-
-          // Crisp edge pass
+          ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+          ctx.fill();
           ctx.strokeStyle = color;
           ctx.lineWidth = 2;
-          ctx.beginPath();
-          route.forEach((idx, i) => {
-            const p = stops[idx];
-            if (!p) return;
-            if (i === 0) ctx.moveTo(p.x * w, p.y * h);
-            else ctx.lineTo(p.x * w, p.y * h);
-          });
-          ctx.closePath();
           ctx.stroke();
+        }
+      });
 
-          // Moving courier telemetry packet
-          const segCount = route.length;
-          const progress = (pulseT * (0.14 + rIdx * 0.02)) % 1;
-          const segFloat = progress * segCount;
-          const segIdx = Math.floor(segFloat);
-          const localT = segFloat - segIdx;
-          const pA = stops[route[segIdx]];
-          const pB = stops[route[(segIdx + 1) % segCount]];
-          if (pA && pB) {
-            const px = (pA.x + (pB.x - pA.x) * localT) * w;
-            const py = (pA.y + (pB.y - pA.y) * localT) * h;
-            ctx.fillStyle = ink;
-            ctx.beginPath();
-            ctx.arc(px, py, 3.8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2;
-            ctx.stroke();
+      // Draw stops
+      ctx.font = '500 9.5px "IBM Plex Mono", monospace';
+      stops.forEach((s) => {
+        const sx = s.x * w;
+        const sy = s.y * h;
+        if (s.depot) {
+          ctx.fillStyle = accent3;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = ink;
+          ctx.fillText('DEPOT', sx + 11, sy + 3);
+        } else {
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          if (s.label && !isMini) {
+            ctx.fillStyle = ink3;
+            ctx.fillText(s.label, sx + 8, sy + 3);
           }
-        });
+        }
+      });
 
-        // Draw stops
-        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
-        stops.forEach((s, i) => {
-          const sx = s.x * w;
-          const sy = s.y * h;
-          if (s.depot) {
-            ctx.fillStyle = cssVar('--accent-3', '#34d399');
-            ctx.beginPath();
-            ctx.arc(sx, sy, 8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = bg;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = ink;
-            ctx.fillText('DEPOT', sx + 11, sy + 3);
-          } else {
-            ctx.fillStyle = bg;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 5.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = ink;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            if (s.label && !isMini) {
-              ctx.fillStyle = cssVar('--ink-3', '#83889a');
-              ctx.fillText(s.label, sx + 8, sy + 3);
-            }
-          }
-        });
-      }
       pulseT += 0.016;
-      requestAnimationFrame(render);
+      return true;
     }
 
     canvas.addEventListener('click', (e) => {
       const rect = canvas.getBoundingClientRect();
       const nx = Math.min(0.95, Math.max(0.05, (e.clientX - rect.left) / rect.width));
       const ny = Math.min(0.92, Math.max(0.08, (e.clientY - rect.top) / rect.height));
-      // Remove nearby non-depot stop if clicking directly on it
       let removed = false;
       for (let i = 1; i < stops.length; i++) {
         if (Math.hypot((stops[i].x - nx) * rect.width, (stops[i].y - ny) * rect.height) < 16) {
@@ -564,10 +681,8 @@
       solve();
     });
 
-    resize();
     loadPreset('bengaluru');
-    render();
-    window.addEventListener('resize', resize);
+    loop = createCanvasLoop(canvas, ctx, render);
 
     return {
       setAlgo(a) { algo = a; solve(); },
@@ -590,26 +705,13 @@
         { x: 0.16, y: 0.52 }, { x: 0.30, y: 0.28 }, { x: 0.44, y: 0.66 },
         { x: 0.56, y: 0.32 }, { x: 0.72, y: 0.58 }, { x: 0.85, y: 0.34 }
       ];
-      function draw1() {
-        const r = c1.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (c1.width !== Math.floor(r.width * dpr)) {
-          c1.width = Math.floor(r.width * dpr);
-          c1.height = Math.floor(r.height * dpr);
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = r.width, h = r.height;
+      createCanvasLoop(c1, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
+        const { accent, accent2, accent3, gridAccent, bg } = palette;
 
-        const accent = cssVar('--accent', '#38bdf8');
-        const accent2 = cssVar('--accent-2', '#818cf8');
-        const accent3 = cssVar('--accent-3', '#34d399');
-
-        // Dot matrix
-        ctx.fillStyle = cssVar('--grid-accent', 'rgba(56,189,248,0.16)');
+        ctx.fillStyle = gridAccent;
         for (let x = 14; x < w; x += 20) for (let y = 14; y < h; y += 20) ctx.fillRect(x, y, 1.3, 1.3);
 
-        // LSTM Demand Sine Forecast across bottom
         ctx.beginPath();
         for (let x = 0; x <= w; x += 6) {
           const xn = x / w;
@@ -620,14 +722,12 @@
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
-        // Route edges
         ctx.strokeStyle = accent;
         ctx.lineWidth = 2;
         ctx.beginPath();
         nodes.forEach((n, i) => i === 0 ? ctx.moveTo(n.x * w, n.y * h) : ctx.lineTo(n.x * w, n.y * h));
         ctx.stroke();
 
-        // Moving packet
         const p = (t * 0.28) % 1;
         const sf = p * (nodes.length - 1);
         const si = Math.floor(sf), lt = sf - si;
@@ -642,7 +742,7 @@
         }
 
         nodes.forEach((n, i) => {
-          ctx.fillStyle = cssVar('--bg', '#08090c');
+          ctx.fillStyle = bg;
           ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 5.5, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = i === 0 ? accent3 : accent;
           ctx.lineWidth = 2;
@@ -650,9 +750,8 @@
         });
 
         t += 0.016;
-        requestAnimationFrame(draw1);
-      }
-      draw1();
+        return true;
+      });
     }
 
     // 02: Agriculture ML — Random Forest Feature Importance & Yield Bars
@@ -667,18 +766,11 @@
         { k: 'Crop Area', v: 0.41 }
       ];
       let t = 0;
-      function draw2() {
-        const r = c2.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (c2.width !== Math.floor(r.width * dpr)) {
-          c2.width = Math.floor(r.width * dpr);
-          c2.height = Math.floor(r.height * dpr);
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = r.width, h = r.height;
+      createCanvasLoop(c2, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
+        const { grid, accent3, accent, ink3, ink, line } = palette;
 
-        ctx.fillStyle = cssVar('--grid', 'rgba(148,163,184,0.1)');
+        ctx.fillStyle = grid;
         for (let x = 14; x < w; x += 22) for (let y = 14; y < h; y += 22) ctx.fillRect(x, y, 1.2, 1.2);
 
         const startX = Math.max(24, w * 0.1);
@@ -686,11 +778,6 @@
         const startY = 66;
         const rowGap = 27;
         ctx.font = '500 10.5px "IBM Plex Mono", monospace';
-
-        const accent3 = cssVar('--accent-3', '#34d399');
-        const accent = cssVar('--accent', '#38bdf8');
-        const ink3 = cssVar('--ink-3', '#83889a');
-        const line = cssVar('--line', 'rgba(255,255,255,0.08)');
 
         features.forEach((f, i) => {
           const y = startY + i * rowGap;
@@ -708,14 +795,13 @@
           ctx.fillStyle = grad;
           ctx.fillRect(bx, y + 1, barMaxW * Math.min(1, pulse), 10);
 
-          ctx.fillStyle = cssVar('--ink', '#f3f2ed');
-          ctx.fillText((pulse).toFixed(2), bx + barMaxW + 10, y + 10);
+          ctx.fillStyle = ink;
+          ctx.fillText(pulse.toFixed(2), bx + barMaxW + 10, y + 10);
         });
 
         t += 0.016;
-        requestAnimationFrame(draw2);
-      }
-      draw2();
+        return true;
+      });
     }
 
     // 03: Skin Cancer AI — ROC Curve & Classification Scan Grid
@@ -723,23 +809,10 @@
     if (c3) {
       const ctx = c3.getContext('2d');
       let t = 0;
-      function draw3() {
-        const r = c3.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (c3.width !== Math.floor(r.width * dpr)) {
-          c3.width = Math.floor(r.width * dpr);
-          c3.height = Math.floor(r.height * dpr);
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = r.width, h = r.height;
+      createCanvasLoop(c3, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
+        const { accent2, accent, accent3, ink3, line, line2 } = palette;
 
-        const accent2 = cssVar('--accent-2', '#818cf8');
-        const accent = cssVar('--accent', '#38bdf8');
-        const accent3 = cssVar('--accent-3', '#34d399');
-        const ink3 = cssVar('--ink-3', '#83889a');
-
-        // Left: scanning patch matrix
         const cell = 14, cols = 10, rows = 8;
         const ox = Math.max(24, w * 0.1), oy = 70;
         const scanRow = (t * 2.2) % rows;
@@ -750,17 +823,16 @@
             const nearScan = Math.abs(ry - scanRow) < 0.85;
             ctx.fillStyle = nearScan
               ? accent + '88'
-              : active ? accent2 + '55' : cssVar('--line', 'rgba(255,255,255,0.08)');
+              : active ? accent2 + '55' : line;
             ctx.fillRect(ox + rx * (cell + 3), oy + ry * (cell + 3), cell, cell);
           }
         }
 
-        // Right: ROC curve
         const rx = Math.max(ox + 210, w * 0.56);
         const ry = 66;
         const sz = Math.min(136, w - rx - 30);
         if (sz > 60) {
-          ctx.strokeStyle = cssVar('--line-2', 'rgba(255,255,255,0.16)');
+          ctx.strokeStyle = line2;
           ctx.lineWidth = 1;
           ctx.strokeRect(rx, ry, sz, sz);
 
@@ -789,9 +861,8 @@
         }
 
         t += 0.016;
-        requestAnimationFrame(draw3);
-      }
-      draw3();
+        return true;
+      });
     }
   }
 
@@ -826,7 +897,6 @@
       { color: null, name: 'Eraser' }
     ];
 
-    // Prototype generators (16×16 binary patterns for cosine similarity)
     const protos = [
       { name: 'Ring / 0', fn: (x, y) => Math.abs(Math.hypot(x - 7.5, y - 7.5) - 5.1) < 1.55 },
       { name: 'Cross / +', fn: (x, y) => (Math.abs(x - 7.5) < 1.3 && y >= 2 && y <= 13) || (Math.abs(y - 7.5) < 1.3 && x >= 2 && x <= 13) },
@@ -840,7 +910,6 @@
       return { name: p.name, vec };
     });
 
-    // Build 8×8 heatmap cells
     const hCells = [];
     if (heatmapEl) {
       heatmapEl.innerHTML = '';
@@ -852,7 +921,6 @@
       }
     }
 
-    // Swatches UI
     const swatchRow = document.getElementById('swatchRow');
     if (swatchRow) {
       swatches.forEach((sw, i) => {
@@ -875,8 +943,7 @@
       const px = padCanvas.width / N;
       ctx.clearRect(0, 0, padCanvas.width, padCanvas.height);
 
-      // Grid lines
-      ctx.strokeStyle = cssVar('--line', 'rgba(255,255,255,0.08)');
+      ctx.strokeStyle = palette.line;
       ctx.lineWidth = 1;
       for (let i = 0; i <= N; i++) {
         ctx.beginPath();
@@ -886,7 +953,7 @@
       }
 
       if (mirror) {
-        ctx.strokeStyle = cssVar('--accent', '#38bdf8') + '66';
+        ctx.strokeStyle = palette.accent + '66';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(padCanvas.width / 2, 0);
@@ -912,7 +979,6 @@
       let symMatches = 0;
       let symPairs = 0;
 
-      // 8x8 average pool
       for (let hy = 0; hy < 8; hy++) {
         for (let hx = 0; hx < 8; hx++) {
           let sum = 0;
@@ -927,7 +993,7 @@
           if (cell) {
             cell.style.background = avg > 0
               ? `rgba(56, 189, 248, ${0.15 + avg * 0.85})`
-              : cssVar('--surface-2', '#151924');
+              : palette.surface2;
           }
         }
       }
@@ -951,7 +1017,6 @@
       if (symEl) symEl.textContent = `${symPct}%`;
       if (entEl) entEl.textContent = `${entropy.toFixed(2)} b`;
 
-      // Cosine similarity + temperature softmax
       const normA = Math.sqrt(activeCount) || 1;
       const sims = protos.map(p => {
         let dot = 0, normB2 = 0;
@@ -1033,7 +1098,6 @@
       drawPad();
     });
 
-    // Pattern Wall (Local persisted + 8 curated algorithmic glyphs)
     const WALL_KEY = 'ag_pattern_wall_v1';
     const curatedWall = [
       { name: 'Kolam Node', author: 'Preset', grid: protos[1].vec.map((v, i) => (v || protos[5].vec[i]) ? '#38bdf8' : null) },
@@ -1101,7 +1165,7 @@
       } catch (_) {}
     });
 
-    // Seed with Kolam/Ring mashup on first load so inspector looks alive instantly
+    onThemeChange(drawPad);
     loadSample(0);
     renderWall();
   }
@@ -1124,133 +1188,115 @@
       return x - Math.floor(x);
     }
 
-    function resize() {
-      const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(r.width * dpr));
-      canvas.height = Math.max(1, Math.floor(r.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    function draw(w, h) {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      const { accent: a1, accent2: a2, accent3: a3, line2, ink } = palette;
 
-    function draw() {
-      const r = canvas.getBoundingClientRect();
-      const w = r.width, h = r.height;
-      if (w > 0 && h > 0) {
-        ctx.clearRect(0, 0, w, h);
-        const cx = w / 2, cy = h / 2;
-        const a1 = cssVar('--accent', '#38bdf8');
-        const a2 = cssVar('--accent-2', '#818cf8');
-        const a3 = cssVar('--accent-3', '#34d399');
-
-        if (mode === 'kolam') {
-          // Nodal Eulerian symmetry graph — subtle Bengaluru/South Indian tribute
-          const petals = 4 + Math.floor(seeded(1) * 5) * 2;
-          const rings = 3;
-          ctx.lineWidth = 1.6;
-          for (let ri = 1; ri <= rings; ri++) {
-            const rad = 28 + ri * 25;
-            ctx.beginPath();
-            for (let i = 0; i <= 180; i++) {
-              const th = (i / 180) * Math.PI * 2;
-              const mod = Math.cos(petals * th + t * 0.45 * (ri % 2 === 0 ? 1 : -1)) * (11 + ri * 4);
-              const px = cx + Math.cos(th) * (rad + mod);
-              const py = cy + Math.sin(th) * (rad + mod) * 0.88;
-              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
-            ctx.strokeStyle = ri === 1 ? a3 : ri === 2 ? a1 : a2;
-            ctx.stroke();
-          }
-          // Dot lattice
-          ctx.fillStyle = a1;
-          for (let gx = -2; gx <= 2; gx++) {
-            for (let gy = -2; gy <= 2; gy++) {
-              if (Math.abs(gx) + Math.abs(gy) <= 3) {
-                ctx.beginPath();
-                ctx.arc(cx + gx * 26, cy + gy * 24, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-          }
-        } else if (mode === 'attractor') {
-          // Clifford Strange Attractor trajectory
-          const a = -1.4 + (seeded(2) - 0.5) * 0.9;
-          const b = 1.6 + (seeded(3) - 0.5) * 0.8;
-          const c = 1.0 + (seeded(4) - 0.5) * 0.8;
-          const d = 0.7 + (seeded(5) - 0.5) * 0.8;
-          let x = 0.1, y = 0.1;
-          ctx.fillStyle = a1;
-          for (let i = 0; i < 1800; i++) {
-            const nx = Math.sin(a * y) + c * Math.cos(a * x);
-            const ny = Math.sin(b * x) + d * Math.cos(b * y);
-            x = nx; y = ny;
-            const px = cx + x * 52 + Math.sin(t * 0.5) * 4;
-            const py = cy + y * 48;
-            ctx.globalAlpha = 0.35 + (i % 3) * 0.16;
-            ctx.fillStyle = i % 3 === 0 ? a1 : i % 3 === 1 ? a2 : a3;
-            ctx.fillRect(px, py, 1.8, 1.8);
-          }
-          ctx.globalAlpha = 1;
-        } else if (mode === 'nn') {
-          // Forward-pass Neural Net topology
-          const layers = [4, 6, 5, 3];
-          const pos = [];
-          layers.forEach((cnt, li) => {
-            const lx = 58 + (li / (layers.length - 1)) * (w - 116);
-            const arr = [];
-            for (let ni = 0; ni < cnt; ni++) {
-              const ly = cy + (ni - (cnt - 1) / 2) * 32;
-              arr.push({ x: lx, y: ly });
-            }
-            pos.push(arr);
-          });
-          for (let l = 0; l < pos.length - 1; l++) {
-            pos[l].forEach((p1, i) => {
-              pos[l + 1].forEach((p2, j) => {
-                const wgt = Math.abs(Math.sin(t * 1.4 + i * 1.1 + j * 0.7 + seed));
-                ctx.strokeStyle = wgt > 0.72 ? a3 + 'aa' : cssVar('--line-2', 'rgba(255,255,255,0.12)');
-                ctx.lineWidth = wgt > 0.72 ? 1.5 : 0.7;
-                ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-              });
-            });
-          }
-          pos.forEach((layer, li) => {
-            layer.forEach((p, ni) => {
-              const act = 0.5 + 0.5 * Math.sin(t * 2 - li * 0.9 + ni);
-              ctx.fillStyle = act > 0.6 ? a1 : a2;
-              ctx.beginPath(); ctx.arc(p.x, p.y, 4.5 + act * 1.6, 0, Math.PI * 2); ctx.fill();
-            });
-          });
-        } else if (mode === 'tsp') {
-          // Procedural radial optimal loop
-          const pts = [];
-          const count = 16;
-          for (let i = 0; i < count; i++) {
-            const ang = (i / count) * Math.PI * 2;
-            const rad = 54 + seeded(i + 10) * 52;
-            pts.push({ x: cx + Math.cos(ang + t * 0.14) * rad, y: cy + Math.sin(ang + t * 0.14) * rad * 0.85 });
-          }
-          ctx.strokeStyle = a1;
-          ctx.lineWidth = 1.8;
+      if (mode === 'kolam') {
+        const petals = 4 + Math.floor(seeded(1) * 5) * 2;
+        const rings = 3;
+        ctx.lineWidth = 1.6;
+        for (let ri = 1; ri <= rings; ri++) {
+          const rad = 28 + ri * 25;
           ctx.beginPath();
-          pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-          ctx.closePath();
-          ctx.stroke();
-
-          ctx.strokeStyle = a3 + '55';
-          ctx.lineWidth = 1;
-          for (let i = 0; i < pts.length; i++) {
-            const p = pts[i], q = pts[(i + 5) % pts.length];
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          for (let i = 0; i <= 180; i++) {
+            const th = (i / 180) * Math.PI * 2;
+            const mod = Math.cos(petals * th + t * 0.45 * (ri % 2 === 0 ? 1 : -1)) * (11 + ri * 4);
+            const px = cx + Math.cos(th) * (rad + mod);
+            const py = cy + Math.sin(th) * (rad + mod) * 0.88;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
-
-          pts.forEach((p, i) => {
-            ctx.fillStyle = i === 0 ? a3 : cssVar('--ink', '#f3f2ed');
-            ctx.beginPath(); ctx.arc(p.x, p.y, i === 0 ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = ri === 1 ? a3 : ri === 2 ? a1 : a2;
+          ctx.stroke();
+        }
+        ctx.fillStyle = a1;
+        for (let gx = -2; gx <= 2; gx++) {
+          for (let gy = -2; gy <= 2; gy++) {
+            if (Math.abs(gx) + Math.abs(gy) <= 3) {
+              ctx.beginPath();
+              ctx.arc(cx + gx * 26, cy + gy * 24, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      } else if (mode === 'attractor') {
+        const a = -1.4 + (seeded(2) - 0.5) * 0.9;
+        const b = 1.6 + (seeded(3) - 0.5) * 0.8;
+        const c = 1.0 + (seeded(4) - 0.5) * 0.8;
+        const d = 0.7 + (seeded(5) - 0.5) * 0.8;
+        let x = 0.1, y = 0.1;
+        ctx.fillStyle = a1;
+        for (let i = 0; i < 1800; i++) {
+          const nx = Math.sin(a * y) + c * Math.cos(a * x);
+          const ny = Math.sin(b * x) + d * Math.cos(b * y);
+          x = nx; y = ny;
+          const px = cx + x * 52 + Math.sin(t * 0.5) * 4;
+          const py = cy + y * 48;
+          ctx.globalAlpha = 0.35 + (i % 3) * 0.16;
+          ctx.fillStyle = i % 3 === 0 ? a1 : i % 3 === 1 ? a2 : a3;
+          ctx.fillRect(px, py, 1.8, 1.8);
+        }
+        ctx.globalAlpha = 1;
+      } else if (mode === 'nn') {
+        const layers = [4, 6, 5, 3];
+        const pos = [];
+        layers.forEach((cnt, li) => {
+          const lx = 58 + (li / (layers.length - 1)) * (w - 116);
+          const arr = [];
+          for (let ni = 0; ni < cnt; ni++) {
+            const ly = cy + (ni - (cnt - 1) / 2) * 32;
+            arr.push({ x: lx, y: ly });
+          }
+          pos.push(arr);
+        });
+        for (let l = 0; l < pos.length - 1; l++) {
+          pos[l].forEach((p1, i) => {
+            pos[l + 1].forEach((p2, j) => {
+              const wgt = Math.abs(Math.sin(t * 1.4 + i * 1.1 + j * 0.7 + seed));
+              ctx.strokeStyle = wgt > 0.72 ? a3 + 'aa' : line2;
+              ctx.lineWidth = wgt > 0.72 ? 1.5 : 0.7;
+              ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+            });
           });
         }
+        pos.forEach((layer, li) => {
+          layer.forEach((p, ni) => {
+            const act = 0.5 + 0.5 * Math.sin(t * 2 - li * 0.9 + ni);
+            ctx.fillStyle = act > 0.6 ? a1 : a2;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 4.5 + act * 1.6, 0, Math.PI * 2); ctx.fill();
+          });
+        });
+      } else if (mode === 'tsp') {
+        const pts = [];
+        const count = 16;
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2;
+          const rad = 54 + seeded(i + 10) * 52;
+          pts.push({ x: cx + Math.cos(ang + t * 0.14) * rad, y: cy + Math.sin(ang + t * 0.14) * rad * 0.85 });
+        }
+        ctx.strokeStyle = a1;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.strokeStyle = a3 + '55';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i], q = pts[(i + 5) % pts.length];
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+
+        pts.forEach((p, i) => {
+          ctx.fillStyle = i === 0 ? a3 : ink;
+          ctx.beginPath(); ctx.arc(p.x, p.y, i === 0 ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
+        });
       }
+
       t += 0.016;
-      requestAnimationFrame(draw);
+      return true;
     }
 
     const labels = {
@@ -1264,24 +1310,25 @@
       if (labelEl) labelEl.textContent = `${labels[mode]}${seed}`;
     };
 
+    const loop = createCanvasLoop(canvas, ctx, draw);
+
     document.querySelectorAll('[data-artifact]').forEach(btn => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.artifact;
         document.querySelectorAll('[data-artifact]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         syncLabel();
+        loop.kick();
       });
     });
 
     document.getElementById('artifactShuffleBtn')?.addEventListener('click', () => {
       seed = Math.floor(Math.random() * 999);
       syncLabel();
+      loop.kick();
     });
 
-    resize();
     syncLabel();
-    draw();
-    window.addEventListener('resize', resize);
   }
 
   /* ------------------------------------------------------------------------
@@ -1289,6 +1336,7 @@
      ------------------------------------------------------------------------ */
   window.AGSolvers = {
     init() {
+      initThemeObserver();
       initSgdLab();
       const vrp = createVrpOptimizer('vrpCanvas');
       if (vrp) {

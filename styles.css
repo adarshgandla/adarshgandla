@@ -267,102 +267,6 @@ img {
 }
 
 /* ==========================================================================
-   PRELOADER — Fast Algorithmic Init
-   ========================================================================== */
-#boot-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 24px;
-  transition: opacity 0.45s var(--ease-out), visibility 0.45s var(--ease-out);
-  cursor: pointer;
-}
-
-#boot-loader.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.boot-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--grid-accent) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(circle at center, black 15%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at center, black 15%, transparent 72%);
-  pointer-events: none;
-}
-
-.boot-monogram {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  display: grid;
-  place-items: center;
-  box-shadow: var(--shadow-md);
-}
-
-.boot-title {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.boot-title .dot {
-  color: var(--accent);
-}
-
-.boot-console {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-3);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.boot-bar {
-  position: relative;
-  width: 216px;
-  height: 8px;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 4px;
-}
-
-.boot-seg {
-  border-radius: 2px;
-  background: var(--line);
-  transition: background 0.14s ease, box-shadow 0.14s ease;
-}
-
-.boot-seg.active {
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-ring);
-}
-
-.boot-hint {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-4);
-}
-
-/* ==========================================================================
    APP SHELL — Sticky Command Sidebar + Main Editorial Column
    ========================================================================== */
 .shell {
@@ -444,18 +348,37 @@ img {
 }
 
 .pulse-dot {
+  position: relative;
   width: 6.5px;
   height: 6.5px;
   border-radius: 50%;
   background: var(--accent-3);
-  box-shadow: 0 0 0 3px var(--accent-3-soft);
-  animation: pulseRing 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
 
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--accent-3-soft);
+  transform: scale(0.75);
+  opacity: 0.9;
+  animation: pulseRing 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.pulse-dot.pulse-accent {
+  background: var(--accent);
+}
+
+.pulse-dot.pulse-accent::after {
+  background: var(--accent-soft);
+}
+
 @keyframes pulseRing {
-  0%, 100% { box-shadow: 0 0 0 2px var(--accent-3-soft); opacity: 1; }
-  50% { box-shadow: 0 0 0 5px transparent; opacity: 0.72; }
+  0%, 100% { transform: scale(0.75); opacity: 0.95; }
+  50% { transform: scale(1.45); opacity: 0; }
 }
 
 .side-identity {
@@ -537,7 +460,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  transition: all var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
   white-space: nowrap;
 }
 
@@ -632,7 +555,7 @@ img {
   border: 1px solid var(--accent-ring);
   padding: 2px 8px;
   border-radius: 5px;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .mini-copy-btn:hover {
@@ -754,7 +677,7 @@ img {
   background: var(--pill);
   color: var(--ink-3);
   border: 1px solid var(--line);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .cli-chip:hover {
@@ -851,7 +774,7 @@ img {
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--ink-2);
-  transition: all var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
 }
 
 .side-action-btn svg {
@@ -1010,7 +933,7 @@ img {
   border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .hero-kbd-hint:hover,
@@ -1139,7 +1062,7 @@ kbd {
   border: 1px solid var(--line-2);
   background: var(--surface);
   color: var(--ink);
-  transition: all var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
   white-space: nowrap;
 }
 
@@ -1377,7 +1300,7 @@ kbd {
   padding: 8px 4px;
   border-radius: var(--r-sm);
   border: 1px solid transparent;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .j-stop:hover {
@@ -1408,6 +1331,10 @@ kbd {
   color: var(--ink-3);
 }
 
+.j-stop.active .j-stop-sub {
+  color: var(--ink-2);
+}
+
 .journey-detail {
   margin-top: 14px;
   padding: 13px 15px;
@@ -1431,7 +1358,7 @@ kbd {
   flex-shrink: 0;
 }
 
-.journey-detail-text h4 {
+.journey-detail-text h3 {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
@@ -1505,7 +1432,7 @@ kbd {
   padding: 4px 10px;
   border-radius: 6px;
   color: var(--ink-3);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .view-switch button.active {
@@ -1596,7 +1523,7 @@ kbd {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .opt-chip:hover {
@@ -1793,7 +1720,7 @@ kbd {
   place-items: center;
   color: var(--ink-2);
   flex-shrink: 0;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .case-card:hover .case-arrow {
@@ -1847,7 +1774,7 @@ kbd {
   font-family: var(--font-mono);
   font-size: 11.2px;
   color: var(--ink-2);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
   margin-left: auto;
 }
 
@@ -2016,7 +1943,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: all var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
   box-shadow: inset 0 1px 0 var(--hi);
 }
 
@@ -2276,7 +2203,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .skill-tab:hover {
@@ -2316,7 +2243,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   background: var(--bg-2);
   font-family: var(--font-mono);
   font-size: 11.8px;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .skill-node:hover {
@@ -2530,7 +2457,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   flex-direction: column;
   gap: 6px;
   cursor: pointer;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .pattern-tile:hover {
@@ -2714,7 +2641,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 10.6px;
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .inspect-trigger:hover, .inspect-trigger.active {
@@ -2789,7 +2716,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-2);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
   position: relative;
 }
 
@@ -2819,7 +2746,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all 0.2s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s var(--ease-out);
 }
 
 .font-menu.open {
@@ -2869,7 +2796,7 @@ input[type="range"].clean-range::-webkit-slider-thumb {
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: all 0.25s var(--ease-out);
+  transition: color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out);
 }
 
 .back-top.show {
@@ -3046,7 +2973,7 @@ body.inspect-on #inspect-grid {
   opacity: 0;
   transform: translateX(-50%) translateY(10px);
   pointer-events: none;
-  transition: all 0.28s var(--ease-out);
+  transition: color 0.28s var(--ease-out), background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), transform 0.28s var(--ease-out), opacity 0.28s var(--ease-out);
   max-width: calc(100vw - 32px);
   text-align: center;
 }
@@ -3215,7 +3142,7 @@ body.inspect-on #inspect-grid {
   display: grid;
   place-items: center;
   color: var(--ink);
-  transition: all var(--t-fast);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
 }
 
 .cs-step-btn:hover {

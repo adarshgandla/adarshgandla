@@ -4,34 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Adarsh Gandla — AI-ML Engineer, Computational Intelligence, Google OR-Tools VRP/TSP Solvers, TensorFlow LSTM Forecasting & Python Architecture.">
-  <link rel="icon" type="image/jpeg" href="profile.jpeg">
-  <link rel="apple-touch-icon" href="profile.jpeg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <title>Adarsh Gandla — AI-ML &amp; Computational Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- FAST SKIPPABLE ALGORITHMIC PRELOADER -->
-  <div id="boot-loader" role="status" aria-live="polite" title="Click anywhere to skip">
-    <div class="boot-grid-bg"></div>
-    <div class="boot-monogram">
-      <div class="ag-badge" style="width:36px;height:36px;font-size:13px;">AG</div>
-    </div>
-    <div class="boot-title">Adarsh Gandla<span class="dot">.</span></div>
-    <div class="boot-console">
-      <span class="pulse-dot"></span>
-      <span id="bootStatus">initializing systems…</span>
-    </div>
-    <div class="boot-bar" aria-hidden="true">
-      <span class="boot-seg active"></span><span class="boot-seg active"></span><span class="boot-seg"></span><span class="boot-seg"></span>
-      <span class="boot-seg"></span><span class="boot-seg"></span><span class="boot-seg"></span><span class="boot-seg"></span>
-      <span class="boot-seg"></span><span class="boot-seg"></span><span class="boot-seg"></span><span class="boot-seg"></span>
-    </div>
-    <div class="boot-hint">12.9716° N, 77.5946° E · Bengaluru · click to skip</div>
-  </div>
 
   <!-- CODE X-RAY OVERLAYS (Press I) -->
   <div id="inspect-grid" aria-hidden="true"></div>
@@ -70,9 +51,9 @@
       <div class="persona-widget">
         <div class="persona-head">
           <div class="persona-tabs" role="tablist" aria-label="Profile view mode">
-            <button type="button" class="persona-tab active" data-persona="spec" role="tab">Spec</button>
-            <button type="button" class="persona-tab" data-persona="code" role="tab">&lt;/&gt; Python</button>
-            <button type="button" class="persona-tab" data-persona="cli" role="tab">$_ CLI</button>
+            <button type="button" class="persona-tab active" data-persona="spec" role="tab" aria-selected="true">Spec</button>
+            <button type="button" class="persona-tab" data-persona="code" role="tab" aria-selected="false">&lt;/&gt; Python</button>
+            <button type="button" class="persona-tab" data-persona="cli" role="tab" aria-selected="false">$_ CLI</button>
           </div>
         </div>
 
@@ -232,7 +213,10 @@
             <div class="polaroid-tape" aria-hidden="true"></div>
             <div class="polaroid">
               <div class="polaroid-img-frame">
-                <img src="profile.jpeg" alt="Adarsh Gandla portrait">
+                <picture>
+                  <source srcset="profile.webp" type="image/webp">
+                  <img src="profile.jpeg" alt="Adarsh Gandla portrait" width="520" height="503" fetchpriority="high" decoding="async">
+                </picture>
                 <span class="reticle tl"></span>
                 <span class="reticle tr"></span>
                 <span class="reticle bl"></span>
@@ -250,7 +234,7 @@
         <div class="journey-track-card">
           <div class="journey-header">
             <div class="journey-label">
-              <span class="pulse-dot" style="background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);"></span>
+              <span class="pulse-dot pulse-accent"></span>
               <span>optimization path · min Σ cost(e)</span>
             </div>
             <div class="journey-hint">Click any node to inspect →</div>
@@ -294,9 +278,9 @@
           </div>
 
           <div class="journey-detail">
-            <img src="Logos/dsquare-logo.webp" alt="D Square Consulting" class="journey-detail-logo" id="journeyLogo">
+            <img src="Logos/dsquare-logo.webp" alt="D Square Consulting" class="journey-detail-logo" id="journeyLogo" width="128" height="121" decoding="async">
             <div class="journey-detail-text">
-              <h4 id="journeyTitle">AI-ML Apprentice · D Square Consulting Services Pvt Ltd</h4>
+              <h3 id="journeyTitle">AI-ML Apprentice · D Square Consulting Services Pvt Ltd</h3>
               <p id="journeyDesc">Architecting scalable Python ML/DL pipelines and combinatorial routing optimization engines with Google OR-Tools.</p>
             </div>
           </div>
@@ -327,9 +311,9 @@
               <div class="win-dots"><span></span><span></span><span></span></div>
               <span>smart_logistics_solver.py — interactive sandbox</span>
             </div>
-            <div class="view-switch" role="tablist">
-              <button type="button" class="active" data-vrp-view="canvas">Live Graph</button>
-              <button type="button" data-vrp-view="code">&lt;/&gt; OR-Tools Code</button>
+            <div class="view-switch" role="tablist" aria-label="Route optimizer view">
+              <button type="button" class="active" data-vrp-view="canvas" role="tab" aria-selected="true">Live Graph</button>
+              <button type="button" data-vrp-view="code" role="tab" aria-selected="false">&lt;/&gt; OR-Tools Code</button>
             </div>
           </div>
 
@@ -447,7 +431,7 @@
             <div class="case-stage">
               <canvas id="stageLogistics"></canvas>
               <div class="case-stage-badge">
-                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-stage-logo">
+                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-stage-logo" width="124" height="128" loading="lazy" decoding="async">
                 <span>Smart Logistics V4 · Flagship</span>
               </div>
               <div class="case-stage-stat">● Live on Vercel · IJERSEM</div>
@@ -487,7 +471,7 @@
             <div class="case-stage">
               <canvas id="stageAgri"></canvas>
               <div class="case-stage-badge">
-                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-stage-logo">
+                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
                 <span>Crop Yield Prediction ML</span>
               </div>
               <div class="case-stage-stat">Random Forest Regression</div>
@@ -524,7 +508,7 @@
             <div class="case-stage">
               <canvas id="stageCancer"></canvas>
               <div class="case-stage-badge">
-                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-stage-logo">
+                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
                 <span>Skin Lesion AI Research</span>
               </div>
               <div class="case-stage-stat">Healthcare CV Support</div>
@@ -651,7 +635,7 @@
             </div>
             <div class="exp-list">
               <div class="exp-item">
-                <img src="Logos/dsquare-logo.webp" alt="D Square Consulting" class="org-icon">
+                <img src="Logos/dsquare-logo.webp" alt="D Square Consulting" class="org-icon" width="128" height="121" loading="lazy" decoding="async">
                 <div>
                   <div class="exp-head">
                     <span class="exp-role">AI-ML Apprentice</span>
@@ -663,7 +647,7 @@
               </div>
 
               <div class="exp-item">
-                <img src="Logos/edunoverse-logo.webp" alt="EduNoVerse" class="org-icon">
+                <img src="Logos/edunoverse-logo.webp" alt="EduNoVerse" class="org-icon" width="179" height="179" loading="lazy" decoding="async">
                 <div>
                   <div class="exp-head">
                     <span class="exp-role">Data Science Intern</span>
@@ -675,7 +659,7 @@
               </div>
 
               <div class="exp-item">
-                <img src="Logos/vaultofcodes-logo.webp" alt="VaultofCodes" class="org-icon">
+                <img src="Logos/vaultofcodes-logo.webp" alt="VaultofCodes" class="org-icon" width="128" height="78" loading="lazy" decoding="async">
                 <div>
                   <div class="exp-head">
                     <span class="exp-role">Java Programming Intern</span>
@@ -687,7 +671,7 @@
               </div>
 
               <div class="exp-item">
-                <img src="Logos/pantech-logo.webp" alt="Pantech e Learning" class="org-icon">
+                <img src="Logos/pantech-logo.webp" alt="Pantech e Learning" class="org-icon" width="196" height="196" loading="lazy" decoding="async">
                 <div>
                   <div class="exp-head">
                     <span class="exp-role">Data Science Intern</span>
@@ -707,7 +691,7 @@
             </div>
             <div class="edu-block">
               <div style="display:flex;gap:12px;align-items:center;">
-                <img src="Logos/sistk-logo.webp" alt="SISTK" class="org-icon">
+                <img src="Logos/sistk-logo.webp" alt="SISTK" class="org-icon" width="128" height="127" loading="lazy" decoding="async">
                 <div>
                   <div style="font-weight:600;font-size:14px;">B.Tech in Computer Science &amp; Engineering</div>
                   <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);">SISTK, Puttur · 2022 – May 2026</div>
@@ -801,7 +785,7 @@
           <div class="tensor-wall-col">
             <div class="inspector-box">
               <div>
-                <div class="tensor-heatmap" id="tensorHeatmap" aria-label="8x8 pooled tensor heatmap"></div>
+                <div class="tensor-heatmap" id="tensorHeatmap" role="img" aria-label="8x8 pooled tensor heatmap"></div>
                 <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);text-align:center;margin-top:6px;">8×8 avg-pooled tensor</div>
               </div>
               <div>
@@ -888,7 +872,7 @@
 
   <!-- FLOATING GLASS NAVIGATION DOCK -->
   <nav class="dock" aria-label="Primary Dock Navigation">
-    <a href="#top" class="dock-brand" aria-label="Back to top"><span class="ag-badge" style="width:26px;height:26px;font-size:10px;">AG</span></a>
+    <a href="#top" class="dock-brand" aria-label="AG — Back to top"><span class="ag-badge" style="width:26px;height:26px;font-size:10px;">AG</span></a>
     <span class="dock-sep"></span>
     <a href="#solver" class="dock-link">Solver</a>
     <a href="#work" class="dock-link">Work</a>
@@ -932,7 +916,7 @@
     </div>
   </div>
 
-  <script src="solvers.js"></script>
-  <script src="app.js"></script>
+  <script src="solvers.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
