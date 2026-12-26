@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-12-26T06:31:51.995Z",
+  "source": "github-issue-reactions",
+  "counts": {
+    "smart_logistics": 0,
+    "agri_ml": 0,
+    "skin_cancer_ai": 0
+  },
+  "issues": {
+    "skin_cancer_ai": {
+      "number": 4,
+      "url": "https://github.com/adarshgandla/adarshgandla/issues/4"
+    },
+    "agri_ml": {
+      "number": 3,
+      "url": "https://github.com/adarshgandla/adarshgandla/issues/3"
+    },
+    "smart_logistics": {
+      "number": 2,
+      "url": "https://github.com/adarshgandla/adarshgandla/issues/2"
+    }
+  }
+}
