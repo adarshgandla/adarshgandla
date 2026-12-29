@@ -180,7 +180,7 @@
     const ctx = canvas.getContext('2d');
     const STORAGE_KEY = 'ag_sgd_runs_v1';
     let runs = parseInt(localStorage.getItem(STORAGE_KEY) || '42', 10);
-    if (runsEl) runsEl.textContent = `⚡ ${runs} runs`;
+    if (runsEl) runsEl.textContent = `${runs} runs`;
 
     let points = [];
     let particles = [];
@@ -324,7 +324,7 @@
     widget.addEventListener('click', () => {
       runs++;
       localStorage.setItem(STORAGE_KEY, String(runs));
-      if (runsEl) runsEl.textContent = `⚡ ${runs} runs`;
+      if (runsEl) runsEl.textContent = `${runs} runs`;
       seed = Math.random() * 100;
       generateCurve();
       loop.kick();
@@ -552,13 +552,17 @@
     function render(w, h) {
       ctx.clearRect(0, 0, w, h);
 
-      // Background dot grid
-      ctx.fillStyle = palette.grid;
-      for (let gx = 16; gx < w; gx += 22) {
-        for (let gy = 16; gy < h; gy += 22) {
-          ctx.fillRect(gx, gy, 1.4, 1.4);
-        }
+      // Clean subtle Cartesian hairline grid (replaces dot-grid overlay)
+      ctx.strokeStyle = palette.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let gx = 36; gx < w; gx += 44) {
+        ctx.moveTo(gx, 0); ctx.lineTo(gx, h);
       }
+      for (let gy = 36; gy < h; gy += 44) {
+        ctx.moveTo(0, gy); ctx.lineTo(w, gy);
+      }
+      ctx.stroke();
 
       // Faint naive order underlay
       ctx.strokeStyle = palette.line;

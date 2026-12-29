@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <title>Smart Logistics V4 — Case Study | Adarsh Gandla</title>
+  <title>Smart Logistics V4 | Case Study by Adarsh Gandla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link id="activeFontSheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
         <dl class="cs-meta-table">
           <div class="cs-meta-row">
             <dt>Publication</dt>
-            <dd><a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="dot-link">IJERSEM Journal — Read Paper ↗</a></dd>
+            <dd><a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="dot-link">IJERSEM Journal (Read Paper) ↗</a></dd>
           </div>
           <div class="cs-meta-row">
             <dt>Deployment</dt>
@@ -74,7 +74,7 @@
       <div class="lab-shell">
         <div class="lab-topbar">
           <div class="lab-dots-title">
-            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span class="lab-file-tag">VRP</span>
             <span>interactive mini-vrp preview (2 vans)</span>
           </div>
           <span style="font-family:var(--ui-font);font-size:10.5px;color:var(--accent-3);">click grid to mutate stops</span>
@@ -90,7 +90,7 @@
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
         <p>Traditional last-mile logistics plans routes reactively using static spreadsheets and manual hub rules. When regional demand spikes unexpectedly, dispatchers suffer two compounding failures: misallocated fleet capacity and redundant back-tracking across overlapping zones.</p>
-        <p style="margin-top:12px;">Smart Logistics V4 was engineered as a <strong>zero-hardware, software-only intelligence layer</strong> — predicting demand surges first, then feeding spatial priorities straight into a combinatorial route solver.</p>
+        <p style="margin-top:12px;">Smart Logistics V4 was engineered as a <strong>zero-hardware, software-only intelligence layer</strong>: predicting demand surges first, then feeding spatial priorities straight into a combinatorial route solver.</p>
       </div>
     </article>
 
@@ -141,7 +141,7 @@
         <h2>LSTM Demand Forecasting</h2>
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
-        <p>Long Short-Term Memory (LSTM) recurrent networks capture weekly seasonality, spatial clustering, and lag effects across delivery hubs — producing forecasted order volumes ahead of route assignment.</p>
+        <p>Long Short-Term Memory (LSTM) recurrent networks capture weekly seasonality, spatial clustering, and lag effects across delivery hubs to produce forecasted order volumes ahead of route assignment.</p>
         <div class="cs-code-card">
           <div class="cs-code-head">
             <span>forecast_lstm.py</span>
@@ -209,7 +209,7 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
         <h2>Transit Delay Risk</h2>
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
-        <p>Beyond shortest distance, Random Forest classifiers evaluate transit-delay likelihood across route segments using historical time windows and congestion patterns — allowing dispatchers to trade brittle shortest paths for dependable, eco-efficient schedules.</p>
+        <p>Beyond shortest distance, Random Forest classifiers evaluate transit-delay likelihood across route segments using historical time windows and congestion patterns, allowing dispatchers to trade brittle shortest paths for dependable, eco-efficient schedules.</p>
       </div>
     </article>
 
@@ -232,6 +232,8 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
   <footer class="cs-stepper">
     <div><span id="csStepCount" style="color:var(--accent);font-weight:600;">01 / 06</span> · <span id="csStepTitle">The Bottleneck</span></div>
     <div style="display:flex;align-items:center;gap:14px;">
+      <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy</button>
+      <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms</button>
       <span data-ist-clock style="color:var(--ink-3);">--:--:-- IST</span>
       <div class="cs-step-btns">
         <button type="button" class="cs-step-btn" id="csPrev" aria-label="Previous chapter">◀</button>
@@ -351,6 +353,43 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
             <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">{}</span>
           </div>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY & TERMS MODAL -->
+  <div class="legal-backdrop" id="legalBackdrop" role="dialog" aria-modal="true" aria-label="Privacy Policy and Terms of Use">
+    <div class="legal-dialog">
+      <div class="legal-head">
+        <div class="legal-tabs" role="tablist">
+          <button type="button" class="legal-tab active" data-legal-tab="privacy" role="tab" aria-selected="true">Privacy Policy</button>
+          <button type="button" class="legal-tab" data-legal-tab="terms" role="tab" aria-selected="false">Terms of Use</button>
+        </div>
+        <button type="button" class="legal-close" id="legalCloseBtn" aria-label="Close legal notice">Esc</button>
+      </div>
+      <div class="legal-body">
+        <div class="legal-pane active" id="legal-privacy">
+          <h3>Privacy Policy</h3>
+          <p>This static portfolio collects no personal tracking profiles, advertising identifiers, or third-party analytics cookies.</p>
+          <h4>Local Browser Storage</h4>
+          <p>Your browser stores preferences locally using <code>localStorage</code> and <code>sessionStorage</code>: selected theme, 60-30-10 color palette, typography family, saved Neural Sketchpad patterns, and a 10-minute cache of public GitHub repository metadata. None of this data leaves your device.</p>
+          <h4>External Requests</h4>
+          <p>To keep project metrics live, the site requests public data directly from GitHub (<code>api.github.com</code> and <code>raw.githubusercontent.com</code>) and loads fonts from Google Fonts when selected. Those services operate under their own privacy policies.</p>
+          <h4>Contact &amp; Inquiries</h4>
+          <p>Submitting the contact form drafts an email locally via <code>mailto:</code> inside your own email client. Nothing is sent to a backend server. Reach out directly at <strong>adarshgandla.tab@gmail.com</strong>.</p>
+          <div class="legal-updated">Last updated: December 29, 2026</div>
+        </div>
+        <div class="legal-pane" id="legal-terms">
+          <h3>Terms of Use</h3>
+          <p>By browsing this site, you agree to the lightweight terms below.</p>
+          <h4>Content &amp; Research</h4>
+          <p>Project summaries, case studies, graphics, and the custom apex-node mark belong to Adarsh Gandla unless otherwise noted. Organization logos belong to their respective owners and are shown for factual experience attribution.</p>
+          <h4>Interactive Tools</h4>
+          <p>The Route Optimization Lab, Neural Sketchpad, and CLI run client-side for demonstration and educational use. Results are provided as-is without warranty for production dispatch or medical decision-making.</p>
+          <h4>External Links &amp; Endorsements</h4>
+          <p>External links (including Vercel, IJERSEM, LinkedIn, ResearchGate, and GitHub) are governed by their respective platforms. Project endorsements rely on voluntary public GitHub issue reactions.</p>
+          <div class="legal-updated">Contact: adarshgandla.tab@gmail.com</div>
+        </div>
       </div>
     </div>
   </div>

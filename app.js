@@ -1,5 +1,5 @@
 /* ==========================================================================
-   APP.JS — Interactive Orchestrator for Adarsh Gandla's Portfolio
+   APP.JS: Interactive Orchestrator for Adarsh Gandla's Portfolio
    - Fast skippable boot preloader
    - 60-30-10 Dual-Mode Palette Engine (4 Palettes x 2 Modes) & 7-Family Font Switcher
    - Live Bengaluru IST Clock
@@ -55,6 +55,46 @@
       ta.remove();
       showToast(successMsg);
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     PRIVACY & TERMS MODAL
+     ------------------------------------------------------------------------ */
+  function initLegalModal() {
+    const backdrop = document.getElementById('legalBackdrop');
+    if (!backdrop) return;
+    const tabs = backdrop.querySelectorAll('[data-legal-tab]');
+    const panes = backdrop.querySelectorAll('.legal-pane');
+    const closeBtn = document.getElementById('legalCloseBtn');
+
+    function showTab(name) {
+      const target = name === 'terms' ? 'terms' : 'privacy';
+      tabs.forEach(t => {
+        const active = t.dataset.legalTab === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panes.forEach(p => p.classList.toggle('active', p.id === `legal-${target}`));
+    }
+
+    function openLegal(name) {
+      showTab(name);
+      backdrop.classList.add('open');
+    }
+
+    function closeLegal() {
+      backdrop.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-open-legal]').forEach(btn => {
+      btn.addEventListener('click', () => openLegal(btn.dataset.openLegal));
+    });
+    tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.legalTab)));
+    closeBtn?.addEventListener('click', closeLegal);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeLegal(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) closeLegal();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -314,7 +354,7 @@ class AdarshGandla:
 
     const commands = {
       help: () => `<span class="cli-accent">cmds:</span> whoami, stack, paper, role, solve, repos, theme light|dark, palette cobalt|terracotta|mineral|amber, font systems|swiss|journal|redhat|blueprint|monograph|terminal, inspect, contact, clear`,
-      whoami: () => `adarsh_gandla — AI-ML Engineer & Computational Intelligence builder in Bengaluru.`,
+      whoami: () => `adarsh_gandla: AI-ML Engineer & Computational Intelligence builder in Bengaluru.`,
       role: () => `AI-ML Apprentice @ D Square Consulting Services (May 2026–Present). Prev: EduNoVerse, VaultofCodes, Pantech.`,
       stack: () => `Python · Google OR-Tools · TensorFlow (LSTM) · Scikit-Learn · Pandas/NumPy · Java · SQL · Docker`,
       paper: () => `IJERSEM: "Deep Learning-Based Route Optimization and Demand Forecasting for Smart Logistics" → smart-logistics.html`,
@@ -340,7 +380,7 @@ class AdarshGandla:
         activate('code');
         return `Opened profile.py pane.`;
       },
-      sudo: () => `Nice try — root access denied, but coffee invitations are always accepted.`
+      sudo: () => `Nice try: root access denied, though coffee invitations are always welcome.`
     };
 
     function runCmd(raw) {
@@ -720,7 +760,7 @@ class AdarshGandla:
       btn.addEventListener('click', () => {
         const url = issueMap.get(key) || `https://github.com/${GITHUB_USER}/${GITHUB_USER}/issues`;
         const numText = issueNum ? ` #${issueNum}` : '';
-        showToast(`Opening GitHub Issue${numText} — add a 👍 or ❤️ reaction to endorse!`);
+        showToast(`Opening GitHub Issue${numText}: add a reaction to endorse.`);
         window.open(url, '_blank', 'noopener,noreferrer');
       });
     });
@@ -732,6 +772,7 @@ class AdarshGandla:
       const countEl = btn.querySelector('.endorse-count');
       if (countEl && typeof total === 'number') {
         countEl.textContent = String(total);
+        countEl.classList.remove('loading');
       }
     };
 
@@ -764,7 +805,12 @@ class AdarshGandla:
             applyCount(key, total, issue.html_url);
           });
         })
-        .catch(() => {});
+        .catch(() => {}).finally(() => {
+        btns.forEach(b => {
+          const c = b.querySelector('.endorse-count');
+          if (c && c.textContent === '–') { c.textContent = '0'; c.classList.remove('loading'); }
+        });
+      });
     });
   }
 
@@ -827,7 +873,7 @@ class AdarshGandla:
             <div class="repo-card private-card">
               <div>
                 <div class="repo-top">
-                  <span class="repo-badge live">🔒 Private • Active 48h</span>
+                  <span class="repo-badge live">Private · Active 48h</span>
                   <span class="repo-badge">Pulse</span>
                 </div>
                 <div class="repo-name">${escHtml(item.name)}</div>
@@ -872,7 +918,20 @@ class AdarshGandla:
     });
     search?.addEventListener('input', (e) => { query = e.target.value; render(); });
 
-    render();
+    function renderSkeletons() {
+      grid.innerHTML = Array.from({ length: 4 }, () => `
+        <div class="repo-card skeleton-card" aria-hidden="true">
+          <div>
+            <div class="skel-bar skel-badge"></div>
+            <div class="skel-bar skel-title"></div>
+            <div class="skel-bar skel-line"></div>
+            <div class="skel-bar skel-line short"></div>
+          </div>
+          <div class="skel-bar skel-foot"></div>
+        </div>
+      `).join('');
+    }
+    renderSkeletons();
 
     // Live sync with GitHub API + 48h private pulse branch (deferred to idle)
     runWhenIdle(async () => {
@@ -935,10 +994,12 @@ class AdarshGandla:
             banner.textContent = `${publicRepos.length} public repos (${authoredCount} original) · ${activeCount} pushed in last 48h`;
           }
           render();
-        } else if (banner) {
-          banner.textContent = 'Showing 4 featured original repos (live GitHub API offline in current network)';
+        } else {
+          render();
+          if (banner) banner.textContent = 'Showing 4 featured original repos (live GitHub API offline in current network)';
         }
       } catch (_) {
+        render();
         if (banner) {
           banner.textContent = 'Showing 4 featured original repos (live GitHub API offline in current network)';
         }
@@ -959,10 +1020,10 @@ class AdarshGandla:
           if (res.ok) {
             window.open(path, '_blank', 'noopener,noreferrer');
           } else {
-            showToast(`${title} PDF pending upload — email ${EMAIL} for verification.`);
+            showToast(`${title} PDF pending upload. Email ${EMAIL} for verification.`);
           }
         } catch (_) {
-          showToast(`${title} PDF pending upload — email ${EMAIL} for verification.`);
+          showToast(`${title} PDF pending upload. Email ${EMAIL} for verification.`);
         }
       });
     });
@@ -991,7 +1052,7 @@ class AdarshGandla:
       const sender = (document.getElementById('cfEmail')?.value || '').trim();
       const msg = (document.getElementById('cfMsg')?.value || '').trim();
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name || 'Visitor'}`);
-      const body = encodeURIComponent(`${msg}\n\n— ${name}${sender ? ` (${sender})` : ''}`);
+      const body = encodeURIComponent(`${msg}\n\n${name}${sender ? ` (${sender})` : ''}`);
       window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
       showToast('Opening your email client with the drafted message…');
     });
@@ -1049,7 +1110,7 @@ class AdarshGandla:
       box.style.display = 'none';
       hud.style.display = 'none';
     }
-    showToast(inspectOn ? 'Code X-Ray ON — hover elements to inspect CSS & box model (I or Esc to exit)' : 'Code X-Ray OFF');
+    showToast(inspectOn ? 'Code X-Ray ON: hover elements to inspect CSS & box model (I or Esc to exit)' : 'Code X-Ray OFF');
   }
 
   function rgbToHex(rgb) {
@@ -1226,6 +1287,46 @@ class AdarshGandla:
   }
 
   /* ------------------------------------------------------------------------
+     PRIVACY & TERMS MODAL
+     ------------------------------------------------------------------------ */
+  function initLegalModal() {
+    const backdrop = document.getElementById('legalBackdrop');
+    if (!backdrop) return;
+    const tabs = backdrop.querySelectorAll('[data-legal-tab]');
+    const panes = backdrop.querySelectorAll('.legal-pane');
+    const closeBtn = document.getElementById('legalCloseBtn');
+
+    function showTab(name) {
+      const target = name === 'terms' ? 'terms' : 'privacy';
+      tabs.forEach(t => {
+        const active = t.dataset.legalTab === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panes.forEach(p => p.classList.toggle('active', p.id === `legal-${target}`));
+    }
+
+    function openLegal(name) {
+      showTab(name);
+      backdrop.classList.add('open');
+    }
+
+    function closeLegal() {
+      backdrop.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-open-legal]').forEach(btn => {
+      btn.addEventListener('click', () => openLegal(btn.dataset.openLegal));
+    });
+    tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.legalTab)));
+    closeBtn?.addEventListener('click', closeLegal);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeLegal(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) closeLegal();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      BOOT
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1244,6 +1345,7 @@ class AdarshGandla:
     initScroll();
     initInspectMode();
     initCmdK();
+    initLegalModal();
     initCaseStepper();
     window.AGSolvers?.init();
 
