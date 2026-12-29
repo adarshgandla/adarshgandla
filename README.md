@@ -2,7 +2,7 @@
   <img src="./brand-mark.svg" width="56" height="56" alt="Adarsh Gandla brand mark" />
   <h1>Adarsh Gandla</h1>
   <p><strong>AI-ML Apprentice · Computational Intelligence · Mathematical Optimization · Python Architecture</strong></p>
-  <p>I turn messy operational bottlenecks into mathematical models, shipped as fast, inspectable software.</p>
+  <p>I build optimization models, forecasting pipelines, and reliable Python systems.</p>
   <p>
     <a href="https://adarshgandla.github.io/adarshgandla/"><img src="https://img.shields.io/badge/Portfolio-Live_Site-0A639B?style=flat-square" alt="Live Portfolio" /></a>
     <a href="https://smart-logistics-v4.vercel.app"><img src="https://img.shields.io/badge/Smart_Logistics_V4-Live_App-1D6F66?style=flat-square" alt="Smart Logistics V4" /></a>
@@ -27,13 +27,13 @@ The site at **[adarshgandla.github.io/adarshgandla](https://adarshgandla.github.
 | **Code X-Ray (`I`) & Command Palette (`⌘K`)** | Hover any DOM node to inspect live box dimensions, computed family, weights, and hex tokens; jump or reconfigure the site from the keyboard |
 | **Technical Figures Plate** | Publication-style Tour Hull (`2-Opt`), Convergence Curve, and LSTM Cell schematic synced to the active 60-30-10 palette |
 | **Verified Project Endorsements** | Backed by GitHub Issues reactions synced automatically to an orphan `endorsement-data` branch via GitHub Actions |
-| **Live GitHub Explorer + 48h Pulse** | Public repo search/filter combined with a name-and-timestamp-only 48h private activity feed (`activity-data` branch) |
+| **GitHub Repositories & Activity** | Public repo search/filter combined with a name-and-timestamp-only 48h private activity feed (`activity-data` branch) |
 
 ---
 
 ### Flagship Systems & Research
 
-#### 01 · Smart Logistics: AI Route & Demand Optimization *(Flagship · Published)*
+#### 01 · Smart Logistics: AI Route & Demand Optimization *(Published Research)*
 - **Live Platform:** [smart-logistics-v4.vercel.app](https://smart-logistics-v4.vercel.app)
 - **Deep-Dive Case Study:** [smart-logistics.html](https://adarshgandla.github.io/adarshgandla/smart-logistics.html)
 - **Publication:** *Deep Learning-Based Route Optimization and Demand Forecasting for Smart Logistics* (**IJERSEM**, [Read Paper](https://ijersem.com/72319-2/)) · *Nov 2025 – Apr 2026*

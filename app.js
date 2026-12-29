@@ -1042,10 +1042,10 @@ class AdarshGandla:
 
     const actions = [
       { label: 'Jump to Route Optimizer (TSP / VRP Lab)', group: 'Navigate', run: () => document.getElementById('solver')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Jump to Selected Work & Case Studies', group: 'Navigate', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Jump to Live GitHub Code Pulse', group: 'Navigate', run: () => document.getElementById('code')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Projects & Research', group: 'Navigate', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to GitHub Repositories & Activity', group: 'Navigate', run: () => document.getElementById('code')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Career & Technical Stack', group: 'Navigate', run: () => document.getElementById('career')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Jump to 16×16 Neural Tensor Lab', group: 'Navigate', run: () => document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to 16×16 Tensor Classifier', group: 'Navigate', run: () => document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Open Smart Logistics Deep-Dive Case Study', group: 'Read', run: () => { window.location.href = 'smart-logistics.html'; } },
       { label: 'Switch Sidebar → <> Python Dataclass', group: 'Sidebar', run: () => window.agSetPersona?.('code') },
       { label: 'Switch Sidebar → $_ Interactive CLI', group: 'Sidebar', run: () => window.agSetPersona?.('cli') },
