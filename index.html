@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-font="mixed">
+<html lang="en" data-theme="dark" data-palette="cobalt" data-font="systems">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Adarsh Gandla — AI-ML Engineer, Computational Intelligence, Google OR-Tools VRP/TSP Solvers, TensorFlow LSTM Forecasting & Python Architecture.">
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <title>Adarsh Gandla — AI-ML &amp; Computational Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link id="activeFontSheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,12 +31,16 @@
     <!-- LEFT STICKY SIDEBAR -->
     <aside class="sidebar" aria-label="Profile and Command Rail">
       <div class="side-top">
-        <a href="#top" class="brand-mark">
-          <span class="ag-badge">AG</span>
+        <a href="#top" class="brand-mark" aria-label="Adarsh Gandla — Back to top">
+          <svg class="brand-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+            <rect class="logo-frame" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.2"/>
+            <polygon class="logo-left" points="32,12 14,48 24,48 32,30"/>
+            <polygon class="logo-right" points="32,12 50,48 40,48 32,30"/>
+            <circle class="logo-node" cx="32" cy="43" r="5.5"/>
+          </svg>
           <span>adarsh.dev</span>
         </a>
         <div class="live-clock" title="Local time in Bengaluru (IST)">
-          <span class="pulse-dot"></span>
           <span data-ist-clock>--:--:-- IST</span>
         </div>
       </div>
@@ -62,7 +67,7 @@
           <div class="spec-list">
             <div class="spec-row">
               <span class="spec-key">Status</span>
-              <span class="spec-val"><span class="spec-pill">● Open to collabs</span></span>
+              <span class="spec-val"><span class="spec-pill">Open to collabs</span></span>
             </div>
             <div class="spec-row">
               <span class="spec-key">Role</span>
@@ -167,7 +172,6 @@
       <section class="hero reveal in">
         <div class="hero-top-strip">
           <div class="status-badge">
-            <span class="pulse-dot"></span>
             <span>AI-ML Apprentice @ D Square · Published IJERSEM Author</span>
           </div>
           <div class="hero-top-actions">
@@ -234,7 +238,6 @@
         <div class="journey-track-card">
           <div class="journey-header">
             <div class="journey-label">
-              <span class="pulse-dot pulse-accent"></span>
               <span>optimization path · min Σ cost(e)</span>
             </div>
             <div class="journey-hint">Click any node to inspect →</div>
@@ -434,7 +437,7 @@
                 <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-stage-logo" width="124" height="128" loading="lazy" decoding="async">
                 <span>Smart Logistics V4 · Flagship</span>
               </div>
-              <div class="case-stage-stat">● Live on Vercel · IJERSEM</div>
+              <div class="case-stage-stat">Live on Vercel · IJERSEM</div>
             </div>
             <div class="case-body">
               <div class="case-title-row">
@@ -494,7 +497,7 @@
                 <span class="tag-pill">Feature Engineering</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Academic ML Build · 2024</span>
+                <span style="font-family:var(--ui-font);font-size:11.5px;color:var(--ink-3);">Academic ML Build · 2024</span>
                 <button type="button" class="endorse-btn" data-endorse-key="agri_ml" data-issue-num="3" title="Endorse via GitHub reaction (global &amp; verified)">
                   <span class="endorse-label">⚡ Endorse</span>
                   <span class="endorse-count">0</span>
@@ -531,7 +534,7 @@
                 <span class="tag-pill">Research Support</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Faculty Research Support · 2024</span>
+                <span style="font-family:var(--ui-font);font-size:11.5px;color:var(--ink-3);">Faculty Research Support · 2024</span>
                 <button type="button" class="endorse-btn" data-endorse-key="skin_cancer_ai" data-issue-num="4" title="Endorse via GitHub reaction (global &amp; verified)">
                   <span class="endorse-label">⚡ Endorse</span>
                   <span class="endorse-count">0</span>
@@ -591,7 +594,6 @@
 
         <div class="pulse-banner">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pulse-dot"></span>
             <span id="ghPulseText">Syncing live repositories and 48h private pulse…</span>
           </div>
           <span style="opacity:0.85;">private branch exposes name + timestamp only</span>
@@ -694,7 +696,7 @@
                 <img src="Logos/sistk-logo.webp" alt="SISTK" class="org-icon" width="128" height="127" loading="lazy" decoding="async">
                 <div>
                   <div style="font-weight:600;font-size:14px;">B.Tech in Computer Science &amp; Engineering</div>
-                  <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);">SISTK, Puttur · 2022 – May 2026</div>
+                  <div style="font-family:var(--ui-font);font-size:11px;color:var(--ink-3);">SISTK, Puttur · 2022 – May 2026</div>
                 </div>
               </div>
               <div class="cgpa-chip">CGPA 9.33 / 10.0 · Rank 1 Merit</div>
@@ -786,7 +788,7 @@
             <div class="inspector-box">
               <div>
                 <div class="tensor-heatmap" id="tensorHeatmap" role="img" aria-label="8x8 pooled tensor heatmap"></div>
-                <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);text-align:center;margin-top:6px;">8×8 avg-pooled tensor</div>
+                <div style="font-family:var(--ui-font);font-size:10px;color:var(--ink-3);text-align:center;margin-top:6px;">8×8 avg-pooled tensor</div>
               </div>
               <div>
                 <div class="panel-label" style="margin-bottom:10px;">
@@ -872,7 +874,7 @@
 
   <!-- FLOATING GLASS NAVIGATION DOCK -->
   <nav class="dock" aria-label="Primary Dock Navigation">
-    <a href="#top" class="dock-brand" aria-label="AG — Back to top"><span class="ag-badge" style="width:26px;height:26px;font-size:10px;">AG</span></a>
+    <a href="#top" class="dock-brand" aria-label="Adarsh Gandla — Back to top"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" style="width:26px;height:26px;" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.3"/><polygon class="logo-left" points="32,12 14,48 24,48 32,30"/><polygon class="logo-right" points="32,12 50,48 40,48 32,30"/><circle class="logo-node" cx="32" cy="43" r="5.5"/></svg></a>
     <span class="dock-sep"></span>
     <a href="#solver" class="dock-link">Solver</a>
     <a href="#work" class="dock-link">Work</a>
@@ -882,19 +884,127 @@
     <a href="#connect" class="dock-link">Connect</a>
     <span class="dock-sep"></span>
     <button type="button" class="dock-icon-btn" data-open-cmdk title="Command Palette (⌘K)" aria-label="Open command palette">⌘</button>
-    <button type="button" class="dock-icon-btn" id="fontToggleBtn" title="Switch typeface" aria-label="Switch typeface">Aa</button>
+    <button type="button" class="dock-icon-btn" id="fontToggleBtn" title="Typography &amp; 60-30-10 Color Studio" aria-label="Open typography and color studio" aria-expanded="false">Aa</button>
     <button type="button" class="dock-icon-btn" id="themeToggleBtn" title="Toggle Dark/Light theme" aria-label="Toggle theme">
       <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </nav>
 
-  <!-- LIVE TYPEFACE POPOVER -->
-  <div class="font-menu" id="fontMenu" role="menu">
-    <button type="button" class="font-opt active" data-font-opt="mixed"><span>Systems Mixed</span><span style="font-family:var(--font-display);font-weight:700;">Ag</span></button>
-    <button type="button" class="font-opt" data-font-opt="mono"><span>Terminal Mono</span><span style="font-family:var(--font-mono);">{}</span></button>
-    <button type="button" class="font-opt" data-font-opt="sans"><span>Engineering Sans</span><span style="font-family:var(--font-sans);">Aa</span></button>
-    <button type="button" class="font-opt" data-font-opt="serif"><span>Research Serif</span><span style="font-family:var(--font-serif);font-style:italic;">¶</span></button>
+  <!-- DESIGN & TYPOGRAPHY STUDIO POPOVER -->
+  <div class="font-menu" id="fontMenu" role="dialog" aria-label="Design and Typography Studio">
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Color · 60 / 30 / 10</span>
+        <span id="studioRatioMeta">Cobalt · Dark</span>
+      </div>
+      <div class="ratio-bar" aria-label="60 percent dominant, 30 percent structural, 10 percent accent ratio">
+        <span class="ratio-60"></span>
+        <span class="ratio-30"></span>
+        <span class="ratio-10"></span>
+      </div>
+      <div class="ratio-legend">
+        <span>60% canvas</span>
+        <span>30% surface</span>
+        <span>10% signal</span>
+      </div>
+      <div class="palette-grid" role="group" aria-label="60-30-10 color palettes">
+        <button type="button" class="palette-opt active" data-palette-opt="cobalt">
+          <span class="swatch-chip"><i style="background:#0a0c10;"></i><i style="background:#222a38;"></i><i style="background:#4ea8de;"></i></span>
+          <span>Cobalt</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="terracotta">
+          <span class="swatch-chip"><i style="background:#110f0d;"></i><i style="background:#302924;"></i><i style="background:#e08a5a;"></i></span>
+          <span>Terracotta</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="mineral">
+          <span class="swatch-chip"><i style="background:#0b0f0f;"></i><i style="background:#263230;"></i><i style="background:#58b5a7;"></i></span>
+          <span>Mineral</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="amber">
+          <span class="swatch-chip"><i style="background:#0c0d10;"></i><i style="background:#292e3a;"></i><i style="background:#e0a93e;"></i></span>
+          <span>Amber</span>
+        </button>
+      </div>
+    </div>
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Typography · Family System</span>
+        <span>1–3 styles</span>
+      </div>
+      <div class="font-list">
+        <button type="button" class="font-opt active" data-font-opt="systems">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Systems Editorial</span>
+            <span class="font-opt-stack">Bricolage · IBM Plex Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:'Bricolage Grotesque',sans-serif;">Ag</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="swiss">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Swiss Engineering</span>
+            <span class="font-opt-stack">Schibsted Grotesk · JetBrains Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.04em;">Aa</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="journal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Research Journal</span>
+            <span class="font-opt-stack">Newsreader · Instrument Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;font-style:italic;">¶</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="redhat">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Red Hat Superfamily</span>
+            <span class="font-opt-stack">Display · Text · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,sans-serif;">Rh</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="blueprint">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Precision Lab</span>
+            <span class="font-opt-stack">Hanken Grotesk · Fira Code</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">=&gt;</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="monograph">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Monograph</span>
+            <span class="font-opt-stack">Fraunces · DM Sans · Source Code Pro</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;">M</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="terminal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Terminal Native</span>
+            <span class="font-opt-stack">JetBrains Mono (unified)</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">1-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">{}</span>
+          </div>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- BACK TO TOP -->
@@ -904,7 +1014,7 @@
   <div class="cmdk-backdrop" id="cmdkBackdrop" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmdk-dialog">
       <div class="cmdk-search-row">
-        <span style="font-family:var(--font-mono);color:var(--accent);">$_</span>
+        <span style="font-family:var(--mono-font);color:var(--accent);">$_</span>
         <input type="text" id="cmdkInput" placeholder="Jump to section, toggle theme, run solver…" autocomplete="off">
         <kbd>Esc</kbd>
       </div>

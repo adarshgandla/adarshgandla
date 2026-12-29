@@ -1,7 +1,7 @@
 /* ==========================================================================
    APP.JS — Interactive Orchestrator for Adarsh Gandla's Portfolio
    - Fast skippable boot preloader
-   - Dual Theme (Obsidian Dark / Archival Paper Light) & 4-Mode Font Switcher
+   - 60-30-10 Dual-Mode Palette Engine (4 Palettes x 2 Modes) & 7-Family Font Switcher
    - Live Bengaluru IST Clock
    - Sidebar Persona Switcher: Spec | <> Python | $_ Interactive CLI
    - Interactive Career Pipeline Track
@@ -95,8 +95,76 @@
   }
 
   /* ------------------------------------------------------------------------
-     THEME & LIVE TYPEFACE SWITCHER
+     THEME, 60-30-10 PALETTE & 7-FAMILY TYPOGRAPHY ENGINE (on-demand fonts)
      ------------------------------------------------------------------------ */
+  const PALETTES = {
+    cobalt: { label: 'Cobalt', lightName: 'Archival Cobalt', darkName: 'Obsidian Cobalt' },
+    terracotta: { label: 'Terracotta', lightName: 'Archival Terracotta', darkName: 'Carbon Terracotta' },
+    mineral: { label: 'Mineral', lightName: 'Paper Mineral', darkName: 'Graphite Mineral' },
+    amber: { label: 'Amber', lightName: 'Ivory Brass', darkName: 'Slate Brass' }
+  };
+
+  const FONT_PRESETS = {
+    systems: {
+      label: 'Systems Editorial (3-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap'
+    },
+    swiss: {
+      label: 'Swiss Engineering (2-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap'
+    },
+    journal: {
+      label: 'Research Journal (3-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap'
+    },
+    redhat: {
+      label: 'Red Hat Superfamily (3-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&family=Red+Hat+Mono:wght@400;500;600&display=swap'
+    },
+    blueprint: {
+      label: 'Precision Lab (2-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400&family=Fira+Code:wght@400;500;600&display=swap'
+    },
+    monograph: {
+      label: 'Monograph (3-font)',
+      url: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Code+Pro:wght@400;500;600&display=swap'
+    },
+    terminal: {
+      label: 'Terminal Native (1-font)',
+      url: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap'
+    }
+  };
+
+  const FONT_ALIASES = {
+    mixed: 'systems',
+    sans: 'swiss',
+    serif: 'journal',
+    mono: 'terminal'
+  };
+
+  const loadedFontKeys = new Set(['systems']);
+
+  function ensureFontLoaded(key) {
+    if (loadedFontKeys.has(key)) return;
+    const preset = FONT_PRESETS[key];
+    if (!preset) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = preset.url;
+    link.dataset.fontPreset = key;
+    document.head.appendChild(link);
+    loadedFontKeys.add(key);
+  }
+
+  function updateStudioMeta() {
+    const meta = document.getElementById('studioRatioMeta');
+    if (!meta) return;
+    const t = document.documentElement.getAttribute('data-theme') === 'light' ? 'Light' : 'Dark';
+    const p = document.documentElement.getAttribute('data-palette') || 'cobalt';
+    const label = PALETTES[p] ? PALETTES[p].label : 'Cobalt';
+    meta.textContent = `${label} · ${t}`;
+  }
+
   function setTheme(theme) {
     const next = theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
@@ -107,11 +175,23 @@
       sun.style.display = next === 'dark' ? 'block' : 'none';
       moon.style.display = next === 'light' ? 'block' : 'none';
     }
+    updateStudioMeta();
+  }
+
+  function setPalette(paletteKey) {
+    const p = PALETTES[paletteKey] ? paletteKey : 'cobalt';
+    document.documentElement.setAttribute('data-palette', p);
+    localStorage.setItem('ag_palette', p);
+    document.querySelectorAll('[data-palette-opt]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.paletteOpt === p);
+    });
+    updateStudioMeta();
   }
 
   function setFontMode(mode) {
-    const valid = ['mixed', 'mono', 'sans', 'serif'];
-    const m = valid.includes(mode) ? mode : 'mixed';
+    const normalized = FONT_ALIASES[mode] || mode;
+    const m = FONT_PRESETS[normalized] ? normalized : 'systems';
+    ensureFontLoaded(m);
     document.documentElement.setAttribute('data-font', m);
     localStorage.setItem('ag_font', m);
     document.querySelectorAll('[data-font-opt]').forEach(btn => {
@@ -121,31 +201,46 @@
 
   function initAppearance() {
     setTheme(localStorage.getItem('ag_theme') || 'dark');
-    setFontMode(localStorage.getItem('ag_font') || 'mixed');
+    setPalette(localStorage.getItem('ag_palette') || 'cobalt');
+    setFontMode(localStorage.getItem('ag_font') || 'systems');
 
     document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
       const curr = document.documentElement.getAttribute('data-theme') || 'dark';
       const next = curr === 'dark' ? 'light' : 'dark';
+      const pal = PALETTES[document.documentElement.getAttribute('data-palette')] || PALETTES.cobalt;
       setTheme(next);
-      showToast(next === 'light' ? 'Switched to Archival Paper (Light)' : 'Switched to Obsidian (Dark)');
+      showToast(`Theme → ${next === 'light' ? pal.lightName : pal.darkName} (60-30-10)`);
     });
 
     const fontBtn = document.getElementById('fontToggleBtn');
     const fontMenu = document.getElementById('fontMenu');
+    const syncExpanded = () => fontBtn?.setAttribute('aria-expanded', String(Boolean(fontMenu?.classList.contains('open'))));
+
     fontBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       fontMenu?.classList.toggle('open');
+      syncExpanded();
+    });
+    document.querySelectorAll('[data-palette-opt]').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const key = opt.dataset.paletteOpt;
+        setPalette(key);
+        showToast(`60-30-10 Palette → ${PALETTES[key]?.label || key}`);
+      });
     });
     document.querySelectorAll('[data-font-opt]').forEach(opt => {
       opt.addEventListener('click', () => {
-        setFontMode(opt.dataset.fontOpt);
+        const key = opt.dataset.fontOpt;
+        setFontMode(key);
         fontMenu?.classList.remove('open');
-        showToast(`Typography → ${opt.dataset.fontOpt}`);
+        syncExpanded();
+        showToast(`Typography → ${FONT_PRESETS[key]?.label || key}`);
       });
     });
     document.addEventListener('click', (e) => {
       if (fontMenu && !fontMenu.contains(e.target) && e.target !== fontBtn) {
         fontMenu.classList.remove('open');
+        syncExpanded();
       }
     });
   }
@@ -218,7 +313,7 @@ class AdarshGandla:
     if (!out || !input) return;
 
     const commands = {
-      help: () => `<span class="cli-accent">cmds:</span> whoami, stack, paper, role, solve, repos, theme light|dark, font mono|sans|serif|mixed, inspect, contact, clear`,
+      help: () => `<span class="cli-accent">cmds:</span> whoami, stack, paper, role, solve, repos, theme light|dark, palette cobalt|terracotta|mineral|amber, font systems|swiss|journal|redhat|blueprint|monograph|terminal, inspect, contact, clear`,
       whoami: () => `adarsh_gandla — AI-ML Engineer & Computational Intelligence builder in Bengaluru.`,
       role: () => `AI-ML Apprentice @ D Square Consulting Services (May 2026–Present). Prev: EduNoVerse, VaultofCodes, Pantech.`,
       stack: () => `Python · Google OR-Tools · TensorFlow (LSTM) · Scikit-Learn · Pandas/NumPy · Java · SQL · Docker`,
@@ -272,13 +367,22 @@ class AdarshGandla:
         } else {
           reply = `Usage: theme light | dark`;
         }
+      } else if (lower.startsWith('palette ')) {
+        const arg = lower.split(/\s+/)[1];
+        if (PALETTES[arg]) {
+          setPalette(arg);
+          reply = `60-30-10 palette set to <span class="cli-accent">${PALETTES[arg].label}</span>.`;
+        } else {
+          reply = `Usage: palette cobalt | terracotta | mineral | amber`;
+        }
       } else if (lower.startsWith('font ')) {
         const arg = lower.split(/\s+/)[1];
-        if (['mixed', 'mono', 'sans', 'serif'].includes(arg)) {
-          setFontMode(arg);
-          reply = `Typography set to <span class="cli-accent">${arg}</span>.`;
+        const norm = FONT_ALIASES[arg] || arg;
+        if (FONT_PRESETS[norm]) {
+          setFontMode(norm);
+          reply = `Typography set to <span class="cli-accent">${FONT_PRESETS[norm].label}</span>.`;
         } else {
-          reply = `Usage: font mixed | mono | sans | serif`;
+          reply = `Usage: font systems | swiss | journal | redhat | blueprint | monograph | terminal`;
         }
       } else if (commands[lower]) {
         reply = commands[lower]();
@@ -730,7 +834,7 @@ class AdarshGandla:
                 <div class="repo-desc">Active private repository push recorded within the last 48 hours (name + timestamp only).</div>
               </div>
               <div class="repo-foot">
-                <span>● Pushed ${escHtml(tLabel)}</span>
+                <span>Pushed ${escHtml(tLabel)}</span>
                 <span>Private Build</span>
               </div>
             </div>
@@ -739,13 +843,13 @@ class AdarshGandla:
         const rawDesc = item.description || 'Public source repository by Adarsh Gandla.';
         const desc = rawDesc.length > 96 ? rawDesc.slice(0, 93) + '…' : rawDesc;
         const badgeClass = isRecent ? 'live' : (!item.fork ? 'authored' : '');
-        const badgeTxt = isRecent ? `● Active · ${item.language}` : (item.fork ? `Fork · ${item.language}` : `Authored · ${item.language}`);
+        const badgeTxt = isRecent ? `Active · ${item.language}` : (item.fork ? `Fork · ${item.language}` : `Authored · ${item.language}`);
         return `
           <a href="${escHtml(item.html_url)}" target="_blank" rel="noopener noreferrer" class="repo-card">
             <div>
               <div class="repo-top">
                 <span class="repo-badge ${badgeClass}">${escHtml(badgeTxt)}</span>
-                <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)">${item.stargazers_count > 0 ? '★ ' + item.stargazers_count : '↗'}</span>
+                <span style="font-family:var(--ui-font);font-size:10.5px;color:var(--ink-3)">${item.stargazers_count > 0 ? '★ ' + item.stargazers_count : '↗'}</span>
               </div>
               <div class="repo-name">${escHtml(item.name)}</div>
               <div class="repo-desc">${escHtml(desc)}</div>
@@ -1009,9 +1113,18 @@ class AdarshGandla:
       { label: 'Open Smart Logistics Deep-Dive Case Study', group: 'Read', run: () => { window.location.href = 'smart-logistics.html'; } },
       { label: 'Switch Sidebar → <> Python Dataclass', group: 'Sidebar', run: () => window.agSetPersona?.('code') },
       { label: 'Switch Sidebar → $_ Interactive CLI', group: 'Sidebar', run: () => window.agSetPersona?.('cli') },
-      { label: 'Toggle Theme (Obsidian Dark ↔ Archival Paper)', group: 'Appearance', run: () => document.getElementById('themeToggleBtn')?.click() },
-      { label: 'Typography → Terminal Mono (IBM Plex Mono)', group: 'Appearance', run: () => setFontMode('mono') },
-      { label: 'Typography → Systems Mixed (Bricolage + IBM Plex)', group: 'Appearance', run: () => setFontMode('mixed') },
+      { label: 'Toggle Theme (Dark ↔ Light Mode)', group: 'Appearance', run: () => document.getElementById('themeToggleBtn')?.click() },
+      { label: 'Palette → Cobalt (60-30-10 Default)', group: 'Color', run: () => setPalette('cobalt') },
+      { label: 'Palette → Terracotta (60-30-10 Warm)', group: 'Color', run: () => setPalette('terracotta') },
+      { label: 'Palette → Mineral (60-30-10 Calm)', group: 'Color', run: () => setPalette('mineral') },
+      { label: 'Palette → Amber (60-30-10 Brass)', group: 'Color', run: () => setPalette('amber') },
+      { label: 'Typography → Systems Editorial (3-font)', group: 'Font', run: () => setFontMode('systems') },
+      { label: 'Typography → Swiss Engineering (2-font)', group: 'Font', run: () => setFontMode('swiss') },
+      { label: 'Typography → Research Journal (3-font)', group: 'Font', run: () => setFontMode('journal') },
+      { label: 'Typography → Red Hat Superfamily (3-font)', group: 'Font', run: () => setFontMode('redhat') },
+      { label: 'Typography → Precision Lab (2-font)', group: 'Font', run: () => setFontMode('blueprint') },
+      { label: 'Typography → Monograph (3-font)', group: 'Font', run: () => setFontMode('monograph') },
+      { label: 'Typography → Terminal Native (1-font)', group: 'Font', run: () => setFontMode('terminal') },
       { label: 'Toggle Code X-Ray Inspect Mode (I)', group: 'DevTools', run: toggleInspect },
       { label: 'Re-run TSP / VRP Route Solver', group: 'Algorithm', run: () => { document.getElementById('solver')?.scrollIntoView({ behavior: 'smooth' }); window.agVrp?.rerun(); } },
       { label: 'Copy Email Address', group: 'Contact', run: () => copyText(EMAIL, `Copied: ${EMAIL}`) },
@@ -1067,6 +1180,7 @@ class AdarshGandla:
         close();
         if (inspectOn) toggleInspect();
         document.getElementById('fontMenu')?.classList.remove('open');
+        document.getElementById('fontToggleBtn')?.setAttribute('aria-expanded', 'false');
       } else if (!typing && !e.metaKey && !e.ctrlKey && e.key.toLowerCase() === 'i') {
         toggleInspect();
       }

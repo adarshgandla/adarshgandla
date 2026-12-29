@@ -16,17 +16,17 @@
   'use strict';
 
   const palette = {
-    bg: '#08090c',
-    ink: '#f3f2ed',
-    ink3: '#83889a',
-    line: 'rgba(255,255,255,0.085)',
-    line2: 'rgba(255,255,255,0.16)',
-    grid: 'rgba(148,163,184,0.09)',
-    gridAccent: 'rgba(56,189,248,0.16)',
-    accent: '#38bdf8',
-    accent2: '#818cf8',
-    accent3: '#34d399',
-    surface2: '#151924'
+    bg: '#0a0c10',
+    ink: '#eef1f6',
+    ink3: '#8a94a6',
+    line: 'rgba(238,241,246,0.085)',
+    line2: 'rgba(238,241,246,0.16)',
+    grid: 'rgba(148,163,184,0.08)',
+    gridAccent: 'rgba(78,168,222,0.14)',
+    accent: '#4ea8de',
+    accent2: '#90a4bf',
+    accent3: '#68b8aa',
+    surface2: '#1a202c'
   };
 
   const themeListeners = new Set();
@@ -59,7 +59,7 @@
         refreshPalette();
         themeListeners.forEach(cb => cb());
       });
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
     }
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
@@ -883,17 +883,17 @@
     const ctx = padCanvas.getContext('2d');
     let grid = new Array(N * N).fill(null);
     let history = [];
-    let currentColor = '#38bdf8';
+    let currentColor = '#4ea8de';
     let mirror = false;
     let isDrawing = false;
 
     const swatches = [
-      { color: '#38bdf8', name: 'Signal Cyan' },
-      { color: '#818cf8', name: 'Indigo' },
-      { color: '#34d399', name: 'Emerald' },
-      { color: '#fbbf24', name: 'Amber' },
-      { color: '#fb7185', name: 'Rose' },
-      { color: '#f3f2ed', name: 'Chalk' },
+      { color: '#4ea8de', name: 'Signal Cobalt' },
+      { color: '#e08a5a', name: 'Terracotta' },
+      { color: '#58b5a7', name: 'Mineral Teal' },
+      { color: '#e0a93e', name: 'Signal Amber' },
+      { color: '#d96b78', name: 'Muted Rose' },
+      { color: '#eef1f6', name: 'Chalk' },
       { color: null, name: 'Eraser' }
     ];
 
@@ -1072,7 +1072,7 @@
     function loadSample(idx) {
       history.push(grid.slice());
       const p = protos[idx % protos.length];
-      const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#fb7185', '#38bdf8'];
+      const colors = ['#4ea8de', '#e08a5a', '#58b5a7', '#e0a93e', '#d96b78', '#4ea8de'];
       const col = colors[idx % colors.length];
       grid = p.vec.map(v => v ? col : null);
       drawPad();
@@ -1100,10 +1100,10 @@
 
     const WALL_KEY = 'ag_pattern_wall_v1';
     const curatedWall = [
-      { name: 'Kolam Node', author: 'Preset', grid: protos[1].vec.map((v, i) => (v || protos[5].vec[i]) ? '#38bdf8' : null) },
-      { name: 'Sine Wave', author: 'Preset', grid: protos[3].vec.map(v => v ? '#34d399' : null) },
-      { name: 'LSTM Ring', author: 'Preset', grid: protos[0].vec.map(v => v ? '#818cf8' : null) },
-      { name: 'Vector →', author: 'Preset', grid: protos[4].vec.map(v => v ? '#fbbf24' : null) }
+      { name: 'Kolam Node', author: 'Preset', grid: protos[1].vec.map((v, i) => (v || protos[5].vec[i]) ? '#4ea8de' : null) },
+      { name: 'Sine Wave', author: 'Preset', grid: protos[3].vec.map(v => v ? '#58b5a7' : null) },
+      { name: 'LSTM Ring', author: 'Preset', grid: protos[0].vec.map(v => v ? '#e08a5a' : null) },
+      { name: 'Vector →', author: 'Preset', grid: protos[4].vec.map(v => v ? '#e0a93e' : null) }
     ];
 
     function getWall() {
