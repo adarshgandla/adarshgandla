@@ -171,18 +171,11 @@
       <!-- ==================== HERO ==================== -->
       <section class="hero reveal in">
         <div class="hero-top-strip">
-          <div class="status-badge">
-            <span>AI-ML Apprentice @ D Square · Published IJERSEM Author</span>
-          </div>
+          <div class="hero-eyebrow-line">AI-ML Apprentice @ D Square · Published IJERSEM Author</div>
           <div class="hero-top-actions">
-            <button type="button" class="hero-kbd-hint" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)">
-              <kbd>I</kbd>
-              <span>Inspect X-Ray</span>
-            </button>
-            <button type="button" class="hero-kbd-hint" data-open-cmdk title="Open Command Palette (⌘K)">
-              <span>Commands</span>
-              <kbd>⌘K</kbd>
-            </button>
+            <button type="button" class="quiet-link-btn" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)">X-Ray <kbd>I</kbd></button>
+            <span class="top-dot-sep" aria-hidden="true">·</span>
+            <button type="button" class="quiet-link-btn" data-open-cmdk title="Open Command Palette (⌘K)">Commands <kbd>⌘K</kbd></button>
           </div>
         </div>
 
@@ -424,7 +417,7 @@
               <h2>Case Studies</h2>
             </div>
           </div>
-          <div class="sec-meta">04 Featured Builds<br>Verified via GitHub Reactions</div>
+          <div class="sec-meta">03 Featured Builds<br>Verified via GitHub Reactions</div>
         </div>
 
         <div class="cases-stack">
@@ -433,20 +426,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageLogistics"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-stage-logo" width="124" height="128" loading="lazy" decoding="async">
-                <span>Smart Logistics V4 · Flagship</span>
-              </div>
-              <div class="case-stage-stat">Live on Vercel · IJERSEM</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">01</span>
-                  <h3>Smart Logistics: AI Route &amp; Demand Optimization</h3>
-                </div>
-                <a href="smart-logistics.html" class="case-arrow" aria-label="Read Smart Logistics Case Study">↗</a>
+              <div class="case-meta-bar">
+                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-inline-logo" width="124" height="128" loading="lazy" decoding="async">
+                <span class="case-num">01</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Smart Logistics V4</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span class="case-meta-accent">Live on Vercel · IJERSEM</span>
               </div>
+              <h3 class="case-title"><a href="smart-logistics.html" class="case-title-link">Smart Logistics: AI Route &amp; Demand Optimization</a></h3>
               <p class="case-desc">
                 Cloud-native, software-only optimization platform combining <strong>Google OR-Tools TSP/VRP solvers</strong> with <strong>TensorFlow LSTM demand forecasting</strong> and Random Forest transit delay mitigation. Published in <em>IJERSEM</em> (Nov 2025 – Apr 2026).
               </p>
@@ -455,13 +445,14 @@
                 <span class="tag-pill">Google OR-Tools</span>
                 <span class="tag-pill">TensorFlow LSTM</span>
                 <span class="tag-pill">VRP / TSP</span>
-                <span class="tag-pill">IJERSEM Published</span>
               </div>
               <div class="case-footer-actions">
-                <a href="smart-logistics.html" class="btn btn-primary">Read Deep Dive →</a>
-                <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="btn">Live App ↗</a>
-                <a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="btn">Read Paper ↗</a>
-                <button type="button" class="endorse-btn" data-endorse-key="smart_logistics" data-issue-num="2" title="Endorse via GitHub reaction (global &amp; verified)">
+                <div class="case-links-group">
+                  <a href="smart-logistics.html" class="btn btn-primary">Read Deep Dive →</a>
+                  <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="text-action-link">Live App ↗</a>
+                  <a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="text-action-link">Read Paper ↗</a>
+                </div>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="smart_logistics" data-issue-num="2" title="Endorse via GitHub reaction (global &amp; verified)">
                   <span class="endorse-label">Endorse</span>
                   <span class="endorse-count loading">–</span>
                 </button>
@@ -473,20 +464,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageAgri"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
-                <span>Crop Yield Prediction ML</span>
-              </div>
-              <div class="case-stage-stat">Random Forest Regression</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">02</span>
-                  <h3>Machine Learning for Agriculture</h3>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
+              <div class="case-meta-bar">
+                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-inline-logo" width="128" height="128" loading="lazy" decoding="async">
+                <span class="case-num">02</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Crop Yield Prediction ML</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Academic Build · 2024</span>
               </div>
+              <h3 class="case-title">Machine Learning for Agriculture</h3>
               <p class="case-desc">
                 End-to-end crop yield estimation pipeline trained on historical agricultural, soil NPK, and climate records using <strong>Random Forest Regression</strong>. Covered preprocessing, feature selection, error analysis, and farmer decision-support outputs (2024).
               </p>
@@ -497,8 +485,8 @@
                 <span class="tag-pill">Feature Engineering</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--ui-font);font-size:11.5px;color:var(--ink-3);">Academic ML Build · 2024</span>
-                <button type="button" class="endorse-btn" data-endorse-key="agri_ml" data-issue-num="3" title="Endorse via GitHub reaction (global &amp; verified)">
+                <span class="case-foot-note">Random Forest Regression</span>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="agri_ml" data-issue-num="3" title="Endorse via GitHub reaction (global &amp; verified)">
                   <span class="endorse-label">Endorse</span>
                   <span class="endorse-count loading">–</span>
                 </button>
@@ -510,20 +498,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageCancer"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
-                <span>Skin Lesion AI Research</span>
-              </div>
-              <div class="case-stage-stat">Healthcare CV Support</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">03</span>
-                  <h3>ML-Based Early Skin Cancer Detection</h3>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
+              <div class="case-meta-bar">
+                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-inline-logo" width="128" height="128" loading="lazy" decoding="async">
+                <span class="case-num">03</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Skin Lesion AI Research</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Research Support · 2024</span>
               </div>
+              <h3 class="case-title">ML-Based Early Skin Cancer Detection</h3>
               <p class="case-desc">
                 Faculty-led research collaboration providing data engineering, lesion image preprocessing pipelines, and classification experimentation support for early dermatological screening workflows (2024).
               </p>
@@ -534,40 +519,11 @@
                 <span class="tag-pill">Research Support</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--ui-font);font-size:11.5px;color:var(--ink-3);">Faculty Research Support · 2024</span>
-                <button type="button" class="endorse-btn" data-endorse-key="skin_cancer_ai" data-issue-num="4" title="Endorse via GitHub reaction (global &amp; verified)">
+                <span class="case-foot-note">Healthcare CV Support</span>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="skin_cancer_ai" data-issue-num="4" title="Endorse via GitHub reaction (global &amp; verified)">
                   <span class="endorse-label">Endorse</span>
                   <span class="endorse-count loading">–</span>
                 </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04: Lazy-Loaded 83-Frame Studio Reel -->
-          <article class="case-card">
-            <div class="reel-layout">
-              <div class="reel-viewport">
-                <canvas id="reelCanvas"></canvas>
-                <div class="reel-hud">
-                  <span id="reelFrameLabel">frame 01 / 83</span>
-                  <span id="reelLoadLabel">lazy-loaded on demand</span>
-                </div>
-              </div>
-              <div class="reel-side">
-                <div>
-                  <span class="pixel-idx">04</span>
-                  <h3 style="margin-top:10px;font-size:24px;">Kinetic Identity Reel</h3>
-                  <p class="case-desc" style="margin-top:8px;font-size:13px;">
-                    Preserved from v1 of this repo: <strong>83 custom WebP studio frames</strong> rendered onto an HTML5 canvas and lazy-loaded on play or scrub so initial load stays fast.
-                  </p>
-                </div>
-                <div>
-                  <div class="reel-scrubber-wrap" style="margin-bottom:12px;">
-                    <label><span>Scrub timeline</span><span>20 FPS</span></label>
-                    <input type="range" min="0" max="82" value="0" id="reelSlider" class="clean-range" aria-label="Frame reel scrubber">
-                  </div>
-                  <button type="button" class="btn btn-accent" id="reelPlayBtn" style="width:100%;justify-content:center;">▶ Play Reel</button>
-                </div>
               </div>
             </div>
           </article>
@@ -848,19 +804,20 @@
         </div>
       </section>
 
-      <!-- ==================== GENERATIVE TOPOLOGY ARTIFACT & FOOTER ==================== -->
-      <section class="artifact-section reveal" aria-label="Generative Mathematical Topology">
+      <!-- ==================== TECHNICAL FIGURES & RESEARCH SCHEMATICS ==================== -->
+      <section class="artifact-section reveal" aria-label="Technical Figures and Schematics">
+        <div class="fig-header">
+          <div class="fig-tabs" role="tablist" aria-label="Technical figure selector">
+            <button type="button" class="fig-tab active" data-artifact="tour" role="tab" aria-selected="true">Fig. 01 · Tour Hull</button>
+            <button type="button" class="fig-tab" data-artifact="curve" role="tab" aria-selected="false">Fig. 02 · Convergence</button>
+            <button type="button" class="fig-tab" data-artifact="lstm" role="tab" aria-selected="false">Fig. 03 · LSTM Cell</button>
+          </div>
+          <button type="button" class="fig-regen-btn" id="artifactShuffleBtn" title="Regenerate coordinate layout">New layout</button>
+        </div>
         <div class="artifact-stage">
           <canvas id="artifactCanvas"></canvas>
-          <div class="artifact-label" id="artifactLabel">Eulerian Kolam Graph · seed #13</div>
         </div>
-        <div class="artifact-controls">
-          <button type="button" class="opt-chip active" data-artifact="kolam">Kolam Graph</button>
-          <button type="button" class="opt-chip" data-artifact="nn">Neural Net</button>
-          <button type="button" class="opt-chip" data-artifact="attractor">Attractor</button>
-          <button type="button" class="opt-chip" data-artifact="tsp">TSP Loop</button>
-          <button type="button" class="opt-chip" id="artifactShuffleBtn" title="Generate new topology seed">↻ Seed</button>
-        </div>
+        <div class="fig-caption" id="artifactLabel">Fig. 01: 2-Opt closed tour and convex hull over 14 planar coordinates.</div>
       </section>
 
       <footer class="site-footer">
@@ -1009,9 +966,6 @@
       </div>
     </div>
   </div>
-
-  <!-- BACK TO TOP -->
-  <button type="button" class="back-top" id="backTopBtn" aria-label="Scroll to top">↑</button>
 
   <!-- ⌘K COMMAND PALETTE -->
   <div class="cmdk-backdrop" id="cmdkBackdrop" role="dialog" aria-modal="true" aria-label="Command palette">

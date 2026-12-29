@@ -1,10 +1,10 @@
 /* ==========================================================================
-   SOLVERS.JS — Pure Client-Side Algorithmic Engines & Interactive Labs
+   SOLVERS.JS: Pure Client-Side Algorithmic Engines & Interactive Labs
    1. Sidebar SGD Loss Landscape Visualizer
    2. Interactive TSP / Multi-Vehicle VRP Route Optimizer (NN, 2-Opt, SA)
    3. Case Study Animated Canvas Stages (Routes+LSTM, Agri RF, Lesion ROC)
    4. 16×16 Neural Sketchpad, 8×8 Tensor Downsampler & Cosine Classifier
-   5. Generative Footer Topology Canvas (TSP, Neural Net, Attractor, Kolam)
+   5. Technical Figures & Research Schematics (Tour Hull, Convergence, LSTM Cell)
 
    Performance architecture:
    - Cached theme palette refreshed only on data-theme MutationObserver
@@ -647,7 +647,7 @@
           ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = ink;
-          ctx.fillText('DEPOT', sx + 11, sy + 3);
+          ctx.fillText('DEPOT', sx + 11, sy - 9);
         } else {
           ctx.fillStyle = bg;
           ctx.beginPath();
@@ -700,39 +700,51 @@
      3. CASE STUDY ANIMATED VISUAL STAGES
      ------------------------------------------------------------------------ */
   function initCaseStages() {
-    // 01: Smart Logistics — Route Network + LSTM Demand Curve
+    const monoFont = () => getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim() || '"IBM Plex Mono", monospace';
+
+    // 01: Smart Logistics: Route Topology & Demand Signal (calm hairline figure)
     const c1 = document.getElementById('stageLogistics');
     if (c1) {
       const ctx = c1.getContext('2d');
       let t = 0;
       const nodes = [
-        { x: 0.16, y: 0.52 }, { x: 0.30, y: 0.28 }, { x: 0.44, y: 0.66 },
-        { x: 0.56, y: 0.32 }, { x: 0.72, y: 0.58 }, { x: 0.85, y: 0.34 }
+        { x: 0.14, y: 0.56, id: 'D0' }, { x: 0.28, y: 0.28, id: 'N1' },
+        { x: 0.43, y: 0.62, id: 'N2' }, { x: 0.57, y: 0.26, id: 'N3' },
+        { x: 0.72, y: 0.54, id: 'N4' }, { x: 0.86, y: 0.32, id: 'N5' }
       ];
       createCanvasLoop(c1, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
-        const { accent, accent2, accent3, gridAccent, bg } = palette;
+        const { accent, accent2, accent3, ink3, line, bg } = palette;
 
-        ctx.fillStyle = gridAccent;
-        for (let x = 14; x < w; x += 20) for (let y = 14; y < h; y += 20) ctx.fillRect(x, y, 1.3, 1.3);
-
+        // Subtle horizontal drafting rules
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const xn = x / w;
-          const y = h * 0.78 - Math.sin(xn * 9 - t * 1.4) * 14 - Math.cos(xn * 4.5 + t * 0.6) * 8;
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = accent2 + '80';
-        ctx.lineWidth = 1.6;
+        [0.25, 0.5, 0.75].forEach(r => { ctx.moveTo(28, h * r); ctx.lineTo(w - 28, h * r); });
         ctx.stroke();
 
+        // LSTM demand baseline wave (restrained accent2)
+        ctx.beginPath();
+        for (let x = 28; x <= w - 28; x += 6) {
+          const xn = (x - 28) / Math.max(1, w - 56);
+          const y = h * 0.76 - Math.sin(xn * 9.2 - t * 1.1) * 10 - Math.cos(xn * 4.4 + t * 0.45) * 6;
+          if (x === 28) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = accent2;
+        ctx.globalAlpha = 0.48;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Optimal route polyline
         ctx.strokeStyle = accent;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         nodes.forEach((n, i) => i === 0 ? ctx.moveTo(n.x * w, n.y * h) : ctx.lineTo(n.x * w, n.y * h));
         ctx.stroke();
 
-        const p = (t * 0.28) % 1;
+        // Active vehicle marker (clean solid square, no glowing halo)
+        const p = (t * 0.22) % 1;
         const sf = p * (nodes.length - 1);
         const si = Math.floor(sf), lt = sf - si;
         const a = nodes[si], b = nodes[si + 1];
@@ -740,106 +752,137 @@
           const px = (a.x + (b.x - a.x) * lt) * w;
           const py = (a.y + (b.y - a.y) * lt) * h;
           ctx.fillStyle = accent3;
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = accent3 + '38';
-          ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(px - 3.5, py - 3.5, 7, 7);
         }
 
+        // Clean technical vertices + labels
+        ctx.font = `500 9.5px ${monoFont()}`;
         nodes.forEach((n, i) => {
+          const nx = n.x * w, ny = n.y * h;
           ctx.fillStyle = bg;
-          ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(nx, ny, 4.5, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = i === 0 ? accent3 : accent;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.stroke();
+          ctx.fillStyle = ink3;
+          ctx.fillText(n.id, nx - 6, ny + (ny < h * 0.45 ? -10 : 16));
         });
 
+        ctx.fillStyle = ink3;
+        ctx.fillText('DEMAND ENVELOPE · ROUTE GRAPH', 28, h - 14);
         t += 0.016;
         return true;
       });
     }
 
-    // 02: Agriculture ML — Random Forest Feature Importance & Yield Bars
+    // 02: Agriculture ML: Random Forest Feature Importance (flat journal bar chart)
     const c2 = document.getElementById('stageAgri');
     if (c2) {
       const ctx = c2.getContext('2d');
       const features = [
-        { k: 'Rainfall (mm)', v: 0.86 },
-        { k: 'Soil N-P-K', v: 0.72 },
-        { k: 'Temperature', v: 0.64 },
-        { k: 'Humidity %', v: 0.52 },
-        { k: 'Crop Area', v: 0.41 }
+        { k: 'Rainfall (mm)', v: 0.34 },
+        { k: 'Soil N-P-K', v: 0.24 },
+        { k: 'Temperature', v: 0.19 },
+        { k: 'Humidity %', v: 0.13 },
+        { k: 'Crop Area', v: 0.10 }
       ];
-      let t = 0;
       createCanvasLoop(c2, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
-        const { grid, accent3, accent, ink3, ink, line } = palette;
-
-        ctx.fillStyle = grid;
-        for (let x = 14; x < w; x += 22) for (let y = 14; y < h; y += 22) ctx.fillRect(x, y, 1.2, 1.2);
-
-        const startX = Math.max(24, w * 0.1);
-        const barMaxW = Math.min(w * 0.58, 460);
-        const startY = 66;
+        const { accent, accent2, ink3, ink, line, line2 } = palette;
+        const padX = Math.max(28, w * 0.09);
+        const labelW = 104;
+        const bx = padX + labelW;
+        const barMaxW = Math.min(w - bx - padX - 48, 440);
+        const topY = 44;
         const rowGap = 27;
-        ctx.font = '500 10.5px "IBM Plex Mono", monospace';
+
+        ctx.font = `500 10px ${monoFont()}`;
+        ctx.fillStyle = ink3;
+        ctx.fillText('NORMALIZED FEATURE IMPORTANCE (Σ = 1.00)', padX, 24);
+
+        // Baseline axis
+        ctx.strokeStyle = line2;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(bx, topY - 6);
+        ctx.lineTo(bx, topY + features.length * rowGap - 10);
+        ctx.stroke();
 
         features.forEach((f, i) => {
-          const y = startY + i * rowGap;
-          const pulse = f.v + Math.sin(t * 1.6 + i * 0.9) * 0.025;
+          const y = topY + i * rowGap;
           ctx.fillStyle = ink3;
-          ctx.fillText(f.k, startX, y + 10);
+          ctx.fillText(f.k, padX, y + 10);
 
-          const bx = startX + 106;
           ctx.fillStyle = line;
-          ctx.fillRect(bx, y + 1, barMaxW, 10);
+          ctx.fillRect(bx, y + 2, barMaxW, 9);
 
-          const grad = ctx.createLinearGradient(bx, 0, bx + barMaxW, 0);
-          grad.addColorStop(0, accent3);
-          grad.addColorStop(1, accent);
-          ctx.fillStyle = grad;
-          ctx.fillRect(bx, y + 1, barMaxW * Math.min(1, pulse), 10);
+          ctx.fillStyle = i === 0 ? accent : accent2;
+          ctx.fillRect(bx, y + 2, barMaxW * (f.v / 0.38), 9);
 
           ctx.fillStyle = ink;
-          ctx.fillText(pulse.toFixed(2), bx + barMaxW + 10, y + 10);
+          ctx.fillText(f.v.toFixed(2), bx + barMaxW + 10, y + 10);
         });
 
-        t += 0.016;
-        return true;
+        return false;
       });
     }
 
-    // 03: Skin Cancer AI — ROC Curve & Classification Scan Grid
+    // 03: Skin Cancer AI: Labeled ROC Curve + Spatial Patch Matrix (publication figure)
     const c3 = document.getElementById('stageCancer');
     if (c3) {
       const ctx = c3.getContext('2d');
-      let t = 0;
       createCanvasLoop(c3, ctx, (w, h) => {
         ctx.clearRect(0, 0, w, h);
-        const { accent2, accent, accent3, ink3, line, line2 } = palette;
+        const { accent, accent2, accentSoft, ink, ink3, line, line2 } = palette;
 
-        const cell = 14, cols = 10, rows = 8;
-        const ox = Math.max(24, w * 0.1), oy = 70;
-        const scanRow = (t * 2.2) % rows;
-        for (let ry = 0; ry < rows; ry++) {
-          for (let rx = 0; rx < cols; rx++) {
-            const distC = Math.hypot(rx - 4.5, ry - 3.6);
-            const active = distC < 3.1;
-            const nearScan = Math.abs(ry - scanRow) < 0.85;
-            ctx.fillStyle = nearScan
-              ? accent + '88'
-              : active ? accent2 + '55' : line;
-            ctx.fillRect(ox + rx * (cell + 3), oy + ry * (cell + 3), cell, cell);
+        const totalW = Math.min(w - 56, 520);
+        const startX = (w - totalW) / 2;
+
+        // Left: 8x8 dermoscopic ROI patch matrix (clean architectural spacing)
+        const cell = 13, gap = 2, cols = 8, rows = 8;
+        const gridW = cols * (cell + gap) - gap;
+        const gx = startX + 12;
+        const gy = (h - gridW) / 2;
+        ctx.font = `500 9.5px ${monoFont()}`;
+        ctx.fillStyle = ink3;
+        ctx.fillText('ROI PATCH · 8×8', gx, gy - 10);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const d = Math.hypot(c - 3.5, r - 3.5);
+            if (d < 1.9) {
+              ctx.fillStyle = accent;
+              ctx.globalAlpha = 0.72;
+            } else if (d < 3.1) {
+              ctx.fillStyle = accent2;
+              ctx.globalAlpha = 0.42;
+            } else {
+              ctx.fillStyle = line;
+              ctx.globalAlpha = 1;
+            }
+            ctx.fillRect(gx + c * (cell + gap), gy + r * (cell + gap), cell, cell);
           }
         }
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = line2;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(gx - 4, gy - 4, gridW + 8, gridW + 8);
 
-        const rx = Math.max(ox + 210, w * 0.56);
-        const ry = 66;
-        const sz = Math.min(136, w - rx - 30);
-        if (sz > 60) {
+        // Right: Publication-grade ROC curve with labeled axes
+        const sz = Math.min(132, totalW - gridW - 96);
+        if (sz > 76) {
+          const rx = startX + totalW - sz - 12;
+          const ry = (h - sz) / 2;
+
+          ctx.fillStyle = ink3;
+          ctx.fillText('ROC · TPR vs FPR', rx, ry - 10);
+
+          // Axes
           ctx.strokeStyle = line2;
           ctx.lineWidth = 1;
           ctx.strokeRect(rx, ry, sz, sz);
 
+          // Diagonal random baseline
           ctx.setLineDash([3, 4]);
           ctx.beginPath();
           ctx.moveTo(rx, ry + sz);
@@ -847,25 +890,41 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.strokeStyle = accent3;
-          ctx.lineWidth = 2.2;
+          // Area under curve
           ctx.beginPath();
-          for (let i = 0; i <= 30; i++) {
-            const fpr = i / 30;
-            const tpr = 1 - Math.pow(1 - fpr, 4.6);
+          ctx.moveTo(rx, ry + sz);
+          for (let i = 0; i <= 32; i++) {
+            const fpr = i / 32;
+            const tpr = 1 - Math.pow(1 - fpr, 4.4);
+            ctx.lineTo(rx + fpr * sz, ry + (1 - tpr) * sz);
+          }
+          ctx.lineTo(rx + sz, ry + sz);
+          ctx.closePath();
+          ctx.fillStyle = accent + '1c';
+          ctx.fill();
+
+          // ROC curve line
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= 32; i++) {
+            const fpr = i / 32;
+            const tpr = 1 - Math.pow(1 - fpr, 4.4);
             const px = rx + fpr * sz;
             const py = ry + (1 - tpr) * sz;
             if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.stroke();
 
-          ctx.font = '500 9.5px "IBM Plex Mono", monospace';
           ctx.fillStyle = ink3;
-          ctx.fillText('TPR vs FPR · ROC', rx, ry + sz + 15);
+          ctx.fillText('0.0', rx - 4, ry + sz + 13);
+          ctx.fillText('1.0 FPR', rx + sz - 38, ry + sz + 13);
+          ctx.fillText('1.0', rx - 24, ry + 7);
+          ctx.fillStyle = ink;
+          ctx.fillText('AUC ~0.81', rx + sz - 58, ry + sz - 12);
         }
 
-        t += 0.016;
-        return true;
+        return false;
       });
     }
   }
@@ -1175,143 +1234,325 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. GENERATIVE TOPOLOGY FOOTER CANVAS
+     5. TECHNICAL FIGURES & RESEARCH SCHEMATICS (No generative AI clichés)
      ------------------------------------------------------------------------ */
   function initArtifactCanvas() {
     const canvas = document.getElementById('artifactCanvas');
     const labelEl = document.getElementById('artifactLabel');
+    const regenBtn = document.getElementById('artifactShuffleBtn');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const monoFont = () => getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim() || '"IBM Plex Mono", monospace';
 
-    let mode = 'kolam';
-    let seed = 13;
-    let t = 0;
+    let mode = 'tour';
+    let seed = 14;
 
-    function seeded(n) {
-      const x = Math.sin(seed * 91.7 + n * 12.9898) * 43758.5453;
+    const rand = (n) => {
+      const x = Math.sin(seed * 73.13 + n * 19.37) * 43758.5453;
       return x - Math.floor(x);
+    };
+
+    function buildTourData() {
+      const n = 14;
+      const pts = Array.from({ length: n }, (_, i) => ({
+        x: 0.08 + rand(i * 2 + 1) * 0.84,
+        y: 0.14 + rand(i * 2 + 2) * 0.72,
+        id: i
+      }));
+      // Nearest neighbor + 2-opt
+      const used = new Array(n).fill(false);
+      const tour = [0];
+      used[0] = true;
+      for (let s = 1; s < n; s++) {
+        const last = pts[tour[tour.length - 1]];
+        let best = -1, bestD = Infinity;
+        for (let j = 0; j < n; j++) {
+          if (used[j]) continue;
+          const d = Math.hypot(pts[j].x - last.x, pts[j].y - last.y);
+          if (d < bestD) { bestD = d; best = j; }
+        }
+        used[best] = true;
+        tour.push(best);
+      }
+      const dist = (i, j) => Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+      const lenOf = (arr) => arr.reduce((sum, v, i) => sum + dist(v, arr[(i + 1) % arr.length]), 0);
+      const nnLen = lenOf(tour);
+      let improved = true;
+      while (improved) {
+        improved = false;
+        for (let i = 1; i < n - 1; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const gain = (dist(tour[i - 1], tour[j]) + dist(tour[i], tour[(j + 1) % n]))
+                       - (dist(tour[i - 1], tour[i]) + dist(tour[j], tour[(j + 1) % n]));
+            if (gain < -1e-6) {
+              const rev = tour.slice(i, j + 1).reverse();
+              tour.splice(i, j - i + 1, ...rev);
+              improved = true;
+            }
+          }
+        }
+      }
+      // Convex hull (Andrew monotone chain)
+      const sorted = pts.slice().sort((a, b) => a.x === b.x ? a.y - b.y : a.x - b.x);
+      const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+      const lower = [];
+      for (const p of sorted) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+      const upper = [];
+      for (let i = sorted.length - 1; i >= 0; i--) { const p = sorted[i]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+      const hull = lower.slice(0, -1).concat(upper.slice(0, -1));
+      return { pts, tour, hull, optLen: lenOf(tour), nnLen };
     }
 
     function draw(w, h) {
       ctx.clearRect(0, 0, w, h);
-      const cx = w / 2, cy = h / 2;
-      const { accent: a1, accent2: a2, accent3: a3, line2, ink } = palette;
+      const { accent, accent2, accent3, ink, ink3, line, line2, bg } = palette;
+      const font = monoFont();
 
-      if (mode === 'kolam') {
-        const petals = 4 + Math.floor(seeded(1) * 5) * 2;
-        const rings = 3;
-        ctx.lineWidth = 1.6;
-        for (let ri = 1; ri <= rings; ri++) {
-          const rad = 28 + ri * 25;
-          ctx.beginPath();
-          for (let i = 0; i <= 180; i++) {
-            const th = (i / 180) * Math.PI * 2;
-            const mod = Math.cos(petals * th + t * 0.45 * (ri % 2 === 0 ? 1 : -1)) * (11 + ri * 4);
-            const px = cx + Math.cos(th) * (rad + mod);
-            const py = cy + Math.sin(th) * (rad + mod) * 0.88;
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.strokeStyle = ri === 1 ? a3 : ri === 2 ? a1 : a2;
-          ctx.stroke();
-        }
-        ctx.fillStyle = a1;
-        for (let gx = -2; gx <= 2; gx++) {
-          for (let gy = -2; gy <= 2; gy++) {
-            if (Math.abs(gx) + Math.abs(gy) <= 3) {
-              ctx.beginPath();
-              ctx.arc(cx + gx * 26, cy + gy * 24, 2.5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-      } else if (mode === 'attractor') {
-        const a = -1.4 + (seeded(2) - 0.5) * 0.9;
-        const b = 1.6 + (seeded(3) - 0.5) * 0.8;
-        const c = 1.0 + (seeded(4) - 0.5) * 0.8;
-        const d = 0.7 + (seeded(5) - 0.5) * 0.8;
-        let x = 0.1, y = 0.1;
-        ctx.fillStyle = a1;
-        for (let i = 0; i < 1800; i++) {
-          const nx = Math.sin(a * y) + c * Math.cos(a * x);
-          const ny = Math.sin(b * x) + d * Math.cos(b * y);
-          x = nx; y = ny;
-          const px = cx + x * 52 + Math.sin(t * 0.5) * 4;
-          const py = cy + y * 48;
-          ctx.globalAlpha = 0.35 + (i % 3) * 0.16;
-          ctx.fillStyle = i % 3 === 0 ? a1 : i % 3 === 1 ? a2 : a3;
-          ctx.fillRect(px, py, 1.8, 1.8);
-        }
-        ctx.globalAlpha = 1;
-      } else if (mode === 'nn') {
-        const layers = [4, 6, 5, 3];
-        const pos = [];
-        layers.forEach((cnt, li) => {
-          const lx = 58 + (li / (layers.length - 1)) * (w - 116);
-          const arr = [];
-          for (let ni = 0; ni < cnt; ni++) {
-            const ly = cy + (ni - (cnt - 1) / 2) * 32;
-            arr.push({ x: lx, y: ly });
-          }
-          pos.push(arr);
-        });
-        for (let l = 0; l < pos.length - 1; l++) {
-          pos[l].forEach((p1, i) => {
-            pos[l + 1].forEach((p2, j) => {
-              const wgt = Math.abs(Math.sin(t * 1.4 + i * 1.1 + j * 0.7 + seed));
-              ctx.strokeStyle = wgt > 0.72 ? a3 + 'aa' : line2;
-              ctx.lineWidth = wgt > 0.72 ? 1.5 : 0.7;
-              ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-            });
-          });
-        }
-        pos.forEach((layer, li) => {
-          layer.forEach((p, ni) => {
-            const act = 0.5 + 0.5 * Math.sin(t * 2 - li * 0.9 + ni);
-            ctx.fillStyle = act > 0.6 ? a1 : a2;
-            ctx.beginPath(); ctx.arc(p.x, p.y, 4.5 + act * 1.6, 0, Math.PI * 2); ctx.fill();
-          });
-        });
-      } else if (mode === 'tsp') {
-        const pts = [];
-        const count = 16;
-        for (let i = 0; i < count; i++) {
-          const ang = (i / count) * Math.PI * 2;
-          const rad = 54 + seeded(i + 10) * 52;
-          pts.push({ x: cx + Math.cos(ang + t * 0.14) * rad, y: cy + Math.sin(ang + t * 0.14) * rad * 0.85 });
-        }
-        ctx.strokeStyle = a1;
-        ctx.lineWidth = 1.8;
+      if (mode === 'tour') {
+        const data = buildTourData();
+        const padL = 44, padR = 28, padT = 26, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const tx = (x) => padL + x * pw;
+        const ty = (y) => padT + y * ph;
+
+        // Coordinate gridlines
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        for (let i = 0; i <= 4; i++) {
+          const gx = padL + (pw / 4) * i;
+          const gy = padT + (ph / 4) * i;
+          ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + ph);
+          ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy);
+        }
+        ctx.stroke();
+
+        // Outer frame
+        ctx.strokeStyle = line2;
+        ctx.strokeRect(padL, padT, pw, ph);
+
+        // Convex hull (dashed neutral)
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = accent2;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        data.hull.forEach((p, i) => i === 0 ? ctx.moveTo(tx(p.x), ty(p.y)) : ctx.lineTo(tx(p.x), ty(p.y)));
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Optimal 2-opt tour
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        data.tour.forEach((idx, i) => {
+          const p = data.pts[idx];
+          if (i === 0) ctx.moveTo(tx(p.x), ty(p.y)); else ctx.lineTo(tx(p.x), ty(p.y));
+        });
         ctx.closePath();
         ctx.stroke();
 
-        ctx.strokeStyle = a3 + '55';
-        ctx.lineWidth = 1;
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i], q = pts[(i + 5) % pts.length];
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-
-        pts.forEach((p, i) => {
-          ctx.fillStyle = i === 0 ? a3 : ink;
-          ctx.beginPath(); ctx.arc(p.x, p.y, i === 0 ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
+        // Numbered vertices
+        ctx.font = `500 9px ${font}`;
+        data.pts.forEach((p, i) => {
+          const px = tx(p.x), py = ty(p.y);
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = i === 0 ? accent3 : ink;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.fillStyle = ink3;
+          ctx.fillText(String(i).padStart(2, '0'), px + 6, py - 5);
         });
+
+        // Axis ticks & delta summary
+        ctx.fillStyle = ink3;
+        ctx.fillText('0.0', padL, h - 14);
+        ctx.fillText('1.0 (X)', w - padR - 42, h - 14);
+        ctx.fillText('Y', 18, padT + 8);
+        const savedPct = ((data.nnLen - data.optLen) / Math.max(0.01, data.nnLen)) * 100;
+        ctx.fillStyle = ink;
+        ctx.fillText(`2-opt tour = ${data.optLen.toFixed(2)} units  (-${savedPct.toFixed(1)}% vs nearest neighbor)`, padL + 8, padT - 9);
+      } else if (mode === 'curve') {
+        const padL = 56, padR = 32, padT = 30, padB = 38;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        // Horizontal ticks
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1;
+        ctx.font = `500 9.5px ${font}`;
+        ctx.beginPath();
+        for (let i = 0; i <= 4; i++) {
+          const gy = padT + (ph / 4) * i;
+          ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = line2;
+        ctx.strokeRect(padL, padT, pw, ph);
+
+        // Step-down heuristic convergence series
+        const steps = 40;
+        const base = 1.0;
+        const nn = [0.68, 0.68, 0.68];
+        const pts2opt = [];
+        const ptsSa = [];
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const v2 = 0.43 + 0.25 * Math.exp(-u * 6.5) + (i < 16 ? Math.sin(i * 1.4 + seed) * 0.008 : 0);
+          const vs = 0.37 + 0.29 * Math.exp(-u * 4.2) + Math.max(0, 0.045 * Math.exp(-u * 3.1) * Math.sin(i * 2.1 + seed));
+          pts2opt.push(v2);
+          ptsSa.push(vs);
+        }
+        const mapY = (val) => padT + (1 - (val - 0.30) / 0.78) * ph;
+        const mapX = (i) => padL + (i / steps) * pw;
+
+        // Naive dashed reference
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = ink3;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, mapY(base));
+        ctx.lineTo(padL + pw, mapY(base));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 2-Opt curve
+        ctx.strokeStyle = accent2;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        pts2opt.forEach((v, i) => i === 0 ? ctx.moveTo(mapX(i), mapY(v)) : ctx.lineTo(mapX(i), mapY(v)));
+        ctx.stroke();
+
+        // Simulated annealing curve
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ptsSa.forEach((v, i) => i === 0 ? ctx.moveTo(mapX(i), mapY(v)) : ctx.lineTo(mapX(i), mapY(v)));
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = ink3;
+        [1.0, 0.8, 0.6, 0.4].forEach((v, idx) => ctx.fillText(v.toFixed(1), 22, mapY(v) + 3));
+        ctx.fillText('0', padL, h - 16);
+        ctx.fillText('iteration →', w - padR - 68, h - 16);
+        ctx.fillStyle = ink3;
+        ctx.fillText('Naive baseline (1.00)', padL + 8, mapY(base) + 12);
+        ctx.fillStyle = accent2;
+        ctx.fillText('2-Opt', padL + pw - 96, mapY(pts2opt[steps]) - 6);
+        ctx.fillStyle = accent;
+        ctx.fillText('Simulated Annealing', padL + pw - 132, mapY(ptsSa[steps]) + 14);
+        ctx.fillStyle = ink;
+        ctx.fillText('NORMALIZED TOUR COST (ILLUSTRATIVE)', padL + 8, padT - 10);
+      } else if (mode === 'lstm') {
+        // Minimal textbook LSTM cell schematic
+        const boxW = Math.min(w - 110, 560);
+        const boxH = 148;
+        const bx = (w - boxW) / 2;
+        const by = (h - boxH) / 2 + 4;
+        const cyTop = by + 32;
+        const cyBot = by + boxH - 34;
+
+        // Cell boundary
+        ctx.strokeStyle = line2;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(bx, by, boxW, boxH);
+
+        // Cell state highway C_{t-1} -> C_t (single accent color)
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx - 34, cyTop);
+        ctx.lineTo(bx + boxW + 34, cyTop);
+        ctx.stroke();
+
+        // Hidden state rail h_{t-1} -> gates -> h_t
+        ctx.strokeStyle = accent2;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(bx - 34, cyBot);
+        ctx.lineTo(bx + boxW + 34, cyBot);
+        ctx.stroke();
+
+        // Four gates cleanly spaced
+        const gates = [
+          { label: 'σ  forget (f_t)', short: 'f_t', frac: 0.17 },
+          { label: 'σ  input (i_t)',  short: 'i_t', frac: 0.40 },
+          { label: 'tanh  cand (C̃)',  short: 'C̃_t', frac: 0.61 },
+          { label: 'σ  output (o_t)', short: 'o_t', frac: 0.83 }
+        ];
+        ctx.font = `500 10px ${font}`;
+
+        gates.forEach((g, idx) => {
+          const gx = bx + boxW * g.frac;
+          const gw = 50, gh = 28;
+          const gy = cyBot - 52;
+
+          // Vertical connector from h_t to gate
+          ctx.strokeStyle = accent2;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(gx, cyBot);
+          ctx.lineTo(gx, gy + gh);
+          ctx.stroke();
+
+          // Gate to C_t highway
+          ctx.strokeStyle = idx === 3 ? accent3 : accent;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(gx, cyTop);
+          ctx.stroke();
+
+          // Gate rect
+          ctx.fillStyle = bg;
+          ctx.fillRect(gx - gw / 2, gy, gw, gh);
+          ctx.strokeStyle = idx === 0 ? accent : line2;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(gx - gw / 2, gy, gw, gh);
+          ctx.fillStyle = ink;
+          ctx.textAlign = 'center';
+          ctx.fillText(g.short, gx, gy + 17);
+        });
+
+        // Highway operators (pointwise x / +)
+        [0.17, 0.50, 0.83].forEach((f, i) => {
+          const ox = bx + boxW * f;
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(ox, cyTop, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.fillStyle = accent;
+          ctx.fillText(i === 1 ? '+' : '×', ox, cyTop + 3.5);
+        });
+
+        // Labels
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ink3;
+        ctx.fillText('C_{t-1}', bx - 40, cyTop - 8);
+        ctx.fillText('h_{t-1}', bx - 40, cyBot - 8);
+        ctx.textAlign = 'right';
+        ctx.fillText('C_t', bx + boxW + 34, cyTop - 8);
+        ctx.fillText('h_t → ŷ', bx + boxW + 38, cyBot - 8);
+        ctx.textAlign = 'center';
+        ctx.fillText('x_t (order demand + lag features)', bx + boxW / 2, by + boxH + 18);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ink;
+        ctx.fillText('LSTM RECURRENT UNIT SCHEMATIC', bx, by - 10);
       }
 
-      t += 0.016;
-      return true;
+      return false;
     }
 
-    const labels = {
-      kolam: 'Eulerian Kolam Graph · seed #',
-      nn: 'Forward-Pass Neural Net · seed #',
-      attractor: 'Clifford Strange Attractor · seed #',
-      tsp: 'Euclidean TSP Topology · seed #'
+    const captions = {
+      tour: 'Fig. 01: 2-Opt closed tour and convex hull over 14 planar coordinates (computed live in browser).',
+      curve: 'Fig. 02: Illustrative step-down cost comparison across naive baseline, 2-Opt, and Simulated Annealing.',
+      lstm: 'Fig. 03: LSTM cell-state highway (f_t, i_t, C̃_t, o_t) used for multi-horizon logistics demand forecasting.'
     };
 
     const syncLabel = () => {
-      if (labelEl) labelEl.textContent = `${labels[mode]}${seed}`;
+      if (labelEl) labelEl.textContent = captions[mode] || '';
+      if (regenBtn) regenBtn.style.visibility = mode === 'lstm' ? 'hidden' : 'visible';
     };
 
     const loop = createCanvasLoop(canvas, ctx, draw);
@@ -1319,16 +1560,18 @@
     document.querySelectorAll('[data-artifact]').forEach(btn => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.artifact;
-        document.querySelectorAll('[data-artifact]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.querySelectorAll('[data-artifact]').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
         syncLabel();
         loop.kick();
       });
     });
 
-    document.getElementById('artifactShuffleBtn')?.addEventListener('click', () => {
-      seed = Math.floor(Math.random() * 999);
-      syncLabel();
+    regenBtn?.addEventListener('click', () => {
+      seed = Math.floor(Math.random() * 900) + 10;
       loop.kick();
     });
 

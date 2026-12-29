@@ -25,7 +25,7 @@ The site at **[adarshgandla.github.io/adarshgandla](https://adarshgandla.github.
 | **Neural Sketchpad & Tensor Wall** | `16×16` glyph canvas pooled into an `8×8` tensor heatmap with live cosine-similarity softmax probabilities, symmetry score, and Shannon entropy |
 | **Persona Rail (`Spec · Python · CLI`)** | Switch between a concise spec sheet, copyable `profile.py` dataclass, and an interactive mini-terminal (`help`, `stack`, `solve`, `palette`, `font`, `inspect`) |
 | **Code X-Ray (`I`) & Command Palette (`⌘K`)** | Hover any DOM node to inspect live box dimensions, computed family, weights, and hex tokens; jump or reconfigure the site from the keyboard |
-| **Kinetic Studio Reel** | 83 custom WebP studio frames lazy-loaded strictly on play or scrub so initial load stays lightweight |
+| **Technical Figures Plate** | Publication-style Tour Hull (`2-Opt`), Convergence Curve, and LSTM Cell schematic synced to the active 60-30-10 palette |
 | **Verified Project Endorsements** | Backed by GitHub Issues reactions synced automatically to an orphan `endorsement-data` branch via GitHub Actions |
 | **Live GitHub Explorer + 48h Pulse** | Public repo search/filter combined with a name-and-timestamp-only 48h private activity feed (`activity-data` branch) |
 
@@ -93,7 +93,6 @@ adarshgandla/
 ├── app.js                            # Studio engine, on-demand font loader, GitHub & X-Ray
 ├── solvers.js                        # Canvas TSP/VRP solver, SGD widget & 16×16 tensor lab
 ├── brand-mark.svg                    # Geometric apex-node personal emblem
-├── Frames/                           # 83 lazy-loaded WebP studio frames
 ├── Logos/                            # Organization & project marks
 └── .github/workflows/
     ├── sync-private-activity.yml     # 48h private pulse → activity-data branch

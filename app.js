@@ -5,8 +5,7 @@
    - Live Bengaluru IST Clock
    - Sidebar Persona Switcher: Spec | <> Python | $_ Interactive CLI
    - Interactive Career Pipeline Track
-   - Lazy-Loaded 83-Frame Kinetic Studio Reel Player
-   - Verified Global Endorsement Counters (GitHub Issues + Reactions)
+      - Verified Global Endorsement Counters (GitHub Issues + Reactions)
    - Live GitHub Repo Explorer + 48h Private Pulse (XSS-safe)
    - Interactive Technical Stack Tabs
    - ⌘K Command Palette & Press `I` Code X-Ray Inspect Mode
@@ -540,120 +539,6 @@ class AdarshGandla:
   }
 
   /* ------------------------------------------------------------------------
-     LAZY-LOADED 83-FRAME KINETIC STUDIO REEL
-     ------------------------------------------------------------------------ */
-  function initFrameReel() {
-    const canvas = document.getElementById('reelCanvas');
-    const slider = document.getElementById('reelSlider');
-    const playBtn = document.getElementById('reelPlayBtn');
-    const idxLabel = document.getElementById('reelFrameLabel');
-    const loadLabel = document.getElementById('reelLoadLabel');
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    const TOTAL = 83;
-    const frames = new Array(TOTAL).fill(null);
-    let current = 0;
-    let playing = false;
-    let loadingStarted = false;
-    let loaded = 0;
-    let playTimer = null;
-
-    const pathOf = (i) => i === TOTAL - 1
-      ? 'Frames/Frame-L.webp'
-      : `Frames/Frame-${String(i + 1).padStart(3, '0')}.webp`;
-
-    function drawFrame(i) {
-      const img = frames[i] || frames[0];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
-      const cw = canvas.width, ch = canvas.height;
-      const ir = img.naturalWidth / img.naturalHeight;
-      const cr = cw / ch;
-      let rw, rh, ox, oy;
-      if (cr > ir) { rw = cw; rh = cw / ir; ox = 0; oy = (ch - rh) / 2; }
-      else { rh = ch; rw = ch * ir; ox = (cw - rw) / 2; oy = 0; }
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, ox, oy, rw, rh);
-    }
-
-    function loadSingle(i, cb) {
-      if (frames[i]) { if (cb) cb(); return; }
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => {
-        loaded++;
-        if (loadLabel) loadLabel.textContent = loaded >= TOTAL ? '83 / 83 buffered' : `${loaded} / 83 cached`;
-        if (i === current || loaded === 1) drawFrame(i);
-        if (cb) cb();
-      };
-      img.onerror = () => { if (cb) cb(); };
-      img.src = pathOf(i);
-      frames[i] = img;
-    }
-
-    function bufferAll() {
-      if (loadingStarted) return;
-      loadingStarted = true;
-      const queue = [];
-      for (let i = 0; i < TOTAL; i++) {
-        if (!frames[i]) queue.push(i);
-      }
-      const CONCURRENCY = 4;
-      let next = 0;
-      const worker = () => {
-        if (next >= queue.length) return;
-        const idx = queue[next++];
-        loadSingle(idx, worker);
-      };
-      for (let w = 0; w < CONCURRENCY; w++) worker();
-    }
-
-    function setIdx(i) {
-      current = Math.max(0, Math.min(TOTAL - 1, i));
-      if (slider) slider.value = String(current);
-      if (idxLabel) idxLabel.textContent = `frame ${String(current + 1).padStart(2, '0')} / ${TOTAL}`;
-      drawFrame(current);
-    }
-
-    function togglePlay() {
-      bufferAll();
-      playing = !playing;
-      if (playBtn) playBtn.textContent = playing ? '⏸ Pause' : '▶ Play Reel';
-      if (playing) {
-        playTimer = setInterval(() => {
-          setIdx((current + 1) % TOTAL);
-        }, 48);
-      } else {
-        clearInterval(playTimer);
-      }
-    }
-
-    canvas.width = 960;
-    canvas.height = 540;
-
-    // Lazy-load poster frame only when reel nears the viewport;
-    // remaining 82 frames buffer strictly on Play click or slider scrub.
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver((entries) => {
-        if (entries.some(e => e.isIntersecting)) {
-          loadSingle(0);
-          obs.disconnect();
-        }
-      }, { rootMargin: '250px' });
-      obs.observe(canvas);
-    } else {
-      loadSingle(0);
-    }
-
-    slider?.addEventListener('input', () => {
-      bufferAll();
-      if (playing) togglePlay();
-      setIdx(parseInt(slider.value, 10));
-    });
-    playBtn?.addEventListener('click', togglePlay);
-  }
-
-  /* ------------------------------------------------------------------------
      TECHNICAL STACK INTERACTIVE TABS
      ------------------------------------------------------------------------ */
   function initSkillsTabs() {
@@ -1084,16 +969,6 @@ class AdarshGandla:
     }, { rootMargin: '-35% 0px -55% 0px' });
     sections.forEach(s => spyObs.observe(s));
 
-    const backTop = document.getElementById('backTopBtn');
-    let backTopShown = false;
-    window.addEventListener('scroll', () => {
-      const shouldShow = window.scrollY > 420;
-      if (shouldShow !== backTopShown) {
-        backTopShown = shouldShow;
-        backTop?.classList.toggle('show', shouldShow);
-      }
-    }, { passive: true });
-    backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   /* ------------------------------------------------------------------------
@@ -1336,7 +1211,6 @@ class AdarshGandla:
     initPersonaSwitcher();
     initJourneyTrack();
     initVrpViewSwitch();
-    initFrameReel();
     initSkillsTabs();
     initEndorsements();
     initGitHubExplorer();
