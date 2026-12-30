@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-font="mixed">
+<html lang="en" data-theme="dark" data-palette="cobalt" data-font="systems">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Adarsh Gandla — AI-ML Engineer, Computational Intelligence, Google OR-Tools VRP/TSP Solvers, TensorFlow LSTM Forecasting & Python Architecture.">
+  <meta name="description" content="Adarsh Gandla: AI-ML Engineer, Computational Intelligence, Google OR-Tools VRP/TSP Solvers, TensorFlow LSTM Forecasting and Python Architecture.">
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <title>Adarsh Gandla — AI-ML &amp; Computational Intelligence</title>
+  <title>Adarsh Gandla | AI-ML &amp; Computational Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link id="activeFontSheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,12 +31,16 @@
     <!-- LEFT STICKY SIDEBAR -->
     <aside class="sidebar" aria-label="Profile and Command Rail">
       <div class="side-top">
-        <a href="#top" class="brand-mark">
-          <span class="ag-badge">AG</span>
+        <a href="#top" class="brand-mark" aria-label="Adarsh Gandla, back to top">
+          <svg class="brand-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+            <rect class="logo-frame" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.2"/>
+            <polygon class="logo-left" points="32,12 14,48 24,48 32,30"/>
+            <polygon class="logo-right" points="32,12 50,48 40,48 32,30"/>
+            <circle class="logo-node" cx="32" cy="43" r="5.5"/>
+          </svg>
           <span>adarsh.dev</span>
         </a>
         <div class="live-clock" title="Local time in Bengaluru (IST)">
-          <span class="pulse-dot"></span>
           <span data-ist-clock>--:--:-- IST</span>
         </div>
       </div>
@@ -43,7 +48,7 @@
       <div class="side-identity">
         <h1 class="side-name">Adarsh<br>Gandla<span class="accent-dot">.</span></h1>
         <p class="side-tagline">
-          I turn messy operational bottlenecks into mathematical models — and ship them as fast, reliable <span class="em-italic">code.</span>
+          I build optimization models, forecasting pipelines, and reliable <span class="em-italic">Python systems.</span>
         </p>
       </div>
 
@@ -62,7 +67,7 @@
           <div class="spec-list">
             <div class="spec-row">
               <span class="spec-key">Status</span>
-              <span class="spec-val"><span class="spec-pill">● Open to collabs</span></span>
+              <span class="spec-val"><span class="spec-pill">Open to collabs</span></span>
             </div>
             <div class="spec-row">
               <span class="spec-key">Role</span>
@@ -132,7 +137,7 @@
       <div class="sgd-widget" id="sgdWidget" title="Click to re-seed SGD convergence curve">
         <div class="sgd-head">
           <span>loss landscape · click to retrain</span>
-          <span class="sgd-runs" id="sgdRuns">⚡ 42 runs</span>
+          <span class="sgd-runs" id="sgdRuns">42 runs</span>
         </div>
         <div class="sgd-canvas-wrap">
           <canvas id="sgdCanvas"></canvas>
@@ -166,19 +171,11 @@
       <!-- ==================== HERO ==================== -->
       <section class="hero reveal in">
         <div class="hero-top-strip">
-          <div class="status-badge">
-            <span class="pulse-dot"></span>
-            <span>AI-ML Apprentice @ D Square · Published IJERSEM Author</span>
-          </div>
+          <div class="hero-eyebrow-line">AI-ML Apprentice @ D Square · Published IJERSEM Author</div>
           <div class="hero-top-actions">
-            <button type="button" class="hero-kbd-hint" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)">
-              <kbd>I</kbd>
-              <span>Inspect X-Ray</span>
-            </button>
-            <button type="button" class="hero-kbd-hint" data-open-cmdk title="Open Command Palette (⌘K)">
-              <span>Commands</span>
-              <kbd>⌘K</kbd>
-            </button>
+            <button type="button" class="quiet-link-btn" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)">X-Ray <kbd>I</kbd></button>
+            <span class="top-dot-sep" aria-hidden="true">·</span>
+            <button type="button" class="quiet-link-btn" data-open-cmdk title="Open Command Palette (⌘K)">Commands <kbd>⌘K</kbd></button>
           </div>
         </div>
 
@@ -188,11 +185,11 @@
               Hi, I'm <span class="em-italic">Adarsh</span><span class="wave-glyph">def()</span>
             </h2>
             <p class="hero-copy">
-              I engineer <strong>production-grade ML systems</strong> using <span class="dot-link">computational intelligence</span>, solve multi-constraint routing with <span class="dot-link">Google OR-Tools</span>, and forecast demand with <span class="dot-link">TensorFlow LSTM</span> — wrapped in clean, thoughtful <span class="dot-link">Python architecture</span>.
+              I build <strong>applied ML systems</strong> using <span class="dot-link">computational intelligence</span>, solve multi-constraint routing with <span class="dot-link">Google OR-Tools</span>, and forecast demand with <span class="dot-link">TensorFlow LSTM</span> in clean <span class="dot-link">Python architecture</span>.
             </p>
             <div class="hero-divider-nodes" aria-hidden="true"><span></span><span></span><span></span></div>
             <p class="hero-subcopy">
-              Every millisecond of routing waste and every noisy prediction leaves a trace in the math. That's where I build — combining algorithmic rigor with design clarity so complex software feels effortless to inspect and run.
+              I focus on routing optimization, time-series forecasting, and readable Python software that is easy to inspect and run.
             </p>
             <div class="hero-cta-row">
               <a href="#solver" class="btn btn-primary">
@@ -208,19 +205,14 @@
             </div>
           </div>
 
-          <!-- Tilted Editorial Studio Portrait -->
+          <!-- Framed Editorial Studio Portrait -->
           <div class="polaroid-wrap">
-            <div class="polaroid-tape" aria-hidden="true"></div>
             <div class="polaroid">
               <div class="polaroid-img-frame">
                 <picture>
                   <source srcset="profile.webp" type="image/webp">
                   <img src="profile.jpeg" alt="Adarsh Gandla portrait" width="520" height="503" fetchpriority="high" decoding="async">
                 </picture>
-                <span class="reticle tl"></span>
-                <span class="reticle tr"></span>
-                <span class="reticle bl"></span>
-                <span class="reticle br"></span>
               </div>
               <div class="polaroid-caption">
                 <span class="hand">hello, world.</span>
@@ -234,7 +226,6 @@
         <div class="journey-track-card">
           <div class="journey-header">
             <div class="journey-label">
-              <span class="pulse-dot pulse-accent"></span>
               <span>optimization path · min Σ cost(e)</span>
             </div>
             <div class="journey-hint">Click any node to inspect →</div>
@@ -298,7 +289,7 @@
               </svg>
             </div>
             <div>
-              <div class="sec-eyebrow">Interactive Proof of Craft · Live Solver</div>
+              <div class="sec-eyebrow">Interactive Demo · TSP / VRP</div>
               <h2>Route Optimization Lab</h2>
             </div>
           </div>
@@ -308,8 +299,8 @@
         <div class="lab-shell">
           <div class="lab-topbar">
             <div class="lab-dots-title">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <span>smart_logistics_solver.py — interactive sandbox</span>
+              <span class="lab-file-tag">PY</span>
+              <span>smart_logistics_solver.py (interactive sandbox)</span>
             </div>
             <div class="view-switch" role="tablist" aria-label="Route optimizer view">
               <button type="button" class="active" data-vrp-view="canvas" role="tab" aria-selected="true">Live Graph</button>
@@ -417,11 +408,11 @@
               </svg>
             </div>
             <div>
-              <div class="sec-eyebrow">Selected Systems &amp; Research</div>
+              <div class="sec-eyebrow">Projects &amp; Research</div>
               <h2>Case Studies</h2>
             </div>
           </div>
-          <div class="sec-meta">04 Featured Builds<br>Verified via GitHub Reactions</div>
+          <div class="sec-meta">3 Projects<br>Endorsements via GitHub</div>
         </div>
 
         <div class="cases-stack">
@@ -430,20 +421,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageLogistics"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-stage-logo" width="124" height="128" loading="lazy" decoding="async">
-                <span>Smart Logistics V4 · Flagship</span>
-              </div>
-              <div class="case-stage-stat">● Live on Vercel · IJERSEM</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">01</span>
-                  <h3>Smart Logistics: AI Route &amp; Demand Optimization</h3>
-                </div>
-                <a href="smart-logistics.html" class="case-arrow" aria-label="Read Smart Logistics Case Study">↗</a>
+              <div class="case-meta-bar">
+                <img src="Logos/smart-logistics-logo.webp" alt="Smart Logistics Logo" class="case-inline-logo" width="124" height="128" loading="lazy" decoding="async">
+                <span class="case-num">01</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Smart Logistics V4</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span class="case-meta-accent">Live on Vercel · IJERSEM</span>
               </div>
+              <h3 class="case-title"><a href="smart-logistics.html" class="case-title-link">Smart Logistics: AI Route &amp; Demand Optimization</a></h3>
               <p class="case-desc">
                 Cloud-native, software-only optimization platform combining <strong>Google OR-Tools TSP/VRP solvers</strong> with <strong>TensorFlow LSTM demand forecasting</strong> and Random Forest transit delay mitigation. Published in <em>IJERSEM</em> (Nov 2025 – Apr 2026).
               </p>
@@ -452,15 +440,16 @@
                 <span class="tag-pill">Google OR-Tools</span>
                 <span class="tag-pill">TensorFlow LSTM</span>
                 <span class="tag-pill">VRP / TSP</span>
-                <span class="tag-pill">IJERSEM Published</span>
               </div>
               <div class="case-footer-actions">
-                <a href="smart-logistics.html" class="btn btn-primary">Read Deep Dive →</a>
-                <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="btn">Live App ↗</a>
-                <a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="btn">Read Paper ↗</a>
-                <button type="button" class="endorse-btn" data-endorse-key="smart_logistics" data-issue-num="2" title="Endorse via GitHub reaction (global &amp; verified)">
-                  <span class="endorse-label">⚡ Endorse</span>
-                  <span class="endorse-count">0</span>
+                <div class="case-links-group">
+                  <a href="smart-logistics.html" class="btn btn-primary">Read Deep Dive →</a>
+                  <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="text-action-link">Live App ↗</a>
+                  <a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="text-action-link">Read Paper ↗</a>
+                </div>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="smart_logistics" data-issue-num="2" title="Endorse via GitHub reaction (global &amp; verified)">
+                  <span class="endorse-label">Endorse</span>
+                  <span class="endorse-count loading">–</span>
                 </button>
               </div>
             </div>
@@ -470,20 +459,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageAgri"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
-                <span>Crop Yield Prediction ML</span>
-              </div>
-              <div class="case-stage-stat">Random Forest Regression</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">02</span>
-                  <h3>Machine Learning for Agriculture</h3>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
+              <div class="case-meta-bar">
+                <img src="Logos/agri-ml-logo.webp" alt="Agri-ML Logo" class="case-inline-logo" width="128" height="128" loading="lazy" decoding="async">
+                <span class="case-num">02</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Crop Yield Prediction ML</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Academic Build · 2024</span>
               </div>
+              <h3 class="case-title">Machine Learning for Agriculture</h3>
               <p class="case-desc">
                 End-to-end crop yield estimation pipeline trained on historical agricultural, soil NPK, and climate records using <strong>Random Forest Regression</strong>. Covered preprocessing, feature selection, error analysis, and farmer decision-support outputs (2024).
               </p>
@@ -494,10 +480,10 @@
                 <span class="tag-pill">Feature Engineering</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Academic ML Build · 2024</span>
-                <button type="button" class="endorse-btn" data-endorse-key="agri_ml" data-issue-num="3" title="Endorse via GitHub reaction (global &amp; verified)">
-                  <span class="endorse-label">⚡ Endorse</span>
-                  <span class="endorse-count">0</span>
+                <span class="case-foot-note">Random Forest Regression</span>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="agri_ml" data-issue-num="3" title="Endorse via GitHub reaction (global &amp; verified)">
+                  <span class="endorse-label">Endorse</span>
+                  <span class="endorse-count loading">–</span>
                 </button>
               </div>
             </div>
@@ -507,20 +493,17 @@
           <article class="case-card">
             <div class="case-stage">
               <canvas id="stageCancer"></canvas>
-              <div class="case-stage-badge">
-                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-stage-logo" width="128" height="128" loading="lazy" decoding="async">
-                <span>Skin Lesion AI Research</span>
-              </div>
-              <div class="case-stage-stat">Healthcare CV Support</div>
             </div>
             <div class="case-body">
-              <div class="case-title-row">
-                <div class="case-index-title">
-                  <span class="pixel-idx">03</span>
-                  <h3>ML-Based Early Skin Cancer Detection</h3>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
+              <div class="case-meta-bar">
+                <img src="Logos/cancer-ml-logo.webp" alt="Skin Cancer AI Logo" class="case-inline-logo" width="128" height="128" loading="lazy" decoding="async">
+                <span class="case-num">03</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Skin Lesion AI Research</span>
+                <span class="case-meta-sep" aria-hidden="true">·</span>
+                <span>Research Support · 2024</span>
               </div>
+              <h3 class="case-title">ML-Based Early Skin Cancer Detection</h3>
               <p class="case-desc">
                 Faculty-led research collaboration providing data engineering, lesion image preprocessing pipelines, and classification experimentation support for early dermatological screening workflows (2024).
               </p>
@@ -531,40 +514,11 @@
                 <span class="tag-pill">Research Support</span>
               </div>
               <div class="case-footer-actions">
-                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">Faculty Research Support · 2024</span>
-                <button type="button" class="endorse-btn" data-endorse-key="skin_cancer_ai" data-issue-num="4" title="Endorse via GitHub reaction (global &amp; verified)">
-                  <span class="endorse-label">⚡ Endorse</span>
-                  <span class="endorse-count">0</span>
+                <span class="case-foot-note">Healthcare CV Support</span>
+                <button type="button" class="endorse-btn quiet-endorse" data-endorse-key="skin_cancer_ai" data-issue-num="4" title="Endorse via GitHub reaction (global &amp; verified)">
+                  <span class="endorse-label">Endorse</span>
+                  <span class="endorse-count loading">–</span>
                 </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04: Lazy-Loaded 83-Frame Studio Reel -->
-          <article class="case-card">
-            <div class="reel-layout">
-              <div class="reel-viewport">
-                <canvas id="reelCanvas"></canvas>
-                <div class="reel-hud">
-                  <span id="reelFrameLabel">frame 01 / 83</span>
-                  <span id="reelLoadLabel">lazy-loaded on demand</span>
-                </div>
-              </div>
-              <div class="reel-side">
-                <div>
-                  <span class="pixel-idx">04</span>
-                  <h3 style="margin-top:10px;font-size:24px;">Kinetic Identity Reel</h3>
-                  <p class="case-desc" style="margin-top:8px;font-size:13px;">
-                    Preserved from v1 of this repo: <strong>83 custom WebP studio frames</strong> rendered onto an HTML5 canvas — now smartly lazy-loaded on play/scrub so initial page load stays blazingly fast.
-                  </p>
-                </div>
-                <div>
-                  <div class="reel-scrubber-wrap" style="margin-bottom:12px;">
-                    <label><span>Scrub timeline</span><span>20 FPS</span></label>
-                    <input type="range" min="0" max="82" value="0" id="reelSlider" class="clean-range" aria-label="Frame reel scrubber">
-                  </div>
-                  <button type="button" class="btn btn-accent" id="reelPlayBtn" style="width:100%;justify-content:center;">▶ Play Reel</button>
-                </div>
               </div>
             </div>
           </article>
@@ -582,7 +536,7 @@
               </svg>
             </div>
             <div>
-              <div class="sec-eyebrow">Live API + 48h Private Activity Pulse</div>
+              <div class="sec-eyebrow">GitHub Repositories &amp; Activity</div>
               <h2>Code &amp; Repositories</h2>
             </div>
           </div>
@@ -591,7 +545,6 @@
 
         <div class="pulse-banner">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pulse-dot"></span>
             <span id="ghPulseText">Syncing live repositories and 48h private pulse…</span>
           </div>
           <span style="opacity:0.85;">private branch exposes name + timestamp only</span>
@@ -620,7 +573,7 @@
               </svg>
             </div>
             <div>
-              <div class="sec-eyebrow">Track Record &amp; Credentials</div>
+              <div class="sec-eyebrow">Experience &amp; Education</div>
               <h2>Career &amp; Stack</h2>
             </div>
           </div>
@@ -694,7 +647,7 @@
                 <img src="Logos/sistk-logo.webp" alt="SISTK" class="org-icon" width="128" height="127" loading="lazy" decoding="async">
                 <div>
                   <div style="font-weight:600;font-size:14px;">B.Tech in Computer Science &amp; Engineering</div>
-                  <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);">SISTK, Puttur · 2022 – May 2026</div>
+                  <div style="font-family:var(--ui-font);font-size:11px;color:var(--ink-3);">SISTK, Puttur · 2022 – May 2026</div>
                 </div>
               </div>
               <div class="cgpa-chip">CGPA 9.33 / 10.0 · Rank 1 Merit</div>
@@ -753,7 +706,7 @@
               </svg>
             </div>
             <div>
-              <div class="sec-eyebrow">Live Tensor Playground &amp; Pattern Wall</div>
+              <div class="sec-eyebrow">16×16 Tensor Classifier</div>
               <h2>Neural Sketchpad</h2>
             </div>
           </div>
@@ -786,7 +739,7 @@
             <div class="inspector-box">
               <div>
                 <div class="tensor-heatmap" id="tensorHeatmap" role="img" aria-label="8x8 pooled tensor heatmap"></div>
-                <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);text-align:center;margin-top:6px;">8×8 avg-pooled tensor</div>
+                <div style="font-family:var(--ui-font);font-size:10px;color:var(--ink-3);text-align:center;margin-top:6px;">8×8 avg-pooled tensor</div>
               </div>
               <div>
                 <div class="panel-label" style="margin-bottom:10px;">
@@ -816,10 +769,10 @@
       <section class="section reveal" id="connect">
         <div class="connect-grid">
           <div class="connect-pitch">
-            <div class="sec-eyebrow">Available for Impactful Roles &amp; Research</div>
-            <h3>Let's <span class="em-italic">build</span><br>something sharp.</h3>
+            <div class="sec-eyebrow">Open to AI/ML Roles &amp; Research</div>
+            <h3>Get in <span class="em-italic">touch.</span></h3>
             <p>
-              Whether you're tackling combinatorial routing, time-series forecasting, production Python pipelines, or creative engineering — drop a line.
+              Whether you are tackling combinatorial routing, time-series forecasting, production Python pipelines, or creative engineering, drop a line.
             </p>
             <div class="connect-quick-pills">
               <a href="mailto:adarshgandla.tab@gmail.com" class="btn btn-primary" data-copy-email>Copy Email</a>
@@ -846,24 +799,28 @@
         </div>
       </section>
 
-      <!-- ==================== GENERATIVE TOPOLOGY ARTIFACT & FOOTER ==================== -->
-      <section class="artifact-section reveal" aria-label="Generative Mathematical Topology">
+      <!-- ==================== TECHNICAL FIGURES & RESEARCH SCHEMATICS ==================== -->
+      <section class="artifact-section reveal" aria-label="Technical Figures and Schematics">
+        <div class="fig-header">
+          <div class="fig-tabs" role="tablist" aria-label="Technical figure selector">
+            <button type="button" class="fig-tab active" data-artifact="tour" role="tab" aria-selected="true">Fig. 01 · Tour Hull</button>
+            <button type="button" class="fig-tab" data-artifact="curve" role="tab" aria-selected="false">Fig. 02 · Convergence</button>
+            <button type="button" class="fig-tab" data-artifact="lstm" role="tab" aria-selected="false">Fig. 03 · LSTM Cell</button>
+          </div>
+          <button type="button" class="fig-regen-btn" id="artifactShuffleBtn" title="Regenerate coordinate layout">New layout</button>
+        </div>
         <div class="artifact-stage">
           <canvas id="artifactCanvas"></canvas>
-          <div class="artifact-label" id="artifactLabel">Eulerian Kolam Graph · seed #13</div>
         </div>
-        <div class="artifact-controls">
-          <button type="button" class="opt-chip active" data-artifact="kolam">Kolam Graph</button>
-          <button type="button" class="opt-chip" data-artifact="nn">Neural Net</button>
-          <button type="button" class="opt-chip" data-artifact="attractor">Attractor</button>
-          <button type="button" class="opt-chip" data-artifact="tsp">TSP Loop</button>
-          <button type="button" class="opt-chip" id="artifactShuffleBtn" title="Generate new topology seed">↻ Seed</button>
-        </div>
+        <div class="fig-caption" id="artifactLabel">Fig. 01: 2-Opt closed tour and convex hull over 14 planar coordinates.</div>
       </section>
 
       <footer class="site-footer">
         <span>© 2026 Adarsh Gandla · All Rights Reserved</span>
-        <span>AI-ML · Optimization · Python</span>
+        <span class="footer-legal">
+          <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy</button>
+          <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms</button>
+        </span>
         <span data-ist-clock>--:--:-- IST</span>
       </footer>
 
@@ -872,7 +829,7 @@
 
   <!-- FLOATING GLASS NAVIGATION DOCK -->
   <nav class="dock" aria-label="Primary Dock Navigation">
-    <a href="#top" class="dock-brand" aria-label="AG — Back to top"><span class="ag-badge" style="width:26px;height:26px;font-size:10px;">AG</span></a>
+    <a href="#top" class="dock-brand" aria-label="Adarsh Gandla, back to top"><svg class="brand-logo" viewBox="0 0 64 64" width="26" height="26" style="width:26px;height:26px;" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.3"/><polygon class="logo-left" points="32,12 14,48 24,48 32,30"/><polygon class="logo-right" points="32,12 50,48 40,48 32,30"/><circle class="logo-node" cx="32" cy="43" r="5.5"/></svg></a>
     <span class="dock-sep"></span>
     <a href="#solver" class="dock-link">Solver</a>
     <a href="#work" class="dock-link">Work</a>
@@ -882,29 +839,134 @@
     <a href="#connect" class="dock-link">Connect</a>
     <span class="dock-sep"></span>
     <button type="button" class="dock-icon-btn" data-open-cmdk title="Command Palette (⌘K)" aria-label="Open command palette">⌘</button>
-    <button type="button" class="dock-icon-btn" id="fontToggleBtn" title="Switch typeface" aria-label="Switch typeface">Aa</button>
+    <button type="button" class="dock-icon-btn" id="fontToggleBtn" title="Typography &amp; 60-30-10 Color Studio" aria-label="Open typography and color studio" aria-expanded="false">Aa</button>
     <button type="button" class="dock-icon-btn" id="themeToggleBtn" title="Toggle Dark/Light theme" aria-label="Toggle theme">
       <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </nav>
 
-  <!-- LIVE TYPEFACE POPOVER -->
-  <div class="font-menu" id="fontMenu" role="menu">
-    <button type="button" class="font-opt active" data-font-opt="mixed"><span>Systems Mixed</span><span style="font-family:var(--font-display);font-weight:700;">Ag</span></button>
-    <button type="button" class="font-opt" data-font-opt="mono"><span>Terminal Mono</span><span style="font-family:var(--font-mono);">{}</span></button>
-    <button type="button" class="font-opt" data-font-opt="sans"><span>Engineering Sans</span><span style="font-family:var(--font-sans);">Aa</span></button>
-    <button type="button" class="font-opt" data-font-opt="serif"><span>Research Serif</span><span style="font-family:var(--font-serif);font-style:italic;">¶</span></button>
+  <!-- DESIGN & TYPOGRAPHY STUDIO POPOVER -->
+  <div class="font-menu" id="fontMenu" role="dialog" aria-label="Design and Typography Studio">
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Color · 60 / 30 / 10</span>
+        <span id="studioRatioMeta">Cobalt · Dark</span>
+      </div>
+      <div class="ratio-bar" aria-label="60 percent dominant, 30 percent structural, 10 percent accent ratio">
+        <span class="ratio-60"></span>
+        <span class="ratio-30"></span>
+        <span class="ratio-10"></span>
+      </div>
+      <div class="ratio-legend">
+        <span>60% canvas</span>
+        <span>30% surface</span>
+        <span>10% signal</span>
+      </div>
+      <div class="palette-grid" role="group" aria-label="60-30-10 color palettes">
+        <button type="button" class="palette-opt active" data-palette-opt="cobalt">
+          <span class="swatch-chip"><i style="background:#0a0c10;"></i><i style="background:#222a38;"></i><i style="background:#4ea8de;"></i></span>
+          <span>Cobalt</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="terracotta">
+          <span class="swatch-chip"><i style="background:#110f0d;"></i><i style="background:#302924;"></i><i style="background:#e08a5a;"></i></span>
+          <span>Terracotta</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="mineral">
+          <span class="swatch-chip"><i style="background:#0b0f0f;"></i><i style="background:#263230;"></i><i style="background:#58b5a7;"></i></span>
+          <span>Mineral</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="amber">
+          <span class="swatch-chip"><i style="background:#0c0d10;"></i><i style="background:#292e3a;"></i><i style="background:#e0a93e;"></i></span>
+          <span>Amber</span>
+        </button>
+      </div>
+    </div>
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Typography · Family System</span>
+        <span>1–3 styles</span>
+      </div>
+      <div class="font-list">
+        <button type="button" class="font-opt active" data-font-opt="systems">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Systems Editorial</span>
+            <span class="font-opt-stack">Bricolage · IBM Plex Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:'Bricolage Grotesque',sans-serif;">Ag</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="swiss">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Swiss Engineering</span>
+            <span class="font-opt-stack">Schibsted Grotesk · JetBrains Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.04em;">Aa</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="journal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Research Journal</span>
+            <span class="font-opt-stack">Newsreader · Instrument Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;font-style:italic;">¶</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="redhat">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Red Hat Superfamily</span>
+            <span class="font-opt-stack">Display · Text · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,sans-serif;">Rh</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="blueprint">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Precision Lab</span>
+            <span class="font-opt-stack">Hanken Grotesk · Fira Code</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">=&gt;</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="monograph">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Monograph</span>
+            <span class="font-opt-stack">Fraunces · DM Sans · Source Code Pro</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;">M</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="terminal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Terminal Native</span>
+            <span class="font-opt-stack">JetBrains Mono (unified)</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">1-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">{}</span>
+          </div>
+        </button>
+      </div>
+    </div>
   </div>
-
-  <!-- BACK TO TOP -->
-  <button type="button" class="back-top" id="backTopBtn" aria-label="Scroll to top">↑</button>
 
   <!-- ⌘K COMMAND PALETTE -->
   <div class="cmdk-backdrop" id="cmdkBackdrop" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmdk-dialog">
       <div class="cmdk-search-row">
-        <span style="font-family:var(--font-mono);color:var(--accent);">$_</span>
+        <span style="font-family:var(--mono-font);color:var(--accent);">$_</span>
         <input type="text" id="cmdkInput" placeholder="Jump to section, toggle theme, run solver…" autocomplete="off">
         <kbd>Esc</kbd>
       </div>
@@ -912,6 +974,43 @@
       <div class="cmdk-foot">
         <span>↑↓ navigate · Enter run</span>
         <span>Press I anywhere for X-Ray Inspect</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY & TERMS MODAL -->
+  <div class="legal-backdrop" id="legalBackdrop" role="dialog" aria-modal="true" aria-label="Privacy Policy and Terms of Use">
+    <div class="legal-dialog">
+      <div class="legal-head">
+        <div class="legal-tabs" role="tablist">
+          <button type="button" class="legal-tab active" data-legal-tab="privacy" role="tab" aria-selected="true">Privacy Policy</button>
+          <button type="button" class="legal-tab" data-legal-tab="terms" role="tab" aria-selected="false">Terms of Use</button>
+        </div>
+        <button type="button" class="legal-close" id="legalCloseBtn" aria-label="Close legal notice">Esc</button>
+      </div>
+      <div class="legal-body">
+        <div class="legal-pane active" id="legal-privacy">
+          <h3>Privacy Policy</h3>
+          <p>This static portfolio collects no personal tracking profiles, advertising identifiers, or third-party analytics cookies.</p>
+          <h4>Local Browser Storage</h4>
+          <p>Your browser stores preferences locally using <code>localStorage</code> and <code>sessionStorage</code>: selected theme, 60-30-10 color palette, typography family, saved Neural Sketchpad patterns, and a 10-minute cache of public GitHub repository metadata. None of this data leaves your device.</p>
+          <h4>External Requests</h4>
+          <p>To keep project metrics live, the site requests public data directly from GitHub (<code>api.github.com</code> and <code>raw.githubusercontent.com</code>) and loads fonts from Google Fonts when selected. Those services operate under their own privacy policies.</p>
+          <h4>Contact &amp; Inquiries</h4>
+          <p>Submitting the contact form drafts an email locally via <code>mailto:</code> inside your own email client. Nothing is sent to a backend server. Reach out directly at <strong>adarshgandla.tab@gmail.com</strong>.</p>
+          <div class="legal-updated">Last updated: December 29, 2026</div>
+        </div>
+        <div class="legal-pane" id="legal-terms">
+          <h3>Terms of Use</h3>
+          <p>By browsing this site, you agree to the lightweight terms below.</p>
+          <h4>Content &amp; Research</h4>
+          <p>Project summaries, case studies, graphics, and the custom apex-node mark belong to Adarsh Gandla unless otherwise noted. Organization logos belong to their respective owners and are shown for factual experience attribution.</p>
+          <h4>Interactive Tools</h4>
+          <p>The Route Optimization Lab, Neural Sketchpad, and CLI run client-side for demonstration and educational use. Results are provided as-is without warranty for production dispatch or medical decision-making.</p>
+          <h4>External Links &amp; Endorsements</h4>
+          <p>External links (including Vercel, IJERSEM, LinkedIn, ResearchGate, and GitHub) are governed by their respective platforms. Project endorsements rely on voluntary public GitHub issue reactions.</p>
+          <div class="legal-updated">Contact: adarshgandla.tab@gmail.com</div>
+        </div>
       </div>
     </div>
   </div>

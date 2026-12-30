@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-font="mixed">
+<html lang="en" data-theme="dark" data-palette="cobalt" data-font="systems">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <title>Smart Logistics V4 — Case Study | Adarsh Gandla</title>
+  <title>Smart Logistics V4 | Case Study by Adarsh Gandla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link id="activeFontSheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,12 +19,18 @@
     <div class="cs-crumb">
       <a href="index.html" class="dot-link">← All work</a>
       <span style="color:var(--ink-4)">|</span>
-      <span class="ag-badge" style="width:22px;height:22px;font-size:9px;">AG</span>
+      <svg class="brand-logo" viewBox="0 0 64 64" width="22" height="22" style="width:22px;height:22px;" aria-hidden="true">
+        <rect class="logo-frame" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.5"/>
+        <polygon class="logo-left" points="32,12 14,48 24,48 32,30"/>
+        <polygon class="logo-right" points="32,12 50,48 40,48 32,30"/>
+        <circle class="logo-node" cx="32" cy="43" r="5.5"/>
+      </svg>
       <span>adarsh.dev / <span style="color:var(--accent)">smart-logistics</span></span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <button type="button" class="hero-kbd-hint" data-toggle-inspect title="Toggle Code X-Ray Inspect Mode (I)"><kbd>I</kbd><span>X-Ray</span></button>
       <a href="https://smart-logistics-v4.vercel.app" target="_blank" rel="noopener noreferrer" class="btn" style="padding:5px 12px;font-size:11px;">Live App ↗</a>
+      <button type="button" class="dock-icon-btn" id="fontToggleBtn" title="Typography &amp; 60-30-10 Color Studio" aria-label="Open typography and color studio" aria-expanded="false">Aa</button>
       <button type="button" class="dock-icon-btn" id="themeToggleBtn" aria-label="Toggle theme">
         <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -43,7 +50,7 @@
         <dl class="cs-meta-table">
           <div class="cs-meta-row">
             <dt>Publication</dt>
-            <dd><a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="dot-link">IJERSEM Journal — Read Paper ↗</a></dd>
+            <dd><a href="https://ijersem.com/72319-2/" target="_blank" rel="noopener noreferrer" class="dot-link">IJERSEM Journal (Read Paper) ↗</a></dd>
           </div>
           <div class="cs-meta-row">
             <dt>Deployment</dt>
@@ -55,7 +62,7 @@
           </div>
           <div class="cs-meta-row">
             <dt>Core Stack</dt>
-            <dd style="font-family:var(--font-mono);font-size:12px;">Python · Google OR-Tools · TensorFlow · LSTM · Random Forest</dd>
+            <dd style="font-family:var(--mono-font);font-size:12px;">Python · Google OR-Tools · TensorFlow · LSTM · Random Forest</dd>
           </div>
           <div class="cs-meta-row">
             <dt>Role</dt>
@@ -67,10 +74,10 @@
       <div class="lab-shell">
         <div class="lab-topbar">
           <div class="lab-dots-title">
-            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span class="lab-file-tag">VRP</span>
             <span>interactive mini-vrp preview (2 vans)</span>
           </div>
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent-3);">click grid to mutate stops</span>
+          <span style="font-family:var(--ui-font);font-size:10.5px;color:var(--accent-3);">click grid to mutate stops</span>
         </div>
         <canvas id="csVrpCanvas" style="width:100%;height:340px;display:block;background:var(--bg);cursor:crosshair;"></canvas>
       </div>
@@ -83,7 +90,7 @@
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
         <p>Traditional last-mile logistics plans routes reactively using static spreadsheets and manual hub rules. When regional demand spikes unexpectedly, dispatchers suffer two compounding failures: misallocated fleet capacity and redundant back-tracking across overlapping zones.</p>
-        <p style="margin-top:12px;">Smart Logistics V4 was engineered as a <strong>zero-hardware, software-only intelligence layer</strong> — predicting demand surges first, then feeding spatial priorities straight into a combinatorial route solver.</p>
+        <p style="margin-top:12px;">Smart Logistics V4 was engineered as a <strong>zero-hardware, software-only intelligence layer</strong>: predicting demand surges first, then feeding spatial priorities straight into a combinatorial route solver.</p>
       </div>
     </article>
 
@@ -97,31 +104,31 @@
           <svg viewBox="0 0 760 150" style="width:100%;min-width:560px;height:auto;" aria-label="Smart Logistics Architecture Diagram">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+                <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--accent)"/>
               </marker>
             </defs>
-            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">
-              <rect x="10" y="34" width="150" height="76" rx="12" fill="rgba(56,189,248,0.08)" stroke="#38bdf8"/>
+            <g style="font-family:var(--mono-font)" font-size="11" fill="currentColor">
+              <rect x="10" y="34" width="150" height="76" rx="12" style="fill:var(--accent-soft);stroke:var(--accent)"/>
               <text x="85" y="66" text-anchor="middle" font-weight="600">Order &amp; Geo Data</text>
-              <text x="85" y="86" text-anchor="middle" opacity="0.7" font-size="10">Pandas / Cleaning</text>
+              <text x="85" y="86" text-anchor="middle" opacity="0.72" font-size="10">Pandas / Cleaning</text>
 
-              <line x1="162" y1="72" x2="202" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="162" y1="72" x2="202" y2="72" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#arr)"/>
 
-              <rect x="206" y="34" width="160" height="76" rx="12" fill="rgba(129,140,248,0.1)" stroke="#818cf8"/>
+              <rect x="206" y="34" width="160" height="76" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)"/>
               <text x="286" y="66" text-anchor="middle" font-weight="600">LSTM Forecasting</text>
-              <text x="286" y="86" text-anchor="middle" opacity="0.7" font-size="10">TensorFlow Time-Series</text>
+              <text x="286" y="86" text-anchor="middle" opacity="0.72" font-size="10">TensorFlow Time-Series</text>
 
-              <line x1="368" y1="72" x2="408" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="368" y1="72" x2="408" y2="72" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#arr)"/>
 
-              <rect x="412" y="34" width="160" height="76" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
+              <rect x="412" y="34" width="160" height="76" rx="12" style="fill:var(--accent-3-soft);stroke:var(--accent-3)"/>
               <text x="492" y="66" text-anchor="middle" font-weight="600">OR-Tools Engine</text>
-              <text x="492" y="86" text-anchor="middle" opacity="0.7" font-size="10">TSP / Multi-VRP Solver</text>
+              <text x="492" y="86" text-anchor="middle" opacity="0.72" font-size="10">TSP / Multi-VRP Solver</text>
 
-              <line x1="574" y1="72" x2="614" y2="72" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+              <line x1="574" y1="72" x2="614" y2="72" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#arr)"/>
 
-              <rect x="618" y="34" width="132" height="76" rx="12" fill="rgba(56,189,248,0.08)" stroke="#38bdf8"/>
+              <rect x="618" y="34" width="132" height="76" rx="12" style="fill:var(--accent-soft);stroke:var(--accent)"/>
               <text x="684" y="66" text-anchor="middle" font-weight="600">Dispatch UI</text>
-              <text x="684" y="86" text-anchor="middle" opacity="0.7" font-size="10">Cloud Live App</text>
+              <text x="684" y="86" text-anchor="middle" opacity="0.72" font-size="10">Cloud Live App</text>
             </g>
           </svg>
         </div>
@@ -134,7 +141,7 @@
         <h2>LSTM Demand Forecasting</h2>
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
-        <p>Long Short-Term Memory (LSTM) recurrent networks capture weekly seasonality, spatial clustering, and lag effects across delivery hubs — producing forecasted order volumes ahead of route assignment.</p>
+        <p>Long Short-Term Memory (LSTM) recurrent networks capture weekly seasonality, spatial clustering, and lag effects across delivery hubs to produce forecasted order volumes ahead of route assignment.</p>
         <div class="cs-code-card">
           <div class="cs-code-head">
             <span>forecast_lstm.py</span>
@@ -202,7 +209,7 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
         <h2>Transit Delay Risk</h2>
       </div>
       <div style="color:var(--ink-2);line-height:1.72;">
-        <p>Beyond shortest distance, Random Forest classifiers evaluate transit-delay likelihood across route segments using historical time windows and congestion patterns — allowing dispatchers to trade brittle shortest paths for dependable, eco-efficient schedules.</p>
+        <p>Beyond shortest distance, Random Forest classifiers evaluate transit-delay likelihood across route segments using historical time windows and congestion patterns, allowing dispatchers to trade brittle shortest paths for dependable, eco-efficient schedules.</p>
       </div>
     </article>
 
@@ -225,6 +232,8 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
   <footer class="cs-stepper">
     <div><span id="csStepCount" style="color:var(--accent);font-weight:600;">01 / 06</span> · <span id="csStepTitle">The Bottleneck</span></div>
     <div style="display:flex;align-items:center;gap:14px;">
+      <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy</button>
+      <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms</button>
       <span data-ist-clock style="color:var(--ink-3);">--:--:-- IST</span>
       <div class="cs-step-btns">
         <button type="button" class="cs-step-btn" id="csPrev" aria-label="Previous chapter">◀</button>
@@ -232,6 +241,158 @@ def optimize_fleet(distance_matrix, vehicles: int = 2, depot: int = 0):
       </div>
     </div>
   </footer>
+
+  <div class="font-menu cs-font-menu" id="fontMenu" role="dialog" aria-label="Design and Typography Studio">
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Color · 60 / 30 / 10</span>
+        <span id="studioRatioMeta">Cobalt · Dark</span>
+      </div>
+      <div class="ratio-bar" aria-label="60 percent dominant, 30 percent structural, 10 percent accent ratio">
+        <span class="ratio-60"></span>
+        <span class="ratio-30"></span>
+        <span class="ratio-10"></span>
+      </div>
+      <div class="ratio-legend">
+        <span>60% canvas</span>
+        <span>30% surface</span>
+        <span>10% signal</span>
+      </div>
+      <div class="palette-grid" role="group" aria-label="60-30-10 color palettes">
+        <button type="button" class="palette-opt active" data-palette-opt="cobalt">
+          <span class="swatch-chip"><i style="background:#0a0c10;"></i><i style="background:#222a38;"></i><i style="background:#4ea8de;"></i></span>
+          <span>Cobalt</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="terracotta">
+          <span class="swatch-chip"><i style="background:#110f0d;"></i><i style="background:#302924;"></i><i style="background:#e08a5a;"></i></span>
+          <span>Terracotta</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="mineral">
+          <span class="swatch-chip"><i style="background:#0b0f0f;"></i><i style="background:#263230;"></i><i style="background:#58b5a7;"></i></span>
+          <span>Mineral</span>
+        </button>
+        <button type="button" class="palette-opt" data-palette-opt="amber">
+          <span class="swatch-chip"><i style="background:#0c0d10;"></i><i style="background:#292e3a;"></i><i style="background:#e0a93e;"></i></span>
+          <span>Amber</span>
+        </button>
+      </div>
+    </div>
+    <div class="studio-sec">
+      <div class="studio-head">
+        <span>Typography · Family System</span>
+        <span>1–3 styles</span>
+      </div>
+      <div class="font-list">
+        <button type="button" class="font-opt active" data-font-opt="systems">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Systems Editorial</span>
+            <span class="font-opt-stack">Bricolage · IBM Plex Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:'Bricolage Grotesque',sans-serif;">Ag</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="swiss">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Swiss Engineering</span>
+            <span class="font-opt-stack">Schibsted Grotesk · JetBrains Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.04em;">Aa</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="journal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Research Journal</span>
+            <span class="font-opt-stack">Newsreader · Instrument Sans · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;font-style:italic;">¶</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="redhat">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Red Hat Superfamily</span>
+            <span class="font-opt-stack">Display · Text · Mono</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:ui-sans-serif,sans-serif;">Rh</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="blueprint">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Precision Lab</span>
+            <span class="font-opt-stack">Hanken Grotesk · Fira Code</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">2-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">=&gt;</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="monograph">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Monograph</span>
+            <span class="font-opt-stack">Fraunces · DM Sans · Source Code Pro</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">3-font</span>
+            <span class="font-opt-sample" style="font-family:Georgia,serif;">M</span>
+          </div>
+        </button>
+        <button type="button" class="font-opt" data-font-opt="terminal">
+          <div class="font-opt-info">
+            <span class="font-opt-name">Terminal Native</span>
+            <span class="font-opt-stack">JetBrains Mono (unified)</span>
+          </div>
+          <div class="font-opt-meta">
+            <span class="font-count-badge">1-font</span>
+            <span class="font-opt-sample" style="font-family:ui-monospace,monospace;">{}</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY & TERMS MODAL -->
+  <div class="legal-backdrop" id="legalBackdrop" role="dialog" aria-modal="true" aria-label="Privacy Policy and Terms of Use">
+    <div class="legal-dialog">
+      <div class="legal-head">
+        <div class="legal-tabs" role="tablist">
+          <button type="button" class="legal-tab active" data-legal-tab="privacy" role="tab" aria-selected="true">Privacy Policy</button>
+          <button type="button" class="legal-tab" data-legal-tab="terms" role="tab" aria-selected="false">Terms of Use</button>
+        </div>
+        <button type="button" class="legal-close" id="legalCloseBtn" aria-label="Close legal notice">Esc</button>
+      </div>
+      <div class="legal-body">
+        <div class="legal-pane active" id="legal-privacy">
+          <h3>Privacy Policy</h3>
+          <p>This static portfolio collects no personal tracking profiles, advertising identifiers, or third-party analytics cookies.</p>
+          <h4>Local Browser Storage</h4>
+          <p>Your browser stores preferences locally using <code>localStorage</code> and <code>sessionStorage</code>: selected theme, 60-30-10 color palette, typography family, saved Neural Sketchpad patterns, and a 10-minute cache of public GitHub repository metadata. None of this data leaves your device.</p>
+          <h4>External Requests</h4>
+          <p>To keep project metrics live, the site requests public data directly from GitHub (<code>api.github.com</code> and <code>raw.githubusercontent.com</code>) and loads fonts from Google Fonts when selected. Those services operate under their own privacy policies.</p>
+          <h4>Contact &amp; Inquiries</h4>
+          <p>Submitting the contact form drafts an email locally via <code>mailto:</code> inside your own email client. Nothing is sent to a backend server. Reach out directly at <strong>adarshgandla.tab@gmail.com</strong>.</p>
+          <div class="legal-updated">Last updated: December 29, 2026</div>
+        </div>
+        <div class="legal-pane" id="legal-terms">
+          <h3>Terms of Use</h3>
+          <p>By browsing this site, you agree to the lightweight terms below.</p>
+          <h4>Content &amp; Research</h4>
+          <p>Project summaries, case studies, graphics, and the custom apex-node mark belong to Adarsh Gandla unless otherwise noted. Organization logos belong to their respective owners and are shown for factual experience attribution.</p>
+          <h4>Interactive Tools</h4>
+          <p>The Route Optimization Lab, Neural Sketchpad, and CLI run client-side for demonstration and educational use. Results are provided as-is without warranty for production dispatch or medical decision-making.</p>
+          <h4>External Links &amp; Endorsements</h4>
+          <p>External links (including Vercel, IJERSEM, LinkedIn, ResearchGate, and GitHub) are governed by their respective platforms. Project endorsements rely on voluntary public GitHub issue reactions.</p>
+          <div class="legal-updated">Contact: adarshgandla.tab@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="solvers.js" defer></script>
   <script src="app.js" defer></script>
