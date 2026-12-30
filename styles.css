@@ -799,7 +799,7 @@ img {
 
 .persona-tab:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--pill-hover);
 }
 
 .persona-tab.active {
@@ -811,6 +811,7 @@ img {
 .persona-pane {
   display: none;
   padding: 10px 12px;
+  min-height: 228px;
 }
 
 .persona-pane.active {
@@ -1441,19 +1442,6 @@ kbd {
   max-width: 268px;
 }
 
-.polaroid-tape {
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 82px;
-  height: 22px;
-  background: var(--tape);
-  border: 1px solid var(--accent-ring);
-  z-index: 3;
-  border-radius: 2px;
-}
-
 .polaroid {
   position: relative;
   background: var(--polaroid-bg);
@@ -1488,20 +1476,6 @@ kbd {
 .polaroid:hover .polaroid-img-frame img {
   transform: scale(1.04);
 }
-
-.reticle {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--accent);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.reticle.tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
-.reticle.tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
-.reticle.bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
-.reticle.br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
 
 .polaroid-caption {
   display: flex;
@@ -3595,6 +3569,16 @@ body.inspect-on #inspect-grid {
 }
 
 @media (max-width: 720px) {
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sec-meta {
+    text-align: left;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
   }
@@ -4088,4 +4072,66 @@ body.inspect-on #inspect-grid {
   font-size: 12px;
   color: var(--ink-3);
   line-height: 1.5;
+}
+
+/* Subtle code-tag treatment for hero def() token */
+.hero-greeting .wave-glyph {
+  color: var(--ink-2);
+  border-color: var(--line-2);
+  background: var(--surface-2);
+  font-size: 0.43em;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  margin-left: 8px;
+}
+
+/* Keep timeline date bubbles strictly inside card bounds at first/last stops */
+.journey-packet.at-start .packet-bubble {
+  transform: translateX(34%);
+}
+
+.journey-packet.at-end .packet-bubble {
+  transform: translateX(-34%);
+}
+
+/* Laptop viewport (1280x720 / short screens): keep sticky sidebar fully visible without clipping */
+@media (min-width: 1081px) and (max-height: 760px) {
+  .sidebar {
+    padding: 12px 18px 10px;
+  }
+  .side-identity {
+    padding: 9px 0 8px;
+  }
+  .side-name {
+    font-size: 30px;
+    margin-bottom: 5px;
+  }
+  .side-tagline {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .persona-pane {
+    min-height: 196px;
+    padding: 8px 11px;
+  }
+  .spec-row {
+    padding-bottom: 4px;
+    font-size: 11px;
+  }
+  .sgd-canvas-wrap {
+    height: 64px;
+  }
+  .sgd-widget {
+    margin-bottom: 8px;
+  }
+  .side-action-btn {
+    padding: 7px 4px;
+  }
+  .main {
+    padding-top: 18px;
+  }
+  .hero-grid {
+    margin-bottom: 22px;
+  }
 }

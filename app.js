@@ -504,7 +504,11 @@ class AdarshGandla:
       if (!s) return;
       const pct = (idx / (stops.length - 1)) * 100;
       if (prog) prog.style.width = `${pct}%`;
-      if (packet) packet.style.left = `${pct}%`;
+      if (packet) {
+        packet.style.left = `${pct}%`;
+        packet.classList.toggle('at-start', idx === 0);
+        packet.classList.toggle('at-end', idx === stops.length - 1);
+      }
       if (bubble) bubble.textContent = s.yr;
       if (dLogo) { dLogo.src = s.logo; dLogo.alt = s.name; }
       if (dTitle) dTitle.textContent = s.role;

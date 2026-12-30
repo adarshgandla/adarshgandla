@@ -29,6 +29,7 @@
     surface2: '#1a202c'
   };
 
+  const monoFont = () => getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim() || '"IBM Plex Mono", monospace';
   const themeListeners = new Set();
   const visibilityKickers = new Set();
 
@@ -59,7 +60,7 @@
         refreshPalette();
         themeListeners.forEach(cb => cb());
       });
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette', 'data-font'] });
     }
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
@@ -241,11 +242,7 @@
 
       const count = Math.min(points.length, Math.floor(cursor));
       if (count > 1) {
-        // Area fill
-        const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
-        grad.addColorStop(0, accent + '38');
-        grad.addColorStop(1, accent + '00');
-
+        // Subtle flat area fill
         ctx.beginPath();
         for (let i = 0; i < count; i++) {
           const x = padX + (i / (points.length - 1)) * plotW;
@@ -257,15 +254,10 @@
         ctx.lineTo(lastX, h - padY);
         ctx.lineTo(padX, h - padY);
         ctx.closePath();
-        ctx.fillStyle = grad;
+        ctx.fillStyle = accent + '16';
         ctx.fill();
 
-        // Stroke curve
-        const lineGrad = ctx.createLinearGradient(padX, 0, w - padX, 0);
-        lineGrad.addColorStop(0, accent2);
-        lineGrad.addColorStop(0.55, accent);
-        lineGrad.addColorStop(1, accent3);
-
+        // Clean single-accent descent curve
         ctx.beginPath();
         for (let i = 0; i < count; i++) {
           const x = padX + (i / (points.length - 1)) * plotW;
@@ -273,22 +265,16 @@
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = lineGrad;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.8;
         ctx.lineJoin = 'round';
         ctx.stroke();
 
-        // Active descent head
+        // Crisp flat endpoint marker (no glowing halo)
         const headLoss = points[count - 1];
         const hy = h - padY - headLoss * plotH;
         ctx.fillStyle = accent3;
-        ctx.beginPath();
-        ctx.arc(lastX, hy, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = accent3 + '44';
-        ctx.beginPath();
-        ctx.arc(lastX, hy, 9, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(lastX - 3.5, hy - 3.5, 7, 7);
 
         if (lossEl) lossEl.textContent = `loss: ${headLoss.toFixed(4)}`;
       }
@@ -633,7 +619,7 @@
       });
 
       // Draw stops
-      ctx.font = '500 9.5px "IBM Plex Mono", monospace';
+      ctx.font = `500 9.5px ${monoFont()}`;
       stops.forEach((s) => {
         const sx = s.x * w;
         const sy = s.y * h;
@@ -700,7 +686,6 @@
      3. CASE STUDY ANIMATED VISUAL STAGES
      ------------------------------------------------------------------------ */
   function initCaseStages() {
-    const monoFont = () => getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim() || '"IBM Plex Mono", monospace';
 
     // 01: Smart Logistics: Route Topology & Demand Signal (calm hairline figure)
     const c1 = document.getElementById('stageLogistics');
@@ -1242,7 +1227,6 @@
     const regenBtn = document.getElementById('artifactShuffleBtn');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const monoFont = () => getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim() || '"IBM Plex Mono", monospace';
 
     let mode = 'tour';
     let seed = 14;
